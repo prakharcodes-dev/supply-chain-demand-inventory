@@ -144,61 +144,132 @@ class SystemAnalyzer:
 
         return processes[:limit]
 
+    def get_thermal_stats(self):
+        """Returns hardware temperature readings if supported by system sensors."""
+        temps = {}
+        if hasattr(psutil, "sensors_temperatures"):
+            try:
+                sensor_data = psutil.sensors_temperatures()
+                if sensor_data:
+                    for name, entries in sensor_data.items():
+                        temps[name] = [
+                            {"label": entry.label or name, "current": entry.current, "high": entry.high, "critical": entry.critical}
+                            for entry in entries
+                        ]
+            except Exception:
+                pass
+        return temps
+
     def analyze_health_and_problems(self):
-        """Diagnoses system performance, identifies issues, and provides suggestions."""
+        """
+        Diagnoses system performance, identifies abnormal PC behavior,
+        explains the root causes in detail, and provides actionable solutions.
+        """
         cpu = self.get_cpu_stats()
         mem = self.get_memory_stats()
         disks = self.get_disk_stats()
         battery = self.get_battery_stats()
-        top_procs = self.get_top_processes(limit=5, sort_by="memory")
+        thermals = self.get_thermal_stats()
+        
+        top_mem_procs = self.get_top_processes(limit=5, sort_by="memory")
+        top_cpu_procs = self.get_top_processes(limit=5, sort_by="cpu")
 
         problems = []
-        suggestions = []
+        detailed_explanations = []
+        solutions = []
         health_status = "OPTIMAL"
 
-        # CPU Diagnostic
+        # 1. CPU Load & Runaway Process Diagnostic
         if cpu["total_percent"] > self.cpu_high_threshold:
-            problems.append(f"High CPU utilization: {cpu['total_percent']}% load.")
-            suggestions.append("Heavy background tasks are running. Consider closing idle applications or stopping heavy processes.")
             health_status = "WARNING"
+            prob_title = f"Abnormal CPU Utilization Spike ({cpu['total_percent']}% load across {cpu['logical_cores']} cores)"
+            problems.append(prob_title)
 
-        # Memory Diagnostic
-        if mem["ram_percent"] > self.ram_high_threshold:
-            problems.append(f"High Memory usage: {mem['ram_percent']}% ({mem['ram_used_gb']} GB of {mem['ram_total_gb']} GB used).")
-            if top_procs:
-                highest = top_procs[0]
-                suggestions.append(f"Process '{highest['name']}' is consuming {highest['memory_mb']} MB of RAM. Closing unused tabs or apps will free memory.")
+            if top_cpu_procs and top_cpu_procs[0]["cpu_percent"] > 25.0:
+                top_cpu = top_cpu_procs[0]
+                exp = (f"Cause: Process '{top_cpu['name']}' (PID {top_cpu['pid']}) is demanding "
+                       f"{top_cpu['cpu_percent']}% CPU capacity, causing computational throttling.")
+                sol = f"Solution: End task '{top_cpu['name']}' (PID {top_cpu['pid']}) via Task Manager or close active background tabs."
             else:
-                suggestions.append("Consider closing memory-heavy applications like browser instances or background services.")
-            health_status = "WARNING" if health_status != "CRITICAL" else "CRITICAL"
+                exp = "Cause: Multiple background services or concurrent applications are competing for processor clock cycles."
+                sol = "Solution: Open Task Manager to inspect background processes and terminate unresponsive applications."
 
-        # Storage Diagnostic
+            detailed_explanations.append({"problem": prob_title, "explanation": exp, "solution": sol})
+            solutions.append(sol)
+
+        # 2. Memory (RAM) Shortage & Leak Diagnostic
+        if mem["ram_percent"] > self.ram_high_threshold or mem["ram_free_gb"] < 1.5:
+            health_status = "WARNING" if health_status != "CRITICAL" else "CRITICAL"
+            prob_title = f"High Memory Consumption ({mem['ram_percent']}% RAM used, only {mem['ram_free_gb']} GB available)"
+            problems.append(prob_title)
+
+            if top_mem_procs:
+                top_mem = top_mem_procs[0]
+                exp = (f"Cause: Application '{top_mem['name']}' (PID {top_mem['pid']}) is consuming "
+                       f"{top_mem['memory_mb']} MB RAM ({top_mem['memory_percent']}% of total memory), causing Windows paging thrash.")
+                sol = f"Solution: Close unused windows in '{top_mem['name']}' or restart the application to purge leaked memory."
+            else:
+                exp = "Cause: Combined RAM usage from system services and open applications is exceeding safe operational limits."
+                sol = "Solution: Save your work and close heavy desktop applications or browser windows."
+
+            detailed_explanations.append({"problem": prob_title, "explanation": exp, "solution": sol})
+            solutions.append(sol)
+
+        # 3. Storage Space Depletion Diagnostic
         for d in disks:
             if d["free_gb"] < self.disk_low_gb or d["percent"] > 90:
-                problems.append(f"Low storage on partition '{d['mountpoint']}' ({d['free_gb']} GB free out of {d['total_gb']} GB, {d['percent']}% full).")
-                suggestions.append(f"Clear temporary files, empty Recycle Bin, or move large files from drive {d['mountpoint']}.")
-                health_status = "WARNING"
+                health_status = "WARNING" if health_status != "CRITICAL" else "CRITICAL"
+                prob_title = f"Low Disk Storage on Partition '{d['mountpoint']}' ({d['free_gb']} GB free out of {d['total_gb']} GB, {d['percent']}% full)"
+                problems.append(prob_title)
 
-        # Battery Diagnostic
+                exp = f"Cause: Drive {d['mountpoint']} has less than {self.disk_low_gb} GB remaining space, which impairs Windows swap file allocation and temp file writing."
+                sol = f"Solution: Run Windows Disk Cleanup on drive {d['mountpoint']}, clear Recycle Bin, or move large video/download files to secondary storage."
+
+                detailed_explanations.append({"problem": prob_title, "explanation": exp, "solution": sol})
+                solutions.append(sol)
+
+        # 4. Battery & Power Status Diagnostic
         if battery:
             if not battery["power_plugged"] and battery["percent"] <= self.battery_low_pct:
-                problems.append(f"Low Battery: {battery['percent']}% remaining and charger is unplugged.")
-                suggestions.append("Plug in the AC charger immediately to avoid unexpected system shutdown.")
                 health_status = "CRITICAL"
+                prob_title = f"Critical Low Battery Level ({battery['percent']}% remaining)"
+                problems.append(prob_title)
+
+                exp = f"Cause: System is running on battery power without AC adapter connected. Remaining estimated runtime is {battery['time_left']}."
+                sol = "Solution: Connect the AC power supply immediately to prevent hardware power shutoff and data corruption."
+
+                detailed_explanations.append({"problem": prob_title, "explanation": exp, "solution": sol})
+                solutions.append(sol)
+
+        # 5. Thermal Diagnostics (if supported)
+        if thermals:
+            for name, entries in thermals.items():
+                for entry in entries:
+                    if entry["current"] and entry["current"] > 85:
+                        health_status = "CRITICAL"
+                        prob_title = f"High System Temperature Alert on {entry['label']}: {entry['current']}°C"
+                        problems.append(prob_title)
+                        exp = f"Cause: Sensor {entry['label']} is reporting high thermal levels ({entry['current']}°C), which may cause CPU thermal throttling."
+                        sol = "Solution: Ensure cooling fans are clear of obstruction, place computer on a hard flat surface, or reduce CPU load."
+                        detailed_explanations.append({"problem": prob_title, "explanation": exp, "solution": sol})
+                        solutions.append(sol)
 
         if not problems:
-            suggestions.append("System is performing smoothly with healthy resource utilization. No immediate action required.")
+            solutions.append("System is performing smoothly with healthy resource utilization. No immediate action required.")
 
         return {
             "health_status": health_status,
             "problems": problems,
-            "suggestions": suggestions,
+            "detailed_explanations": detailed_explanations,
+            "suggestions": solutions,
             "metrics": {
                 "cpu": cpu,
                 "memory": mem,
                 "disks": disks,
                 "battery": battery,
-                "top_processes": top_procs
+                "thermals": thermals,
+                "top_memory_processes": top_mem_procs,
+                "top_cpu_processes": top_cpu_procs
             }
         }
 
@@ -209,15 +280,15 @@ class SystemAnalyzer:
         ram_pct = analysis["metrics"]["memory"]["ram_percent"]
         status = analysis["health_status"]
         problems = analysis["problems"]
-        suggestions = analysis["suggestions"]
+        details = analysis["detailed_explanations"]
 
         report = f"System health is currently {status}. CPU load is at {cpu_pct} percent, and RAM usage is at {ram_pct} percent."
         
-        if problems:
-            report += f" I detected {len(problems)} potential issue{'s' if len(problems) > 1 else ''}. " + " ".join(problems[:2])
-            report += " " + suggestions[0]
+        if details:
+            first_issue = details[0]
+            report += f" Attention required: {first_issue['problem']}. {first_issue['explanation']} {first_issue['solution']}"
         else:
-            report += " All core parameters are operating within normal parameters."
+            report += " All core hardware parameters are operating smoothly within normal thresholds."
 
         return report
 
@@ -226,3 +297,4 @@ if __name__ == "__main__":
     import json
     print(json.dumps(analyzer.analyze_health_and_problems(), indent=2))
     print("\nSPOKEN REPORT:\n", analyzer.generate_spoken_report())
+

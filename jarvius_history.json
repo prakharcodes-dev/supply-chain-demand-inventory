@@ -1,0 +1,830 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-08-06 16:43:50",
+    "mode": "TEXT",
+    "query": "analyze system",
+    "intent": "system_health",
+    "response": "System health is currently OPTIMAL. CPU load is at 5.4 percent, and RAM usage is at 76.6 percent. All core hardware parameters are operating smoothly within normal thresholds.",
+    "topic_context": null
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-08-06 19:01:38",
+    "mode": "VOICE",
+    "query": "Okay, jenno  Not too pendulum  Not too pendulum",
+    "intent": "general_topic",
+    "response": "I processed 'Okay, jenno  Not too pendulum  Not too pendulum'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-08-06 19:01:51",
+    "mode": "VOICE",
+    "query": "Don't you?  You?",
+    "intent": "general_topic",
+    "response": "Here is the analysis of Don't You (Forget About Me): \"Don't You (Forget About Me)\" is a song by the Scottish rock band Simple Minds, released as a single in 1985. It was written and composed by the record producer Keith Forsey and the guitarist Steve Sc...",
+    "topic_context": null
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-08-06 19:02:06",
+    "mode": "VOICE",
+    "query": "You",
+    "intent": "general_topic",
+    "response": "Here is the analysis of You: In Modern English, the word \"you\" is the second-person pronoun. It is grammatically plural, and was historically used only for the dative case, but in most modern dialects is used for all cases and nu...",
+    "topic_context": null
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-08-06 19:03:21",
+    "mode": "TEXT",
+    "query": "open drive 5 file",
+    "intent": "open_drive",
+    "response": "Opening drive C.",
+    "topic_context": null
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-08-06 19:03:32",
+    "mode": "TEXT",
+    "query": "open d drive 5 file",
+    "intent": "open_drive",
+    "response": "Opening drive D.",
+    "topic_context": null
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-08-06 19:03:46",
+    "mode": "TEXT",
+    "query": "open chess project",
+    "intent": "open_application",
+    "response": "Launching chess project.",
+    "topic_context": null
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-08-06 19:04:48",
+    "mode": "TEXT",
+    "query": "qwerty",
+    "intent": "general_topic",
+    "response": "Here is the analysis of QWERTY: QWERTY is a keyboard layout for Latin-script alphabets; the name comes from the order of the first six keys on the top letter row of the keyboard: QWERTY. The design evolved for the quick typing of En...",
+    "topic_context": null
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-08-06 19:05:31",
+    "mode": "TEXT",
+    "query": "what is வணக்கம், நான்... this",
+    "intent": "general_topic",
+    "response": "I processed 'what is வணக்கம், நான்... this'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-08-06 19:05:45",
+    "mode": "TEXT",
+    "query": "analyze this வணக்கம், நான்...",
+    "intent": "general_topic",
+    "response": "I processed 'analyze this வணக்கம், நான்...'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 11,
+    "timestamp": "2026-08-06 19:07:06",
+    "mode": "TEXT",
+    "query": "whta is my location",
+    "intent": "location",
+    "response": "You are currently located in New Delhi, National Capital Territory of Delhi, India.",
+    "topic_context": null
+  },
+  {
+    "id": 12,
+    "timestamp": "2026-08-06 19:07:57",
+    "mode": "TEXT",
+    "query": "what is my location",
+    "intent": "location",
+    "response": "You are currently located in New Delhi, National Capital Territory of Delhi, India.",
+    "topic_context": null
+  },
+  {
+    "id": 13,
+    "timestamp": "2026-08-06 19:08:09",
+    "mode": "TEXT",
+    "query": "what is time",
+    "intent": "time_date",
+    "response": "The time is 07:08 PM.",
+    "topic_context": null
+  },
+  {
+    "id": 14,
+    "timestamp": "2026-08-06 19:08:29",
+    "mode": "TEXT",
+    "query": "what is today latest news",
+    "intent": "real_time_news",
+    "response": "Here are top Global news stories. First: Abdul El-Sayed’s path to victory and FDA approves first mRNA flu shot: Morning Rundown from NBC News. Second: Live Updates: Iran, Oman deal on Strait of Hormuz getting close, Tehran says. Third: Senate Homeland Security committee votes to hold Fauci in contempt of Congress.",
+    "topic_context": null
+  },
+  {
+    "id": 15,
+    "timestamp": "2026-08-06 19:09:52",
+    "mode": "TEXT",
+    "query": "compare you and real jarvius AI",
+    "intent": "general_topic",
+    "response": "I processed 'compare you and real jarvius AI'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 16,
+    "timestamp": "2026-08-06 19:10:15",
+    "mode": "TEXT",
+    "query": "analyze yourself and real jarvius AI",
+    "intent": "general_topic",
+    "response": "I processed 'analyze yourself and real jarvius AI'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 17,
+    "timestamp": "2026-08-06 19:10:33",
+    "mode": "TEXT",
+    "query": "LATEST NEWS",
+    "intent": "real_time_news",
+    "response": "Here are top Global news stories. First: Live Updates: Iran, Oman deal on Strait of Hormuz getting close, Tehran says from CBS News. Second: Abdul El-Sayed’s path to victory and FDA approves first mRNA flu shot: Morning Rundown. Third: Senate Homeland Security committee votes to hold Fauci in contempt of Congress.",
+    "topic_context": null
+  },
+  {
+    "id": 18,
+    "timestamp": "2026-08-06 19:11:18",
+    "mode": "TEXT",
+    "query": "ANALYZE SYSTEM",
+    "intent": "system_health",
+    "response": "System health is currently OPTIMAL. CPU load is at 14.6 percent, and RAM usage is at 64.8 percent. All core hardware parameters are operating smoothly within normal thresholds.",
+    "topic_context": null
+  },
+  {
+    "id": 19,
+    "timestamp": "2026-08-07 20:39:09",
+    "mode": "VOICE",
+    "query": "You need a  Step again  Step again  Step again  Step again",
+    "intent": "general_topic",
+    "response": "I processed 'You need a  Step again  Step again  Step again  Step again'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 20,
+    "timestamp": "2026-08-07 20:39:25",
+    "mode": "VOICE",
+    "query": "I'm not going to get it.  I'm not going to get it.",
+    "intent": "general_topic",
+    "response": "I processed 'I'm not going to get it.  I'm not going to get it.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 21,
+    "timestamp": "2026-08-07 20:39:41",
+    "mode": "VOICE",
+    "query": "Here is a ...  ...  ...  ...  ...  ...",
+    "intent": "general_topic",
+    "response": "Here is the analysis of Here I Stand (Usher album): Here I Stand is the fifth studio album by the American singer Usher, released on May 13, 2008, by LaFace Records. Inspired by love for his then-wife—Tameka Foster—and son, Usher recorded many ballads ...",
+    "topic_context": null
+  },
+  {
+    "id": 22,
+    "timestamp": "2026-08-07 20:39:54",
+    "mode": "VOICE",
+    "query": "Is this?  No, no, no.  You're sick, right?  Well, then you know basically what we can't compare?  Is this?",
+    "intent": "general_topic",
+    "response": "I processed 'Is this?  No, no, no.  You're sick, right?  Well, then you know basically what we can't compare?  Is this?'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 23,
+    "timestamp": "2026-08-07 20:40:10",
+    "mode": "VOICE",
+    "query": "what's that?  What about you?  What about you?  Mother?  Mother you stay. I get cold.  I have any medication.",
+    "intent": "general_topic",
+    "response": "I processed 'what's that?  What about you?  What about you?  Mother?  Mother you stay. I get cold.  I have any medication.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 24,
+    "timestamp": "2026-08-07 20:40:28",
+    "mode": "VOICE",
+    "query": "And it's been quite a while.",
+    "intent": "exit",
+    "response": "Goodbye! Jarvius system standing by.",
+    "topic_context": null
+  },
+  {
+    "id": 25,
+    "timestamp": "2026-08-07 20:40:50",
+    "mode": "VOICE",
+    "query": "I'm not going to get a  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.",
+    "intent": "general_topic",
+    "response": "I processed 'I'm not going to get a  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.  A.C.A.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 26,
+    "timestamp": "2026-08-07 20:41:05",
+    "mode": "VOICE",
+    "query": "I'm going to add a little bit of water to the water, so I'm going to add a little bit of water to the water.  Okay, I'm going to add a little bit of water.",
+    "intent": "general_topic",
+    "response": "I processed 'I'm going to add a little bit of water to the water, so I'm going to add a little bit of water to the water.  Okay, I'm going to add a little bit of water.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 27,
+    "timestamp": "2026-08-07 20:41:19",
+    "mode": "VOICE",
+    "query": "Don't forget to subscribe to my channel and I will see you in the next video.",
+    "intent": "general_topic",
+    "response": "I processed 'Don't forget to subscribe to my channel and I will see you in the next video.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 28,
+    "timestamp": "2026-08-07 20:41:32",
+    "mode": "VOICE",
+    "query": "Thank you. You have a great day. I will see you in the next video.",
+    "intent": "time_date",
+    "response": "Today is Friday.",
+    "topic_context": null
+  },
+  {
+    "id": 29,
+    "timestamp": "2026-08-07 20:41:48",
+    "mode": "VOICE",
+    "query": "Thank you!  I hope you're tired. I hope you have all my friends.  I hope you have all this one.  I hope you have all my friends.",
+    "intent": "general_topic",
+    "response": "I processed 'Thank you!  I hope you're tired. I hope you have all my friends.  I hope you have all this one.  I hope you have all my friends.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 30,
+    "timestamp": "2026-08-07 20:42:11",
+    "mode": "VOICE",
+    "query": "One will send one to the standard to prepare results.",
+    "intent": "general_topic",
+    "response": "I processed 'One will send one to the standard to prepare results.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 31,
+    "timestamp": "2026-08-07 20:42:12",
+    "mode": "VOICE",
+    "query": "1  2  7  7  8  7  2  7",
+    "intent": "general_topic",
+    "response": "I processed '1  2  7  7  8  7  2  7'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 32,
+    "timestamp": "2026-08-07 20:43:18",
+    "mode": "TEXT",
+    "query": "alayze system",
+    "intent": "general_topic",
+    "response": "I processed 'alayze system'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 33,
+    "timestamp": "2026-08-07 20:43:27",
+    "mode": "TEXT",
+    "query": "analyze system",
+    "intent": "system_health",
+    "response": "System health is currently OPTIMAL. CPU load is at 10.2 percent, and RAM usage is at 78.2 percent. All core hardware parameters are operating smoothly within normal thresholds.",
+    "topic_context": null
+  },
+  {
+    "id": 34,
+    "timestamp": "2026-08-07 20:43:35",
+    "mode": "TEXT",
+    "query": "system suggestion",
+    "intent": "system_suggestions",
+    "response": "Here are recommendations for your system. System is performing smoothly with healthy resource utilization. No immediate action required.",
+    "topic_context": null
+  },
+  {
+    "id": 35,
+    "timestamp": "2026-08-07 20:43:54",
+    "mode": "VOICE",
+    "query": "Hello  Are you going to be busy?  Hello  Hello  Hi",
+    "intent": "greeting",
+    "response": "Hello! I am Jarvius, your universal voice & system assistant. I can monitor system health and PC anomalies, save and search conversation history, fetch live categorized news, open applications, folders, and drives, search files, or launch websites.",
+    "topic_context": null
+  },
+  {
+    "id": 36,
+    "timestamp": "2026-08-07 20:44:05",
+    "mode": "VOICE",
+    "query": "That is why I need to be in a shop, if not, a such as I like this, ok?  Hello, how are you?",
+    "intent": "greeting",
+    "response": "Hello! I am Jarvius, your universal voice & system assistant. I can monitor system health and PC anomalies, save and search conversation history, fetch live categorized news, open applications, folders, and drives, search files, or launch websites.",
+    "topic_context": null
+  },
+  {
+    "id": 37,
+    "timestamp": "2026-08-07 20:44:22",
+    "mode": "VOICE",
+    "query": "You know, I'm not saying you're bigger than this and you think I'm going to be so concerned with that  or I'm saying that since then  we have to  have a smile.",
+    "intent": "general_topic",
+    "response": "I processed 'You know, I'm not saying you're bigger than this and you think I'm going to be so concerned with that  or I'm saying that since then  we have to  have a smile.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 38,
+    "timestamp": "2026-08-07 20:44:35",
+    "mode": "VOICE",
+    "query": "This required a special algorithm is supposed to be an end-by-end user and they are in question 2 or 2D drive",
+    "intent": "open_drive",
+    "response": "Drive A is not available on this computer.",
+    "topic_context": null
+  },
+  {
+    "id": 39,
+    "timestamp": "2026-08-07 20:44:46",
+    "mode": "VOICE",
+    "query": "Open the driver.",
+    "intent": "open_drive",
+    "response": "Opening drive C.",
+    "topic_context": null
+  },
+  {
+    "id": 40,
+    "timestamp": "2026-08-07 20:44:59",
+    "mode": "VOICE",
+    "query": "If you go to the occupation in this area, you want to follow us.  And if we are not related in return, we have to.",
+    "intent": "general_topic",
+    "response": "I processed 'If you go to the occupation in this area, you want to follow us.  And if we are not related in return, we have to.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 41,
+    "timestamp": "2026-08-07 20:45:16",
+    "mode": "VOICE",
+    "query": "Oh, plan U2.",
+    "intent": "general_topic",
+    "response": "Here is the analysis of Flat bone: Flat bones are bones whose principal function is either extensive protection or the provision of broad surfaces for muscular attachment. These bones are expanded into broad, flat plates, as in the cra...",
+    "topic_context": null
+  },
+  {
+    "id": 42,
+    "timestamp": "2026-08-07 20:45:30",
+    "mode": "VOICE",
+    "query": "How can you do that?  This is my father.  He is employed.  This is my father.  Open you, dude.",
+    "intent": "general_topic",
+    "response": "I processed 'How can you do that?  This is my father.  He is employed.  This is my father.  Open you, dude.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 43,
+    "timestamp": "2026-08-07 20:45:43",
+    "mode": "VOICE",
+    "query": "I don't see you.  You.  System sure don't.",
+    "intent": "general_topic",
+    "response": "I processed 'I don't see you.  You.  System sure don't.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 44,
+    "timestamp": "2026-08-07 20:45:59",
+    "mode": "VOICE",
+    "query": "So some service releases 50 or another new self, not currently added or made already.  For example, I will release this for some 70-60.",
+    "intent": "general_topic",
+    "response": "I processed 'So some service releases 50 or another new self, not currently added or made already.  For example, I will release this for some 70-60.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 45,
+    "timestamp": "2026-08-07 20:46:16",
+    "mode": "VOICE",
+    "query": "I'm going to go.",
+    "intent": "general_topic",
+    "response": "Here is the analysis of I'm Going to Get You, Elliott Boy: I'm Going to Get You, Elliott Boy is a Canadian prison drama film, directed by Ed Forsyth and released in 1971. The film stars Ross Stephanson as Elliott Markson, a young man who is sent to prison aft...",
+    "topic_context": null
+  },
+  {
+    "id": 46,
+    "timestamp": "2026-08-07 20:46:32",
+    "mode": "VOICE",
+    "query": "Victor is less for me than him, and he won't do it, but he'll be your friend.",
+    "intent": "general_topic",
+    "response": "I processed 'Victor is less for me than him, and he won't do it, but he'll be your friend.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 47,
+    "timestamp": "2026-08-07 20:46:51",
+    "mode": "VOICE",
+    "query": "It's not good.  It's not the same thing.  It's the same thing.  The scale is a different life.",
+    "intent": "general_topic",
+    "response": "I processed 'It's not good.  It's not the same thing.  It's the same thing.  The scale is a different life.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 48,
+    "timestamp": "2026-08-07 20:47:04",
+    "mode": "VOICE",
+    "query": "But do you like me?  Huh?  But do you like me?",
+    "intent": "general_topic",
+    "response": "I processed 'But do you like me?  Huh?  But do you like me?'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 49,
+    "timestamp": "2026-08-07 20:47:19",
+    "mode": "VOICE",
+    "query": "Thank you.",
+    "intent": "general_topic",
+    "response": "Here is the analysis of Thank You...Goodnight!: Thank You...Goodnight! is a live album released by the American hard rock band Great White in 2002. The album has the subtitle 'The Farewell Concert', because it contains the final performance of the ...",
+    "topic_context": null
+  },
+  {
+    "id": 50,
+    "timestamp": "2026-08-07 20:47:35",
+    "mode": "VOICE",
+    "query": "Bhagya, what is business for present and income?  Bigger, for present, it is business.",
+    "intent": "general_topic",
+    "response": "I processed 'Bhagya, what is business for present and income?  Bigger, for present, it is business.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 51,
+    "timestamp": "2026-08-07 20:47:50",
+    "mode": "VOICE",
+    "query": "They are because this must not be the idb of being it.  This is only because the team is carried out.",
+    "intent": "general_topic",
+    "response": "I processed 'They are because this must not be the idb of being it.  This is only because the team is carried out.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 52,
+    "timestamp": "2026-08-07 20:48:04",
+    "mode": "VOICE",
+    "query": "Thank you.  Thank you. I've been telling the school program.  Stop the message.",
+    "intent": "system_health",
+    "response": "System health is currently OPTIMAL. CPU load is at 7.9 percent, and RAM usage is at 84.3 percent. All core hardware parameters are operating smoothly within normal thresholds.",
+    "topic_context": null
+  },
+  {
+    "id": 53,
+    "timestamp": "2026-08-07 20:48:19",
+    "mode": "VOICE",
+    "query": "Is this a good mission?  It's not a good mission, is it?  Is it a good mission?",
+    "intent": "general_topic",
+    "response": "I processed 'Is this a good mission?  It's not a good mission, is it?  Is it a good mission?'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 54,
+    "timestamp": "2026-08-07 20:48:32",
+    "mode": "VOICE",
+    "query": "That was very interesting.",
+    "intent": "general_topic",
+    "response": "I processed 'That was very interesting.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 55,
+    "timestamp": "2026-08-07 20:48:45",
+    "mode": "VOICE",
+    "query": "Yes, please, let's listen, let's focus on it.  Okay, here we go.",
+    "intent": "general_topic",
+    "response": "I processed 'Yes, please, let's listen, let's focus on it.  Okay, here we go.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 56,
+    "timestamp": "2026-08-07 20:48:57",
+    "mode": "VOICE",
+    "query": "I hope you have a good day.  I hope you have a good day.  I hope you have a good day.  Thank you.  Thank you.",
+    "intent": "time_date",
+    "response": "Today is Friday.",
+    "topic_context": null
+  },
+  {
+    "id": 57,
+    "timestamp": "2026-08-07 20:49:10",
+    "mode": "VOICE",
+    "query": "Good.  Good.  Good.  Good.  Good.",
+    "intent": "general_topic",
+    "response": "I processed 'Good.  Good.  Good.  Good.  Good.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 58,
+    "timestamp": "2026-08-07 20:49:24",
+    "mode": "VOICE",
+    "query": "I hope you enjoy this video.  And I hope you enjoy it.  Bye!",
+    "intent": "exit",
+    "response": "Goodbye! Jarvius system standing by.",
+    "topic_context": null
+  },
+  {
+    "id": 59,
+    "timestamp": "2026-08-07 20:57:21",
+    "mode": "VOICE",
+    "query": "I'll see you guys next time!",
+    "intent": "time_date",
+    "response": "The time is 08:57 PM.",
+    "topic_context": null
+  },
+  {
+    "id": 60,
+    "timestamp": "2026-08-07 20:57:34",
+    "mode": "VOICE",
+    "query": "When you take off the sea water, it will be in the sphere, you will forget all this.  It looks hard.  Open.",
+    "intent": "general_topic",
+    "response": "I processed 'When you take off the sea water, it will be in the sphere, you will forget all this.  It looks hard.  Open.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 61,
+    "timestamp": "2026-08-07 20:57:49",
+    "mode": "VOICE",
+    "query": "I don't know.  Yeah.  Isn't that good?  Yeah.  Okay.  It's interesting.  It's interesting.  Open you two.  Okay.",
+    "intent": "general_topic",
+    "response": "I processed 'I don't know.  Yeah.  Isn't that good?  Yeah.  Okay.  It's interesting.  It's interesting.  Open you two.  Okay.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 62,
+    "timestamp": "2026-08-07 20:58:03",
+    "mode": "VOICE",
+    "query": "If the man is here, he will not be able to talk to him.  Open",
+    "intent": "general_topic",
+    "response": "I processed 'If the man is here, he will not be able to talk to him.  Open'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 63,
+    "timestamp": "2026-08-07 20:58:20",
+    "mode": "VOICE",
+    "query": "Open YouTube",
+    "intent": "open_application",
+    "response": "Launching youtube.",
+    "topic_context": null
+  },
+  {
+    "id": 64,
+    "timestamp": "2026-08-07 20:58:35",
+    "mode": "VOICE",
+    "query": "We did it.  The recovery is a few weeks ago.  Analyze system.",
+    "intent": "system_health",
+    "response": "System health is currently OPTIMAL. CPU load is at 18.0 percent, and RAM usage is at 84.5 percent. All core hardware parameters are operating smoothly within normal thresholds.",
+    "topic_context": null
+  },
+  {
+    "id": 65,
+    "timestamp": "2026-08-07 20:58:49",
+    "mode": "VOICE",
+    "query": "That's it.  Go ahead with that. That's your next one.  That's it.  All you waste.  Goodbye.",
+    "intent": "exit",
+    "response": "Goodbye! Jarvius system standing by.",
+    "topic_context": null
+  },
+  {
+    "id": 66,
+    "timestamp": "2026-08-07 21:12:32",
+    "mode": "VOICE",
+    "query": "It's not good.  It's not bad.  It's not bad.  I don't know if it's good.  It's not bad.",
+    "intent": "general_topic",
+    "response": "I processed 'It's not good.  It's not bad.  It's not bad.  I don't know if it's good.  It's not bad.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 67,
+    "timestamp": "2026-08-07 21:12:46",
+    "mode": "VOICE",
+    "query": "Take me with one little menu for example.  No 500, please.  Go on!  Alright, please.",
+    "intent": "general_topic",
+    "response": "I processed 'Take me with one little menu for example.  No 500, please.  Go on!  Alright, please.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 68,
+    "timestamp": "2026-08-07 21:13:01",
+    "mode": "VOICE",
+    "query": "It's unique.  Up to the other end.  The business could have nothing to do with this.  The point of characteristics with me are to stop it.",
+    "intent": "general_topic",
+    "response": "I processed 'It's unique.  Up to the other end.  The business could have nothing to do with this.  The point of characteristics with me are to stop it.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 69,
+    "timestamp": "2026-08-07 21:13:15",
+    "mode": "VOICE",
+    "query": "Okay, we're not going to leave now, but we're not going to leave now.  We're not going to leave now.",
+    "intent": "general_topic",
+    "response": "I processed 'Okay, we're not going to leave now, but we're not going to leave now.  We're not going to leave now.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 70,
+    "timestamp": "2026-08-07 21:13:28",
+    "mode": "VOICE",
+    "query": "Hey, you brought the gun to the start of the day, you have to hide the stud with that, you got it.  Yes, you got it.  Whatever the source of objective of this, it's...",
+    "intent": "time_date",
+    "response": "Today is Friday.",
+    "topic_context": null
+  },
+  {
+    "id": 71,
+    "timestamp": "2026-08-07 21:13:42",
+    "mode": "VOICE",
+    "query": "I think that you have a good one.  So, so, this one will be the last class, because I have a good one.  So, I'll leave it down in a second.",
+    "intent": "general_topic",
+    "response": "I processed 'I think that you have a good one.  So, so, this one will be the last class, because I have a good one.  So, I'll leave it down in a second.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 72,
+    "timestamp": "2026-08-07 21:13:55",
+    "mode": "VOICE",
+    "query": "We are going to use also welfare as part of welfare is not you.  That's a quality good sense.  It's welfare.  It's welfare for one group.",
+    "intent": "general_topic",
+    "response": "I processed 'We are going to use also welfare as part of welfare is not you.  That's a quality good sense.  It's welfare.  It's welfare for one group.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 73,
+    "timestamp": "2026-08-07 21:14:09",
+    "mode": "VOICE",
+    "query": "This is the business price for the chargers for the cantaloupe.",
+    "intent": "general_topic",
+    "response": "I processed 'This is the business price for the chargers for the cantaloupe.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 74,
+    "timestamp": "2026-08-07 21:14:26",
+    "mode": "VOICE",
+    "query": "So mean use",
+    "intent": "general_topic",
+    "response": "Here is the analysis of Some Answered Questions: Some Answered Questions is a compilation of table talks of ʻAbdu'l-Bahá that were collected by Laura Clifford Barney between 1904 and 1906 across several pilgrimages. The book was first published in E...",
+    "topic_context": null
+  },
+  {
+    "id": 75,
+    "timestamp": "2026-08-07 21:14:38",
+    "mode": "VOICE",
+    "query": "Slowly",
+    "intent": "general_topic",
+    "response": "Here is the analysis of Slowly: Slowly may refer to:Slowly (app), Hong Kongese delayed messaging application\nSlowly (album), by Ghost, 1994\n\"Slowly\" (song), by Webb Pierce, 1954\n\"Slowly\", by Infected Mushroom from Legend of the Blac...",
+    "topic_context": null
+  },
+  {
+    "id": 76,
+    "timestamp": "2026-08-07 21:14:51",
+    "mode": "VOICE",
+    "query": "Hello, I am Mr. President of the United States.  Hello, Mr. President.  Show me news.  Hello.",
+    "intent": "real_time_news",
+    "response": "Here are top Global news stories. First: GOP Sen. Lisa Murkowski comes out against Todd Blanche for attorney general, putting his nomination in jeopardy from NBC News. Second: Live updates: Teen gunman dead after killing teachers in Thailand’s worst school shooting in years. Third: Trump targets birthright citizenship. And, Iran aims to ban U.S. from Strait of Hormuz.",
+    "topic_context": null
+  },
+  {
+    "id": 77,
+    "timestamp": "2026-08-07 21:15:08",
+    "mode": "VOICE",
+    "query": "Please listen to this.  Okay?  I'm not sure.  I'm not sure.  I'm not sure.",
+    "intent": "general_topic",
+    "response": "I processed 'Please listen to this.  Okay?  I'm not sure.  I'm not sure.  I'm not sure.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 78,
+    "timestamp": "2026-08-07 21:15:22",
+    "mode": "VOICE",
+    "query": "A roll-off property in business.  A roll.  A roll-off.",
+    "intent": "general_topic",
+    "response": "I processed 'A roll-off property in business.  A roll.  A roll-off.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 79,
+    "timestamp": "2026-08-07 21:15:37",
+    "mode": "VOICE",
+    "query": "profit, business where profit till you have set up the end of the profit  then buying profit both can be said, that role of profit and business",
+    "intent": "general_topic",
+    "response": "I processed 'profit, business where profit till you have set up the end of the profit  then buying profit both can be said, that role of profit and business'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 80,
+    "timestamp": "2026-08-07 21:15:52",
+    "mode": "VOICE",
+    "query": "It's a really, it's a little bit annoying and it's a little bit too big for us to go.  It's a little bit too big for us to go.",
+    "intent": "general_topic",
+    "response": "I processed 'It's a really, it's a little bit annoying and it's a little bit too big for us to go.  It's a little bit too big for us to go.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 81,
+    "timestamp": "2026-08-07 21:16:05",
+    "mode": "VOICE",
+    "query": "I'm happy to see you on that.  Just take a look.  Take a look.  Take a look.  Take a look.  Take a look.  Take a look.  Take a look.",
+    "intent": "general_topic",
+    "response": "I processed 'I'm happy to see you on that.  Just take a look.  Take a look.  Take a look.  Take a look.  Take a look.  Take a look.  Take a look.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 82,
+    "timestamp": "2026-08-07 21:16:20",
+    "mode": "VOICE",
+    "query": "I'm going to go ahead and see the next meeting.  I'm going to go ahead and see the next meeting.  I'm going to talk to you all about this on screen.  I'm going to go ahead and see the next meeting.",
+    "intent": "general_topic",
+    "response": "I processed 'I'm going to go ahead and see the next meeting.  I'm going to go ahead and see the next meeting.  I'm going to talk to you all about this on screen.  I'm going to go ahead and see the next meeting.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 83,
+    "timestamp": "2026-08-07 21:16:33",
+    "mode": "VOICE",
+    "query": "I think that's why he's getting on with his host.  He's going to catch him.  He's going to catch him.  He's going to catch him.  He's going to catch him.",
+    "intent": "general_topic",
+    "response": "I processed 'I think that's why he's getting on with his host.  He's going to catch him.  He's going to catch him.  He's going to catch him.  He's going to catch him.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 84,
+    "timestamp": "2026-08-07 21:16:46",
+    "mode": "VOICE",
+    "query": "That's about that.  Yes.  Can you hear something?",
+    "intent": "general_topic",
+    "response": "I processed 'That's about that.  Yes.  Can you hear something?'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 85,
+    "timestamp": "2026-08-07 21:17:01",
+    "mode": "VOICE",
+    "query": "Thank you very much.",
+    "intent": "general_topic",
+    "response": "Here is the analysis of Thank You Very Much (Margaret song): \"Thank You Very Much\" is a song by Polish singer Margaret. It was included on her first extended play (EP) All I Need (2013), and later also on her debut studio album Add the Blonde (2014). The song w...",
+    "topic_context": null
+  },
+  {
+    "id": 86,
+    "timestamp": "2026-08-07 21:17:17",
+    "mode": "VOICE",
+    "query": "It's so important, it's just, it's just, it's really good.  The way you open, we might survive one generation,  but I think it's harder than we have got.",
+    "intent": "general_topic",
+    "response": "I processed 'It's so important, it's just, it's just, it's really good.  The way you open, we might survive one generation,  but I think it's harder than we have got.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 87,
+    "timestamp": "2026-08-07 21:17:31",
+    "mode": "VOICE",
+    "query": "At the end, sir, I know it's important, including a very new judge in the office, and I think that he is not here yet.  Okay, thanks.",
+    "intent": "general_topic",
+    "response": "I processed 'At the end, sir, I know it's important, including a very new judge in the office, and I think that he is not here yet.  Okay, thanks.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 88,
+    "timestamp": "2026-08-07 21:17:46",
+    "mode": "VOICE",
+    "query": "WikiVidi.com",
+    "intent": "launch_website",
+    "response": "Opening wikividi.com.",
+    "topic_context": null
+  },
+  {
+    "id": 89,
+    "timestamp": "2026-08-07 21:18:02",
+    "mode": "VOICE",
+    "query": "I am a female.  What?  Is it good?",
+    "intent": "general_topic",
+    "response": "I processed 'I am a female.  What?  Is it good?'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 90,
+    "timestamp": "2026-08-07 21:18:17",
+    "mode": "VOICE",
+    "query": "I will get out of this village.  It's too long.  It's too long.  It's too long.  It's too long.",
+    "intent": "general_topic",
+    "response": "I processed 'I will get out of this village.  It's too long.  It's too long.  It's too long.  It's too long.'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file.",
+    "topic_context": null
+  },
+  {
+    "id": 91,
+    "timestamp": "2026-08-07 21:18:33",
+    "mode": "VOICE",
+    "query": "Open Google.",
+    "intent": "open_application",
+    "response": "Launching google..",
+    "topic_context": null
+  },
+  {
+    "id": 92,
+    "timestamp": "2026-08-07 21:35:13",
+    "mode": "VOICE",
+    "query": "Open YouTube",
+    "intent": "open_application",
+    "response": "Launching youtube.",
+    "topic_context": null
+  }
+]

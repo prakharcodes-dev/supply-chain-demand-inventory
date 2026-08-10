@@ -20,18 +20,44 @@ class ContentAnalyzer:
         }
 
     # -------------------------------------------------------------
-    # 1. LIVE NEWS ANALYZER
+    # 1. LIVE NEWS ANALYZER (Category Filtering & Summarization)
     # -------------------------------------------------------------
-    def analyze_news(self, topic=None, limit=5):
-        """Fetches and synthesizes top news headlines for global or specific topics."""
+    def analyze_news(self, topic=None, category=None, limit=5):
+        """
+        Fetches live news headlines, filters by category/topic, and summarizes key stories.
+        Categories supported: technology, business, science, sports, entertainment, health, world, politics.
+        """
         try:
-            if topic:
+            category_urls = {
+                "technology": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+                "tech": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+                "business": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
+                "science": "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en",
+                "sports": "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en",
+                "entertainment": "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
+                "health": "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-US&gl=US&ceid=US:en",
+                "world": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+            }
+
+            # Check if topic is actually a category name
+            clean_topic = topic.strip().lower() if topic else None
+            if clean_topic in category_urls:
+                category = clean_topic
+                topic = None
+
+            if category and category.lower() in category_urls:
+                rss_url = category_urls[category.lower()]
+                title_header = f"Live News Analysis: {category.title()} Category"
+                cat_name = category.title()
+            elif topic:
                 encoded_topic = urllib.parse.quote(topic)
                 rss_url = f"https://news.google.com/rss/search?q={encoded_topic}&hl=en-US&gl=US&ceid=US:en"
                 title_header = f"Live News Analysis on '{topic.title()}'"
+                cat_name = topic.title()
             else:
                 rss_url = "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"
                 title_header = "Top Global News Analysis"
+                cat_name = "Global"
 
             req = urllib.request.Request(rss_url, headers=self.headers)
             with urllib.request.urlopen(req, timeout=5) as response:
@@ -46,7 +72,6 @@ class ContentAnalyzer:
                 pub_date = item.find('pubDate').text if item.find('pubDate') is not None else ""
                 link = item.find('link').text if item.find('link') is not None else ""
                 
-                # Clean title (remove source suffix if present)
                 clean_title = re.sub(r' - [^-]+$', '', title)
                 source_match = re.search(r' - ([^-]+)$', title)
                 source = source_match.group(1) if source_match else "Major Publisher"
@@ -62,18 +87,33 @@ class ContentAnalyzer:
                 return {
                     "status": "error",
                     "header": title_header,
+                    "category": cat_name,
                     "message": "No news articles found for this query.",
-                    "spoken_summary": "I could not find any recent news articles matching your request."
+                    "spoken_summary": f"I could not find any recent news articles in the {cat_name} section."
                 }
 
-            # Generate natural spoken summary
-            top_headlines = [f"{n['title']} from {n['source']}" for n in news_list[:3]]
-            spoken_summary = f"Here are top news stories. First: {top_headlines[0]}. Second: {top_headlines[1]}." if len(top_headlines) > 1 else f"Top story: {top_headlines[0]}."
+            # Generate multi-sentence article summary
+            top_headlines = [f"{n['title']} (Source: {n['source']})" for n in news_list[:3]]
+            summary_bullet_points = [f"• {n['title']} — Reported by {n['source']}" for n in news_list[:4]]
+            
+            if len(top_headlines) >= 3:
+                spoken_summary = (f"Here are top {cat_name} news stories. "
+                                  f"First: {news_list[0]['title']} from {news_list[0]['source']}. "
+                                  f"Second: {news_list[1]['title']}. "
+                                  f"Third: {news_list[2]['title']}.")
+            elif len(top_headlines) == 2:
+                spoken_summary = (f"Here are top stories in {cat_name}. "
+                                  f"First: {news_list[0]['title']} from {news_list[0]['source']}. "
+                                  f"Second: {news_list[1]['title']}.")
+            else:
+                spoken_summary = f"Top story in {cat_name}: {news_list[0]['title']} from {news_list[0]['source']}."
 
             return {
                 "status": "success",
                 "header": title_header,
+                "category": cat_name,
                 "articles": news_list,
+                "summary_bullets": summary_bullet_points,
                 "spoken_summary": spoken_summary
             }
 
@@ -82,7 +122,7 @@ class ContentAnalyzer:
                 "status": "error",
                 "header": "News Analysis Error",
                 "message": f"Unable to fetch live news: {str(e)}",
-                "spoken_summary": "I encountered an error trying to fetch the latest news."
+                "spoken_summary": "I encountered an error trying to fetch the latest news feeds."
             }
 
     # -------------------------------------------------------------
