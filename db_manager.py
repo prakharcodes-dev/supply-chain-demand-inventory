@@ -79,6 +79,10 @@ class DatabaseManager:
         chats = self._load_data()
         return chats[-limit:] if len(chats) >= limit else chats
 
+    def get_recent_chats(self, limit=10):
+        """Alias for get_recent_history to support get_recent_chats callers."""
+        return self.get_recent_history(limit=limit)
+
     def search_history(self, keyword, limit=15):
         """Searches conversation history in JSON file for matching keyword or phrase."""
         if not keyword or not keyword.strip():

@@ -1,8 +1,10 @@
 import os
 import sys
 import time
+import re
 import webbrowser
 import subprocess
+import random
 
 # Ensure UTF-8 output encoding for Windows terminal
 if sys.platform == 'win32':
@@ -15,35 +17,44 @@ from rich.table import Table
 from rich.text import Text
 from rich.prompt import Prompt
 
+from config.settings import Settings
 from location_service import LocationAndTimeService
 from system_analyzer import SystemAnalyzer
 from voice_engine import VoiceEngine
 from content_analyzer import ContentAnalyzer
 from db_manager import DatabaseManager
 from system_navigator import SystemNavigator
-
-console = Console()
+from voice.voice_assistant import VoiceAssistant
+from core.nlp_router import NLPRouter
+from core.tool_safety import ToolSafetyGate
+from core.console_io import console, safe_console_print, safe_cli_input
 
 class JarviusAssistant:
     """
-    JARVIUS Universal AI System & Voice Assistant (v3.5 Terminal Core).
+    JARVIUS Universal AI Personal Assistant (v4.0 Phase 1-17 Architecture Engine).
     
-    Integrated Capabilities:
-    1. Intelligent System Health Diagnostics & Abnormal PC Behavior Engine
-    2. SQLite Conversation History Database (Save, Search, Load Past Chats)
-    3. Real-Time News Analysis with Category Filters & Multi-Article Summaries
-    4. System Navigation (Open Apps, Folders, Drives, File Search, Website Launcher)
-    5. Geolocation & Time Services
-    6. Local OpenAI Whisper AI Voice Engine & PyTTSx3 Speech Synthesis
+    Capabilities:
+    1. Multilingual World Languages Support (99+ World Languages with Auto Identification)
+    2. Continuous Hands-Free Voice & Communication Pipeline (8-State Machine)
+    3. Active Conversational Listening Window (8s Follow-Up without repeating Wake Word)
+    4. Real-Time VAD & Adaptive Silence Detection (0.5s pause tolerance, 1.0s sustained silence)
+    5. GPU-Accelerated Local Transcription on NVIDIA RTX 3050 (Faster-Whisper CUDA float16)
+    6. Non-Blocking Interruptible Local Text-to-Speech Engine with Barge-In Cancellation
+    7. Natural Language Router (NLP Intent Classifier & Normalized App/Site Matching)
+    8. Tool Execution Safety Gates (Explicit Verbal/Text Confirmation for Destructive Actions)
+    9. Multi-Microphone Querying, Selection & Hardware Fallback Recovery
+    10. Real-Time Data Analysis: Live System Health Diagnostics, IP Geolocation, Real-Time RSS News Feeds & Live Knowledge Synthesis
     """
 
     def __init__(self):
         self.time_loc_svc = LocationAndTimeService()
         self.analyzer = SystemAnalyzer()
-        self.voice = VoiceEngine()
+        self.voice_assistant = VoiceAssistant(command_callback=self.process_command_quiet)
+        self.voice = VoiceEngine(assistant=self.voice_assistant)
         self.content_analyzer = ContentAnalyzer()
         self.db = DatabaseManager()
         self.navigator = SystemNavigator()
+        self.safety_gate = ToolSafetyGate()
         self.running = True
 
     def display_banner(self):
@@ -55,98 +66,187 @@ class JarviusAssistant:
   ██  ██  ██   ██ ██   ██  ██  ██  ██ ██    ██      ██ 
    ████   ██   ██ ██   ██   ████   ██  ██████  ███████ 
         """
+        hw_info = self.voice_assistant.check_hardware()
+        gpu_str = f"GPU ({hw_info['stt_device'].upper()} {hw_info['stt_compute']})" if hw_info['stt_device'] == 'cuda' else "CPU Fallback"
+
         console.clear()
         console.print(Panel(
             Text(banner_text, style="bold cyan") + 
-            Text("\n[+] JARVIUS VOICE & SYSTEM ASSISTANT v3.5", style="bold white center") +
-            Text("\nIntelligent System Health | SQLite History | News Summarizer | Drive Navigator | Whisper AI Voice", style="dim cyan center"),
+            Text("\n[+] JARVIUS ADVANCED VOICE & COMMUNICATION ASSISTANT v4.0", style="bold white center") +
+            Text(f"\n8-State Voice Machine | {gpu_str} | Active Follow-up Window | Real-Time Data Analysis | NLP Router | Safety Gates", style="dim cyan center"),
             title="[bold yellow]SYSTEM ONLINE[/bold yellow]",
             border_style="cyan"
         ))
 
-    def process_command(self, query, is_voice_input=True):
-        """Parses user intent and dispatches tasks to specialized engines."""
-        if not query or not query.strip():
-            return
+    def process_command_quiet(self, query):
+        """Processes command from background voice assistant callback and returns response text without duplicate TTS."""
+        return self.process_command(query, is_voice_input=True, speak_output=False)
 
-        cmd = query.lower().strip()
+    def _output_response(self, text, is_voice_input, speak_output):
+        """Helper to speak response via VoiceEngine only when requested."""
+        if speak_output:
+            self.voice.respond(text, is_voice_input=is_voice_input)
+
+    def process_command(self, query, is_voice_input=True, speak_output=True):
+        """Parses user intent via NLP Router and dispatches tasks to specialized engines with Tool Safety Gates."""
+        if not query or not str(query).strip():
+            msg = "Please provide a valid command."
+            console.print(f"[yellow][!] {msg}[/yellow]")
+            return msg
+
+        cmd = str(query).lower().strip()
         mode_str = "VOICE" if is_voice_input else "TEXT"
         console.print(f"\n[bold green]> Command Received ({mode_str}):[/bold green] [bold white]\"{query}\"[/bold white]")
 
-        intent = "general"
+        # -------------------------------------------------------------
+        # 0. GREETINGS & WAKE-WORD RESPONSES (HIGHEST PRIORITY)
+        # -------------------------------------------------------------
+        greeting_words = ["hey jarvis", "hey jardvis", "hey, jardvis", "hey, jarvis", "jardvis", "jarvis", "hi jarvis", "hi jardvis", "hello jarvis", "hello jardvis", "namaste jarvis", "namaste", "hello", "hi", "hey"]
+        clean_cmd_text = re.sub(r'[?\!\,\;]', '', cmd).strip()
+        
+        nlp_res = NLPRouter.classify_intent(query)
+        intent = nlp_res["action_name"]
+
+        if nlp_res["intent_type"] == "GREETING" or intent == "greeting" or clean_cmd_text in greeting_words:
+            greetings = [
+                "Yes sir! JARVIS online and ready. How can I help you?",
+                "Online and ready, sir. What would you like me to do?",
+                "At your service, sir. How can I assist you today?",
+                "Listening, sir. Ready for your command."
+            ]
+            msg = random.choice(greetings)
+            console.print(Panel(Text(msg, style="bold cyan"), title="[+] JARVIS Assistant Online", border_style="cyan"))
+            self._output_response(msg, is_voice_input, speak_output)
+            self.db.save_chat(mode_str, query, msg, intent="greeting")
+            return msg
+
+        # 1. Interruption & Stop Check
+        if intent == "stop" or nlp_res.get("action_name") == "stop" or nlp_res.get("ml_intent") == "STOP" or cmd in ["stop", "quiet", "shh", "stop speaking", "shut up", "cancel", "hush", "be quiet", "silence", "stop talking"]:
+            self.voice.stop_speaking()
+            self.voice_assistant.interrupt_speech()
+            msg = "Playback stopped."
+            console.print(f"[bold yellow][!] {msg}[/bold yellow]")
+            return msg
+
+        # 2. Safety Gate Confirmation Check
+        if self.safety_gate.has_pending_confirmation():
+            confirmed, action, params = self.safety_gate.evaluate_confirmation(cmd)
+            if confirmed:
+                if action == "clear_history":
+                    self.db.clear_history()
+                    msg = "Conversation history database has been cleared."
+                    console.print(f"[bold red][!] {msg}[/bold red]")
+                    self._output_response(msg, is_voice_input, speak_output)
+                    return msg
+            else:
+                msg = "Action cancelled."
+                console.print(f"[bold yellow][!] {msg}[/bold yellow]")
+                self._output_response(msg, is_voice_input, speak_output)
+                return msg
+
+        # Check if intent requires safety confirmation
+        if nlp_res["requires_confirmation"]:
+            msg = self.safety_gate.request_confirmation(intent, {"target": nlp_res["normalized_target"]})
+            self._output_response(msg, is_voice_input, speak_output)
+            return msg
+
         response_text = ""
 
         # -------------------------------------------------------------
-        # 1. CONVERSATION HISTORY DATABASE COMMANDS
+        # MICROPHONE MANAGEMENT COMMANDS
         # -------------------------------------------------------------
-        if any(w in cmd for w in ["history", "past chat", "previous conversation", "saved chat", "view chats", "show chats"]):
-            if "clear" in cmd or "delete" in cmd or "reset" in cmd:
-                self.db.clear_history()
-                msg = "Conversation history database has been cleared."
-                console.print(f"[bold red][!] {msg}[/bold red]")
-                response_text = msg
-                intent = "clear_history"
-            
-            elif "search" in cmd or "find" in cmd:
-                # Search keyword extraction
-                search_term = cmd.replace("search history", "").replace("search chat", "").replace("find history", "").replace("search for", "").strip()
-                if not search_term:
-                    search_term = Prompt.ask("Enter keyword to search in history")
-                
-                results = self.db.search_history(search_term)
-                if results:
-                    table = Table(title=f"[+] Chat History Search Results for '{search_term}'", border_style="yellow")
-                    table.add_column("ID", style="dim white")
-                    table.add_column("Timestamp", style="cyan")
-                    table.add_column("Mode", style="bold magenta")
-                    table.add_column("User Command", style="bold white")
-                    table.add_column("Jarvius Response Preview", style="dim cyan")
+        if any(w in cmd for w in ["microphones", "mics", "select mic", "change mic", "list mics"]):
+            mics = self.voice.list_microphones()
+            if mics:
+                table = Table(title="[+] Available Microphone Input Devices", border_style="cyan")
+                table.add_column("Index", style="dim white")
+                table.add_column("Device Name", style="bold white")
+                table.add_column("Default", style="bold green")
 
-                    for r in results:
-                        resp_preview = (r["response"][:60] + "...") if len(r["response"]) > 60 else r["response"]
-                        table.add_row(str(r["id"]), r["timestamp"], r["mode"], r["query"], resp_preview)
+                for m in mics:
+                    is_def = "YES" if m["is_default"] else "NO"
+                    table.add_row(str(m["index"]), m["name"], is_def)
 
-                    console.print(table)
-                    response_text = f"Found {len(results)} past conversation records matching '{search_term}'."
-                else:
-                    msg = f"No past conversation records found matching '{search_term}'."
-                    console.print(f"[yellow][!] {msg}[/yellow]")
-                    response_text = msg
-                intent = "search_history"
-
+                console.print(table)
+                msg = f"Found {len(mics)} microphone input devices."
             else:
-                # Load recent history
-                history = self.db.get_recent_history(limit=10)
-                stats = self.db.get_stats()
-                if history:
-                    table = Table(title=f"[+] Recent Conversation History (Total Logs: {stats['total_chats']})", border_style="cyan")
-                    table.add_column("ID", style="dim white")
-                    table.add_column("Timestamp", style="cyan")
-                    table.add_column("Mode", style="bold magenta")
-                    table.add_column("User Query", style="bold white")
-                    table.add_column("Jarvius Response", style="dim cyan")
+                msg = "No audio input microphones detected."
+                console.print(f"[yellow][!] {msg}[/yellow]")
 
-                    for r in history:
-                        resp_prev = (r["response"][:65] + "...") if len(r["response"]) > 65 else r["response"]
-                        table.add_row(str(r["id"]), r["timestamp"], r["mode"], r["query"], resp_prev)
-
-                    console.print(table)
-                    response_text = f"Loaded recent conversation history. Total stored chats: {stats['total_chats']}."
-                else:
-                    msg = "No conversation history logged yet."
-                    console.print(f"[yellow][!] {msg}[/yellow]")
-                    response_text = msg
-                intent = "load_history"
-
-            self.voice.respond(response_text, is_voice_input=is_voice_input)
-            self.db.save_chat(mode_str, query, response_text, intent=intent)
-            return
+            self._output_response(msg, is_voice_input, speak_output)
+            return msg
 
         # -------------------------------------------------------------
-        # 2. INTELLIGENT SYSTEM HEALTH MONITORING & ABNORMAL BEHAVIOR DIAGNOSTICS
+        # 1. MULTILINGUAL WORLD LANGUAGES COMMANDS
         # -------------------------------------------------------------
-        elif any(w in cmd for w in ["analyze system", "system health", "diagnose", "abnormal behavior", "pc status", "hardware", "cpu", "ram", "memory", "battery", "storage", "disk status"]):
-            console.print("[dim cyan]Running intelligent system health monitoring & anomaly detection...[/dim cyan]")
+        elif any(w in cmd for w in ["language", "languages", "multilingual", "translate"]):
+            if "switch" in cmd or "set" in cmd or "change" in cmd:
+                new_lang = "auto"
+                for code, lang_name in Settings.SUPPORTED_LANGUAGES.items():
+                    if code != "auto" and (code in cmd or lang_name.split()[0].lower() in cmd):
+                        new_lang = code
+                        break
+
+                Settings.STT_LANGUAGE = new_lang
+                lang_display = Settings.SUPPORTED_LANGUAGES.get(new_lang, new_lang)
+                msg = f"Speech language set to '{lang_display}'."
+                console.print(f"[bold green][🌐] {msg}[/bold green]")
+                self._output_response(msg, is_voice_input, speak_output)
+                self.db.save_chat(mode_str, query, msg, intent="set_language")
+                return msg
+            else:
+                table = Table(title="[+] JARVIS Multilingual World Languages Support (99+ Languages)", border_style="bold cyan")
+                table.add_column("Code", style="dim white")
+                table.add_column("Language Name", style="bold white")
+                table.add_column("Auto Identification", style="bold green")
+
+                for code, name in Settings.SUPPORTED_LANGUAGES.items():
+                    table.add_row(code, name, "Supported")
+
+                console.print(table)
+                curr = Settings.SUPPORTED_LANGUAGES.get(Settings.STT_LANGUAGE, Settings.STT_LANGUAGE)
+                msg = f"JARVIS supports 99+ world languages with automatic language identification. Current language mode: {curr}."
+                self._output_response(msg, is_voice_input, speak_output)
+                self.db.save_chat(mode_str, query, msg, intent="list_languages")
+                return msg
+
+        # -------------------------------------------------------------
+        # 2. CONVERSATION HISTORY DATABASE COMMANDS (JSON Format)
+        # -------------------------------------------------------------
+        elif intent == "load_history" or any(w in cmd for w in ["history", "past chat", "previous conversation", "saved chat", "view chats", "show chats"]):
+            if "clear" in cmd or "delete" in cmd or "reset" in cmd:
+                msg = self.safety_gate.request_confirmation("clear_history")
+                self._output_response(msg, is_voice_input, speak_output)
+                return msg
+            
+            chats = self.db.get_recent_chats(limit=5)
+            if not chats:
+                msg = "No saved chat history found in the database."
+                console.print(f"[yellow][!] {msg}[/yellow]")
+            else:
+                table = Table(title="[+] Recent Conversation History (Persistent JSON DB)", border_style="green")
+                table.add_column("Timestamp", style="dim white")
+                table.add_column("Mode", style="bold yellow")
+                table.add_column("User Query", style="bold white")
+                table.add_column("JARVIS Response", style="dim cyan")
+
+                for c in chats:
+                    u_text = c.get("user") or c.get("query", "")
+                    j_text = c.get("jarvis") or c.get("response", "")
+                    table.add_row(c.get("timestamp", "")[:19], c.get("mode", ""), u_text, j_text[:60] + "...")
+
+                console.print(table)
+                msg = f"Loaded {len(chats)} recent saved conversation logs from history database."
+
+            self._output_response(msg, is_voice_input, speak_output)
+            self.db.save_chat(mode_str, query, msg, intent="load_history")
+            return msg
+
+        # -------------------------------------------------------------
+        # 3. REAL-TIME DATA ANALYSIS: INTELLIGENT SYSTEM HEALTH DIAGNOSTICS
+        # -------------------------------------------------------------
+        elif intent == "system_health" or nlp_res.get("ml_intent") in ["BATTERY_STATUS", "RAM_STATUS", "CPU_STATUS", "GPU_STATUS", "STORAGE_STATUS"] or any(w in cmd for w in ["analyze system", "system health", "diagnose", "pc status", "my pc", "hardware", "cpu", "ram", "memory", "battery", "gpu", "storage", "disk"]):
+            console.print("[dim cyan]Running real-time intelligent system health monitoring & anomaly detection...[/dim cyan]")
             report = self.analyzer.analyze_health_and_problems()
             metrics = report["metrics"]
             status = report["health_status"]
@@ -154,10 +254,9 @@ class JarviusAssistant:
 
             status_style = "bold green" if status == "OPTIMAL" else ("bold yellow" if status == "WARNING" else "bold red")
 
-            # Metrics Table
-            table = Table(title=f"[+] System Diagnostics Report (Overall Health: [{status_style}]{status}[/{status_style}])", border_style="cyan")
+            table = Table(title=f"[+] Real-Time System Diagnostics Report (Overall Health: [{status_style}]{status}[/{status_style}])", border_style="cyan")
             table.add_column("Hardware Component", style="bold blue")
-            table.add_column("Utilization / Status Details", style="bold white")
+            table.add_column("Real-Time Utilization / Status Details", style="bold white")
             
             table.add_row("CPU Core Load", f"{metrics['cpu']['total_percent']}% across {metrics['cpu']['logical_cores']} cores ({metrics['cpu']['physical_cores']} physical)")
             table.add_row("RAM Memory", f"{metrics['memory']['ram_percent']}% used ({metrics['memory']['ram_used_gb']} GB used of {metrics['memory']['ram_total_gb']} GB, {metrics['memory']['ram_free_gb']} GB free)")
@@ -171,7 +270,6 @@ class JarviusAssistant:
             
             console.print(table)
 
-            # Detailed Anomaly & Problem Explanation Panel
             if explanations:
                 exp_lines = []
                 for idx, exp in enumerate(explanations, 1):
@@ -181,34 +279,17 @@ class JarviusAssistant:
 
                 console.print(Panel("\n".join(exp_lines), title="[!] Detected System Abnormalities & Solutions", border_style="bold red"))
             else:
-                console.print(Panel("[bold green]All hardware parameters operating within optimal thresholds. No anomalies detected.[/bold green]", title="[+] System Health Check", border_style="green"))
+                console.print(Panel("[bold green]All hardware parameters operating within optimal thresholds. No anomalies detected.[/bold green]", title="[+] Real-Time System Health Check", border_style="green"))
 
             spoken_summary = self.analyzer.generate_spoken_report()
-            self.voice.respond(spoken_summary, is_voice_input=is_voice_input)
+            self._output_response(spoken_summary, is_voice_input, speak_output)
             self.db.save_chat(mode_str, query, spoken_summary, intent="system_health")
-            return
+            return spoken_summary
 
         # -------------------------------------------------------------
-        # 3. SYSTEM SUGGESTIONS & OPTIMIZATION ADVICE
+        # 4. REAL-TIME LIVE NEWS ANALYZER & CATEGORY FILTER
         # -------------------------------------------------------------
-        elif any(w in cmd for w in ["suggestion", "suggestions", "advice", "recommendation", "recommendations", "how to fix", "optimize system"]):
-            console.print("[dim cyan]Evaluating system optimization advice...[/dim cyan]")
-            report = self.analyzer.analyze_health_and_problems()
-            suggestions = report["suggestions"]
-
-            sug_text = "\n".join([f"[+] {s}" for s in suggestions])
-            console.print(Panel(sug_text, title="[*] Jarvius System Optimization Advice", border_style="bold yellow"))
-
-            spoken_text = "Here are recommendations for your system. " + " ".join(suggestions)
-            self.voice.respond(spoken_text, is_voice_input=is_voice_input)
-            self.db.save_chat(mode_str, query, spoken_text, intent="system_suggestions")
-            return
-
-        # -------------------------------------------------------------
-        # 4. REAL-TIME NEWS ANALYZER & CATEGORY FILTER
-        # -------------------------------------------------------------
-        elif "news" in cmd:
-            # Extract category or topic
+        elif intent == "real_time_news" or "news" in cmd:
             category = None
             topic = None
 
@@ -223,14 +304,14 @@ class JarviusAssistant:
                         topic = cmd.split(kw, 1)[1].strip()
                         break
 
-            console.print(f"[dim cyan]Fetching and summarizing live news feeds ({category.title() if category else (topic.title() if topic else 'Global')})...[/dim cyan]")
+            console.print(f"[dim cyan]Fetching and summarizing live real-time news feeds ({category.title() if category else (topic.title() if topic else 'Global')})...[/dim cyan]")
             result = self.content_analyzer.analyze_news(topic=topic, category=category)
 
             if result["status"] == "success":
                 table = Table(title=f"[+] {result['header']}", border_style="bold yellow")
-                table.add_column("Headline / Title", style="bold white")
-                table.add_column("Publisher / Source", style="bold cyan")
-                table.add_column("Date", style="dim white")
+                table.add_column("Headline", style="bold white")
+                table.add_column("Source", style="bold cyan")
+                table.add_column("Published Date", style="dim white")
 
                 for item in result["articles"]:
                     table.add_row(item["title"], item["source"], item["pub_date"])
@@ -244,48 +325,33 @@ class JarviusAssistant:
                         border_style="cyan"
                     ))
 
-                self.voice.respond(result["spoken_summary"], is_voice_input=is_voice_input)
+                self._output_response(result["spoken_summary"], is_voice_input, speak_output)
                 response_text = result["spoken_summary"]
             else:
                 console.print(f"[bold red][!] {result['message']}[/bold red]")
-                self.voice.respond(result["spoken_summary"], is_voice_input=is_voice_input)
+                self._output_response(result["spoken_summary"], is_voice_input, speak_output)
                 response_text = result["spoken_summary"]
 
             self.db.save_chat(mode_str, query, response_text, intent="real_time_news")
-            return
+            return response_text
 
         # -------------------------------------------------------------
         # 5. SYSTEM NAVIGATION: APPS, FOLDERS, FILES, DRIVES, WEBSITES
         # -------------------------------------------------------------
-        # Drive Opening Commands (e.g., "open d drive", "open c drive", "open drive e")
-        elif "drive" in cmd:
-            words = cmd.split()
-            drive_let = "C"
-            for w in words:
-                if len(w) == 1 and w.isalpha():
-                    drive_let = w
-                    break
-                elif len(w) == 2 and w[1] == ':' and w[0].isalpha():
-                    drive_let = w[0]
-                    break
-
-            res = self.navigator.open_drive(drive_let)
+        elif intent == "open_drive" or "drive" in cmd:
+            target_drive = nlp_res.get("normalized_target", "C")
+            res = self.navigator.open_drive(target_drive)
             if res["status"] == "success":
                 console.print(f"[bold green][+] {res['message']}[/bold green]")
             else:
                 console.print(f"[bold red][!] {res['message']}[/bold red]")
             
-            self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
+            self._output_response(res["spoken_summary"], is_voice_input, speak_output)
             self.db.save_chat(mode_str, query, res["spoken_summary"], intent="open_drive")
-            return
+            return res["spoken_summary"]
 
-        # Search Files Commands (e.g., "search file report.pdf", "find file main.py")
-        elif "search file" in cmd or "find file" in cmd or "search for file" in cmd or "locate file" in cmd:
-            file_query = (cmd.replace("search file", "")
-                          .replace("find file", "")
-                          .replace("search for file", "")
-                          .replace("locate file", "").strip())
-            
+        elif intent == "search_file" or "search file" in cmd or "find file" in cmd:
+            file_query = nlp_res.get("normalized_target") or cmd.replace("search file", "").replace("find file", "").strip()
             if not file_query:
                 file_query = Prompt.ask("Enter file name to search for")
 
@@ -302,127 +368,64 @@ class JarviusAssistant:
                     table.add_row(m["name"], str(m["size_kb"]), m["path"])
                 
                 console.print(table)
-                self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
+                self._output_response(res["spoken_summary"], is_voice_input, speak_output)
                 response_text = res["spoken_summary"]
             else:
                 console.print(f"[yellow][!] {res['message']}[/yellow]")
-                self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
+                self._output_response(res["spoken_summary"], is_voice_input, speak_output)
                 response_text = res["spoken_summary"]
 
             self.db.save_chat(mode_str, query, response_text, intent="search_file")
-            return
+            return response_text
 
-        # Open Folders / User Directories (e.g., "open downloads", "open documents", "open desktop", "open folder <path>")
-        elif any(k in cmd for k in ["open downloads", "open documents", "open desktop", "open pictures", "open photos", "open videos", "open music", "open folder"]):
-            target = (cmd.replace("open folder", "")
-                      .replace("open", "").strip())
-            
+        elif intent == "open_folder" or any(k in cmd for k in ["open downloads", "open documents", "open desktop", "open pictures", "open photos", "open videos", "open music"]):
+            target = nlp_res.get("normalized_target") or cmd.replace("open folder", "").replace("open", "").strip()
             res = self.navigator.open_folder_or_file(target)
             if res["status"] == "success":
                 console.print(f"[bold green][+] {res['message']}[/bold green]")
             else:
                 console.print(f"[bold red][!] {res['message']}[/bold red]")
 
-            self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
+            self._output_response(res["spoken_summary"], is_voice_input, speak_output)
             self.db.save_chat(mode_str, query, res["spoken_summary"], intent="open_folder")
-            return
+            return res["spoken_summary"]
 
-        # Launch Website Commands (e.g., "launch website github.com", "open google.com", "open youtube")
-        elif cmd.startswith("launch ") or "website" in cmd or "site" in cmd or any(w in cmd for w in [".com", ".org", ".io", ".net"]):
-            target = cmd.replace("launch website", "").replace("launch site", "").replace("open website", "").replace("open site", "").replace("launch", "").replace("open", "").strip()
+        elif intent == "launch_website" or nlp_res.get("ml_intent") == "PLAY_YOUTUBE" or cmd.startswith("launch website") or "website" in cmd or "youtube" in cmd or any(w in cmd for w in [".com", ".org", ".io", ".net"]):
+            target = nlp_res.get("normalized_target") or cmd.replace("launch website", "").replace("launch", "").strip()
             
-            res = self.navigator.launch_website(target)
+            search_query_arg = None
+            if nlp_res.get("ml_intent") == "PLAY_YOUTUBE" or "youtube" in cmd:
+                target = "youtube.com"
+                search_query_arg = query
+
+            res = self.navigator.launch_website(target, search_query=search_query_arg)
             if res["status"] == "success":
                 console.print(f"[bold green][+] {res['message']}[/bold green]")
             else:
                 console.print(f"[bold red][!] {res['message']}[/bold red]")
 
-            self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
+            self._output_response(res["spoken_summary"], is_voice_input, speak_output)
             self.db.save_chat(mode_str, query, res["spoken_summary"], intent="launch_website")
-            return
+            return res["spoken_summary"]
 
-        # Application Launcher Commands (e.g., "open notepad", "open calculator", "open chrome", "open vs code", "open task manager")
-        elif cmd.startswith("open ") or cmd.startswith("run "):
-            target = cmd.replace("open ", "").replace("run ", "").strip()
-            
-            # Check if target is a known app or generic application
+        elif intent == "open_application" or nlp_res.get("ml_intent") == "OPEN_APP" or cmd.startswith("open ") or cmd.startswith("run ") or any(kw in cmd for kw in ["browser", "chrome", "notepad"]):
+            target = nlp_res.get("normalized_target") or cmd.replace("open ", "").replace("run ", "").strip()
             res = self.navigator.open_application(target)
             if res["status"] == "success":
                 console.print(f"[bold green][+] {res['message']}[/bold green]")
             else:
                 console.print(f"[bold red][!] {res['message']}[/bold red]")
 
-            self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
+            self._output_response(res["spoken_summary"], is_voice_input, speak_output)
             self.db.save_chat(mode_str, query, res["spoken_summary"], intent="open_application")
-            return
+            return res["spoken_summary"]
 
         # -------------------------------------------------------------
-        # 6. WEB ARTICLES & URL CONTENT ANALYZER
+        # 6. REAL-TIME DATE, DAY, TIME, & LOCATION COMMANDS
         # -------------------------------------------------------------
-        elif "article" in cmd or "read url" in cmd or "analyze url" in cmd:
-            words = query.split()
-            url = None
-            for w in words:
-                if "http" in w or ".com" in w or ".org" in w or ".net" in w or ".io" in w:
-                    url = w.strip()
-                    break
-
-            if url:
-                console.print(f"[dim cyan]Scraping and analyzing web article '{url}'...[/dim cyan]")
-                res = self.content_analyzer.analyze_url(url)
-                if res["status"] == "success":
-                    console.print(Panel(
-                        f"[bold white]Title:[/bold white] {res['title']}\n"
-                        f"[bold cyan]Word Count:[/bold cyan] {res['word_count']} words (~{res['read_time_mins']} min read)\n\n"
-                        f"[bold yellow]Key Insights:[/bold yellow]\n" + "\n\n".join([f"• {p}" for p in res['key_paragraphs']]),
-                        title="[+] Web Article Analysis",
-                        border_style="cyan"
-                    ))
-                    self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
-                    response_text = res["spoken_summary"]
-                else:
-                    console.print(f"[bold red][!] {res['message']}[/bold red]")
-                    self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
-                    response_text = res["spoken_summary"]
-
-                self.db.save_chat(mode_str, query, response_text, intent="analyze_article")
-                return
-
-        # -------------------------------------------------------------
-        # 7. LOCAL FILE CONTENT ANALYZER
-        # -------------------------------------------------------------
-        elif "analyze file" in cmd or "read file" in cmd:
-            file_path = query.replace("analyze file", "").replace("read file", "").strip()
-            if not file_path:
-                file_path = Prompt.ask("Enter filepath to analyze")
-            
-            console.print(f"[dim cyan]Analyzing file content '{file_path}'...[/dim cyan]")
-            res = self.content_analyzer.analyze_file(file_path)
-            if res["status"] == "success":
-                console.print(Panel(
-                    f"[bold white]File Name:[/bold white] {res['file_name']}\n"
-                    f"[bold cyan]Lines:[/bold cyan] {res['line_count']} | [bold cyan]Size:[/bold cyan] {res['file_size_kb']} KB\n\n"
-                    f"[bold yellow]Content Preview:[/bold yellow]\n{res['preview']}",
-                    title="[+] File Content Analysis",
-                    border_style="magenta"
-                ))
-                self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
-                response_text = res["spoken_summary"]
-            else:
-                console.print(f"[bold red][!] {res['message']}[/bold red]")
-                self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
-                response_text = res["spoken_summary"]
-
-            self.db.save_chat(mode_str, query, response_text, intent="analyze_file")
-            return
-
-        # -------------------------------------------------------------
-        # 8. DATE, DAY, & TIME COMMANDS
-        # -------------------------------------------------------------
-        elif any(w in cmd for w in ["time", "clock", "date", "day", "today"]):
+        elif intent == "time_date" or any(w in cmd for w in ["time", "clock", "date", "day", "today"]):
             time_info = self.time_loc_svc.get_time_info()
-            
-            table = Table(title="[+] Time & Date Overview", border_style="magenta")
+            table = Table(title="[+] Real-Time Date & Time Overview", border_style="magenta")
             table.add_column("Property", style="bold cyan")
             table.add_column("Value", style="bold white")
             table.add_row("Current Time", time_info["time"])
@@ -430,170 +433,102 @@ class JarviusAssistant:
             table.add_row("Formatted Date", time_info["date"])
             console.print(table)
 
-            if "time" in cmd and "date" not in cmd and "day" not in cmd:
-                speech_text = f"The time is {time_info['short_time']}."
-            elif "day" in cmd and "time" not in cmd:
-                speech_text = f"Today is {time_info['day']}."
-            elif "date" in cmd:
-                speech_text = f"Today's date is {time_info['date']}."
-            else:
-                speech_text = time_info["spoken_time"]
-
-            self.voice.respond(speech_text, is_voice_input=is_voice_input)
+            speech_text = time_info["spoken_time"]
+            self._output_response(speech_text, is_voice_input, speak_output)
             self.db.save_chat(mode_str, query, speech_text, intent="time_date")
-            return
+            return speech_text
 
-        # -------------------------------------------------------------
-        # 9. LOCATION & GEOLOCATION COMMANDS
-        # -------------------------------------------------------------
-        elif any(w in cmd for w in ["location", "where am i", "my location", "ip address", "city", "country", "where i am"]):
-            console.print("[dim yellow]Fetching geolocation parameters...[/dim yellow]")
+        elif intent == "location" or any(w in cmd for w in ["location", "where am i", "my location", "ip address", "city"]):
+            console.print("[dim yellow]Fetching real-time IP geolocation parameters...[/dim yellow]")
             loc = self.time_loc_svc.get_location_info()
-
-            table = Table(title="[+] Geographic & Network Location", border_style="green")
+            table = Table(title="[+] Real-Time Geographic & Network Location", border_style="green")
             table.add_column("Property", style="bold cyan")
             table.add_column("Detail", style="bold white")
             table.add_row("City", loc.get("city", "Unknown"))
             table.add_row("Region / State", loc.get("region", "Unknown"))
             table.add_row("Country", loc.get("country", "Unknown"))
             table.add_row("Public IP", loc.get("ip", "Unknown"))
-            table.add_row("ISP / Network", loc.get("isp", "Unknown"))
             table.add_row("Timezone", loc.get("timezone", "Unknown"))
             console.print(table)
 
-            speech_text = loc.get("spoken_location", "Location parameters acquired.")
-            self.voice.respond(speech_text, is_voice_input=is_voice_input)
+            speech_text = f"You are currently located in {loc.get('city', 'your area')}, {loc.get('region', '')}, {loc.get('country', '')}."
+            self._output_response(speech_text, is_voice_input, speak_output)
             self.db.save_chat(mode_str, query, speech_text, intent="location")
-            return
+            return speech_text
 
         # -------------------------------------------------------------
-        # 10. GREETINGS & GENERAL CONVERSATION
-        # -------------------------------------------------------------
-        elif any(w in cmd for w in ["hello", "hi jarvius", "hey jarvius", "who are you", "what can you do"]):
-            reply = ("Hello! I am Jarvius, your universal voice & system assistant. "
-                     "I can monitor system health and PC anomalies, save and search conversation history, "
-                     "fetch live categorized news, open applications, folders, and drives, search files, or launch websites.")
-            console.print(Panel(reply, title="[+] Jarvius", border_style="cyan"))
-            self.voice.respond(reply, is_voice_input=is_voice_input)
-            self.db.save_chat(mode_str, query, reply, intent="greeting")
-            return
-
-        # -------------------------------------------------------------
-        # 11. EXIT COMMANDS
+        # 7. EXIT COMMANDS
         # -------------------------------------------------------------
         elif any(w in cmd for w in ["exit", "quit", "goodbye", "bye", "shutdown"]):
-            farewell = "Goodbye! Jarvius system standing by."
+            farewell = "Goodbye! JARVIS system standing by."
             console.print(f"[bold yellow][*] {farewell}[/bold yellow]")
-            self.voice.respond(farewell, is_voice_input=is_voice_input)
+            self._output_response(farewell, is_voice_input, speak_output)
             self.db.save_chat(mode_str, query, farewell, intent="exit")
             self.running = False
-            return
+            return farewell
 
         # -------------------------------------------------------------
-        # UNRECOGNIZED COMMAND FALLBACK -> Universal Knowledge Synthesis
+        # 8. KNOWLEDGE QUERIES & UNRECOGNIZED INPUT FALLBACK
         # -------------------------------------------------------------
-        else:
-            console.print(f"[dim yellow]Synthesizing analysis for '{query}'...[/dim yellow]")
+        elif intent == "general_topic" or nlp_res.get("ml_intent") == "WIKIPEDIA_SEARCH" or nlp_res.get("intent_type") == "CONVERSATION" or any(cmd.startswith(prefix) for prefix in ["who is ", "what is ", "tell me about ", "explain ", "describe ", "define ", "information about ", "search wikipedia "]):
+            console.print(f"[dim yellow]Synthesizing real-time knowledge analysis for '{query}'...[/dim yellow]")
             res = self.content_analyzer.analyze_topic(query)
             if res["status"] == "success":
                 console.print(Panel(
                     f"[bold white]Subject:[/bold white] {res['title']}\n"
-                    f"[bold yellow]Analysis Summary:[/bold yellow]\n{res['summary']}",
-                    title=f"[+] Analysis: {res['title']}",
+                    f"[bold yellow]Real-Time Analysis Summary:[/bold yellow]\n{res['summary']}",
+                    title=f"[+] Real-Time Analysis: {res['title']}",
                     border_style="blue"
                 ))
-                self.voice.respond(res["spoken_summary"], is_voice_input=is_voice_input)
+                self._output_response(res["spoken_summary"], is_voice_input, speak_output)
                 response_text = res["spoken_summary"]
             else:
                 fallback_msg = f"I processed '{query}'. Ask me to analyze system, show history, fetch tech news, open D drive, or search file."
-                console.print(f"[yellow][?] {fallback_msg}[/yellow]")
-                self.voice.respond(fallback_msg, is_voice_input=is_voice_input)
+                console.print(f"[yellow][!] {fallback_msg}[/yellow]")
+                self._output_response(fallback_msg, is_voice_input, speak_output)
                 response_text = fallback_msg
 
             self.db.save_chat(mode_str, query, response_text, intent="general_topic")
+            return response_text
+        else:
+            fallback_msg = f"I did not understand '{query}'. Please ask a question or state a valid command."
+            console.print(f"[yellow][!] {fallback_msg}[/yellow]")
+            self._output_response(fallback_msg, is_voice_input, speak_output)
+            self.db.save_chat(mode_str, query, fallback_msg, intent="unsupported")
+            return fallback_msg
 
-    def run(self):
-        """Main loop with Persistent (Sticky) Active Mode."""
+    def run_cli_loop(self):
+        """Runs interactive CLI loop allowing continuous voice listening and instant text commands."""
         self.display_banner()
-        
-        has_mic = self.voice.check_microphone()
-        self.active_mode = "v" if has_mic else "t"
+        console.print("[bold yellow][!] Hands-free Voice Mode is ACTIVE. JARVIS is listening...[/bold yellow]")
+        console.print("[dim white]Type commands anytime or press Enter to trigger active voice listening.[/dim white]\n")
 
-        mode_title = "VOICE" if self.active_mode == 'v' else "TEXT"
-        console.print(f"[bold cyan][+] Active Chat Mode: [{mode_title} MODE][/bold cyan]")
-        console.print("[dim]Type 'switch' or 'mode' at any time to change mode. Type 'quit' or 'q' to exit.[/dim]\n")
+        # Start continuous voice assistant in background thread
+        self.voice_assistant.start_listening()
 
-        if has_mic:
-            self.voice.speak("Jarvius system online. Active mode set to voice.")
-        
-        while self.running:
-            try:
-                # ---------------------------------------------------------
-                # TEXT MODE LOOP (Stays in Text Mode until user switches)
-                # ---------------------------------------------------------
-                if self.active_mode == "t":
-                    console.print("\n" + "-" * 60)
-                    console.print("[bold blue][💬 TEXT MODE ACTIVE][/bold blue] [dim](Type 'switch' to change to Voice Mode, 'q' to quit)[/dim]")
-                    typed_cmd = Prompt.ask("[bold blue]Type command[/bold blue]").strip()
-                    
-                    if not typed_cmd:
-                        continue
+        try:
+            while self.running:
+                user_input = safe_cli_input("\n[JARVIUS CLI] > ")
+                if not user_input:
+                    continue
 
-                    if typed_cmd.lower() in ["q", "quit", "exit"]:
-                        self.process_command("exit", is_voice_input=False)
-                        break
-                    elif typed_cmd.lower() in ["switch", "mode", "v", "voice", "switch mode"]:
-                        if not has_mic:
-                            console.print("[bold red][!] Microphone is not available on this system. Remaining in Text Mode.[/bold red]")
-                        else:
-                            self.active_mode = "v"
-                            console.print("[bold green][🎤] Switched to VOICE MODE.[/bold green]")
-                            self.voice.speak("Switched to voice mode.")
-                        continue
+                if user_input.lower() in ["exit", "quit", "q"]:
+                    break
+                elif user_input.lower() in ["microphones", "mics"]:
+                    self.process_command("microphones", is_voice_input=False)
+                elif user_input.lower() == "v":
+                    console.print("[bold cyan][🎤] Voice Mode Listening...[/bold cyan]")
+                else:
+                    self.process_command(user_input, is_voice_input=False)
 
-                    self.process_command(typed_cmd, is_voice_input=False)
+        except KeyboardInterrupt:
+            console.print("\n[bold yellow][!] Keyboard Interrupt. Exiting JARVIS...[/bold yellow]")
 
-                # ---------------------------------------------------------
-                # VOICE MODE LOOP (Stays in Voice Mode until user switches)
-                # ---------------------------------------------------------
-                elif self.active_mode == "v":
-                    if not has_mic:
-                        console.print("[bold yellow][!] No active microphone. Auto-switching to Text Mode.[/bold yellow]")
-                        self.active_mode = "t"
-                        continue
-
-                    console.print("\n" + "-" * 60)
-                    console.print("[bold green][🎤 VOICE MODE ACTIVE][/bold green] [dim](Say command, or type 't'/'switch' to switch to Text Mode, 'q' to quit)[/dim]")
-                    
-                    text, err = self.voice.listen_from_mic(timeout=6, phrase_time_limit=10)
-                    if text:
-                        if text.lower() in ["switch to text", "text mode", "switch mode", "change to text"]:
-                            self.active_mode = "t"
-                            console.print("[bold blue][💬] Switched to TEXT MODE.[/bold blue]")
-                            self.voice.speak("Switched to text mode.")
-                            continue
-                        elif text.lower() in ["exit system", "shutdown system", "quit jarvius", "goodbye"]:
-                            self.process_command("exit", is_voice_input=True)
-                            break
-                        
-                        self.process_command(text, is_voice_input=True)
-                    else:
-                        console.print(f"[yellow][!] {err}[/yellow]")
-                        choice = Prompt.ask("[bold cyan]Select Action[/bold cyan] ([V] Voice | [T] Text Mode | [Q] Quit)", choices=["v", "t", "q", ""], default="v")
-                        if choice.lower() == "q":
-                            self.process_command("exit", is_voice_input=False)
-                            break
-                        elif choice.lower() == "t":
-                            self.active_mode = "t"
-                            console.print("[bold blue][💬] Switched to TEXT MODE.[/bold blue]")
-
-            except KeyboardInterrupt:
-                console.print("\n[bold yellow]Jarvius session terminated by user.[/bold yellow]")
-                break
-            except Exception as e:
-                console.print(f"[bold red]Unexpected error in main loop: {e}[/bold red]")
+        finally:
+            self.voice_assistant.stop_listening()
+            self.voice.stop_speaking()
+            console.print("[bold cyan][+] JARVIUS system offline.[/bold cyan]")
 
 if __name__ == "__main__":
-    assistant = JarviusAssistant()
-    assistant.run()
-
+    app = JarviusAssistant()
+    app.run_cli_loop()

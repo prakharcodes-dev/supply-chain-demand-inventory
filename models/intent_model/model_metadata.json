@@ -1,0 +1,118 @@
+{
+  "model_type": "TfidfVectorizer + MLPClassifier (Neural Network)",
+  "num_intents": 12,
+  "intents": [
+    "BATTERY_STATUS",
+    "CPU_STATUS",
+    "GPU_STATUS",
+    "GREETING",
+    "OPEN_APP",
+    "OPEN_WEBSITE",
+    "PLAY_YOUTUBE",
+    "RAM_STATUS",
+    "STOP",
+    "STORAGE_STATUS",
+    "UNKNOWN",
+    "WIKIPEDIA_SEARCH"
+  ],
+  "evaluation": {
+    "accuracy": 0.9444444444444444,
+    "macro_precision": 0.948882916600308,
+    "macro_recall": 0.943840579710145,
+    "macro_f1": 0.9438830306717492,
+    "weighted_precision": 0.9487966295647454,
+    "weighted_recall": 0.9444444444444444,
+    "weighted_f1": 0.9441769856269006,
+    "inference_latency_ms": 0.003,
+    "num_test_samples": 270,
+    "per_class_report": {
+      "BATTERY_STATUS": {
+        "precision": 0.8076923076923077,
+        "recall": 0.9545454545454546,
+        "f1-score": 0.875,
+        "support": 22.0
+      },
+      "CPU_STATUS": {
+        "precision": 0.9166666666666666,
+        "recall": 0.9565217391304348,
+        "f1-score": 0.9361702127659575,
+        "support": 23.0
+      },
+      "GPU_STATUS": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9523809523809523,
+        "support": 22.0
+      },
+      "GREETING": {
+        "precision": 0.9583333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9787234042553191,
+        "support": 23.0
+      },
+      "OPEN_APP": {
+        "precision": 0.9583333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9787234042553191,
+        "support": 23.0
+      },
+      "OPEN_WEBSITE": {
+        "precision": 0.9523809523809523,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9302325581395349,
+        "support": 22.0
+      },
+      "PLAY_YOUTUBE": {
+        "precision": 0.9166666666666666,
+        "recall": 0.9565217391304348,
+        "f1-score": 0.9361702127659575,
+        "support": 23.0
+      },
+      "RAM_STATUS": {
+        "precision": 0.92,
+        "recall": 1.0,
+        "f1-score": 0.9583333333333334,
+        "support": 23.0
+      },
+      "STOP": {
+        "precision": 1.0,
+        "recall": 0.9545454545454546,
+        "f1-score": 0.9767441860465116,
+        "support": 22.0
+      },
+      "STORAGE_STATUS": {
+        "precision": 0.9565217391304348,
+        "recall": 1.0,
+        "f1-score": 0.9777777777777777,
+        "support": 22.0
+      },
+      "UNKNOWN": {
+        "precision": 1.0,
+        "recall": 0.7727272727272727,
+        "f1-score": 0.8717948717948718,
+        "support": 22.0
+      },
+      "WIKIPEDIA_SEARCH": {
+        "precision": 1.0,
+        "recall": 0.9130434782608695,
+        "f1-score": 0.9545454545454546,
+        "support": 23.0
+      },
+      "accuracy": 0.9444444444444444,
+      "macro avg": {
+        "precision": 0.948882916600308,
+        "recall": 0.943840579710145,
+        "f1-score": 0.9438830306717492,
+        "support": 270.0
+      },
+      "weighted avg": {
+        "precision": 0.9487966295647454,
+        "recall": 0.9444444444444444,
+        "f1-score": 0.9441769856269006,
+        "support": 270.0
+      }
+    }
+  },
+  "dataset_version": "intent_dataset_v1.json",
+  "saved_at": "2026-10-01 16:21:58"
+}

@@ -1,21 +1,101 @@
 import os
 import sys
+import re
+import shutil
+import winreg
 import subprocess
 import webbrowser
-import glob
+import urllib.parse
 from rich.console import Console
 
 console = Console()
+
+def resolve_win_app(app_name):
+    """
+    Resolves the exact Windows executable full path for a given application name using:
+    1. System PATH via shutil.which
+    2. Windows Registry App Paths (HKLM & HKCU \\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths)
+    3. Standard installation candidate paths (Program Files, Program Files (x86), LocalAppData)
+    """
+    if not app_name or not str(app_name).strip():
+        return None
+
+    clean_target = str(app_name).strip().lower()
+
+    # 1. Direct shutil.which check
+    direct_path = shutil.which(clean_target) or shutil.which(clean_target + ".exe")
+    if direct_path and os.path.exists(direct_path):
+        return direct_path
+
+    # 2. Windows Registry App Paths lookup
+    exec_candidates = [clean_target, clean_target + ".exe"]
+    if "chrome" in clean_target:
+        exec_candidates.insert(0, "chrome.exe")
+    elif "notepad" in clean_target:
+        exec_candidates.insert(0, "notepad.exe")
+    elif "calc" in clean_target:
+        exec_candidates.insert(0, "calc.exe")
+    elif "code" in clean_target or "vscode" in clean_target:
+        exec_candidates.insert(0, "Code.exe")
+    elif "edge" in clean_target:
+        exec_candidates.insert(0, "msedge.exe")
+
+    for cand in exec_candidates:
+        for root in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
+            for sub in [f"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\{cand}"]:
+                try:
+                    with winreg.OpenKey(root, sub) as k:
+                        val, _ = winreg.QueryValueEx(k, "")
+                        if val and os.path.exists(val):
+                            return val
+                except Exception:
+                    pass
+
+    # 3. Standard Program Files candidate paths
+    program_files = [
+        os.environ.get("ProgramFiles"),
+        os.environ.get("ProgramFiles(x86)"),
+        os.environ.get("LocalAppData")
+    ]
+
+    standard_candidates = {
+        "chrome": [
+            r"Google\Chrome\Application\chrome.exe"
+        ],
+        "edge": [
+            r"Microsoft\Edge\Application\msedge.exe"
+        ],
+        "code": [
+            r"Microsoft VS Code\Code.exe",
+            r"Programs\Microsoft VS Code\Code.exe"
+        ],
+        "vscode": [
+            r"Microsoft VS Code\Code.exe",
+            r"Programs\Microsoft VS Code\Code.exe"
+        ]
+    }
+
+    for key, rels in standard_candidates.items():
+        if key in clean_target:
+            for pf in program_files:
+                if pf:
+                    for rel in rels:
+                        full_p = os.path.join(pf, rel)
+                        if os.path.exists(full_p):
+                            return full_p
+
+    return None
+
 
 class SystemNavigator:
     """
     JARVIUS System Navigation & Explorer Engine.
     Handles:
-    - Opening Windows applications
+    - Opening Windows applications (with verified executable resolution & zero false success reports)
     - Opening user folders (Downloads, Documents, Desktop, etc.) and custom paths
     - Opening specific drive roots (C:, D:, E:)
     - Fast local file and directory search across the filesystem
-    - Launching websites and web search shortcuts
+    - Launching websites and YouTube search shortcuts
     """
 
     def __init__(self):
@@ -56,9 +136,9 @@ class SystemNavigator:
             "google chrome": "chrome.exe",
             "edge": "msedge.exe",
             "msedge": "msedge.exe",
-            "vs code": "code",
-            "vscode": "code",
-            "code": "code",
+            "vs code": "code.exe",
+            "vscode": "code.exe",
+            "code": "code.exe",
             "spotify": "spotify.exe"
         }
 
@@ -76,54 +156,101 @@ class SystemNavigator:
         }
 
     # -------------------------------------------------------------
-    # 1. APPLICATION LAUNCHER
+    # 1. APPLICATION LAUNCHER (Verified Windows Executables)
     # -------------------------------------------------------------
     def open_application(self, app_name):
-        """Launches a desktop application by name."""
-        clean_name = app_name.strip().lower()
+        """Launches a desktop application by name after verifying executable existence."""
+        if not app_name or not str(app_name).strip():
+            return {
+                "status": "error",
+                "app_name": "",
+                "message": "Application name cannot be empty.",
+                "spoken_summary": "Please specify an application to open."
+            }
 
-        # Check known app registry
-        exec_cmd = self.known_apps.get(clean_name)
-        if exec_cmd:
+        raw_clean = str(app_name).strip().lower()
+
+        # Extract keyword app matching for phrases like "chrome for me" or "my browser"
+        clean_name = raw_clean
+        if "chrome" in raw_clean or "browser" in raw_clean:
+            clean_name = "chrome"
+        elif "notepad" in raw_clean or "text editor" in raw_clean:
+            clean_name = "notepad"
+        elif "calculator" in raw_clean or "calc" in raw_clean:
+            clean_name = "calculator"
+        elif "vscode" in raw_clean or "vs code" in raw_clean or "code" in raw_clean:
+            clean_name = "vscode"
+        elif "terminal" in raw_clean or "cmd" in raw_clean or "command prompt" in raw_clean:
+            clean_name = "cmd"
+        elif "explorer" in raw_clean or "file explorer" in raw_clean:
+            clean_name = "explorer"
+        elif "powershell" in raw_clean:
+            clean_name = "powershell"
+
+        exec_name = self.known_apps.get(clean_name) or self.known_apps.get(raw_clean) or clean_name
+        
+        # Resolve full executable path via winreg, shutil, or candidate paths
+        resolved_path = resolve_win_app(exec_name) or resolve_win_app(clean_name)
+
+        if resolved_path and os.path.exists(resolved_path):
             try:
-                subprocess.Popen([exec_cmd], shell=True)
+                subprocess.Popen([resolved_path], shell=False)
+                display_title = clean_name.title()
                 return {
                     "status": "success",
-                    "app_name": app_name.title(),
-                    "message": f"Successfully launched {app_name.title()}.",
-                    "spoken_summary": f"Opening {app_name.title()}."
+                    "app_name": display_title,
+                    "message": f"Successfully launched {display_title} [{resolved_path}].",
+                    "spoken_summary": f"Opening {display_title}."
                 }
             except Exception as e:
                 return {
                     "status": "error",
                     "app_name": app_name,
-                    "message": f"Failed to start executable '{exec_cmd}': {e}",
+                    "message": f"Failed to start executable '{resolved_path}': {e}",
                     "spoken_summary": f"Could not launch {app_name}."
                 }
 
-        # Generic system start attempt
-        try:
-            os.system(f'start "" "{app_name}"')
-            return {
-                "status": "success",
-                "app_name": app_name.title(),
-                "message": f"Issued system command to launch '{app_name}'.",
-                "spoken_summary": f"Launching {app_name}."
-            }
-        except Exception as e:
-            return {
-                "status": "error",
-                "app_name": app_name,
-                "message": f"Generic launch error: {e}",
-                "spoken_summary": f"Unable to open application {app_name}."
-            }
+        # Fallback for standard Windows system built-ins (notepad, calc, explorer, cmd)
+        if exec_name in ["notepad.exe", "calc.exe", "cmd.exe", "explorer.exe", "control.exe", "taskmgr.exe", "mspaint.exe", "powershell.exe"]:
+            try:
+                subprocess.Popen([exec_name], shell=True)
+                display_title = clean_name.title()
+                return {
+                    "status": "success",
+                    "app_name": display_title,
+                    "message": f"Successfully launched {display_title}.",
+                    "spoken_summary": f"Opening {display_title}."
+                }
+            except Exception as e:
+                return {
+                    "status": "error",
+                    "app_name": app_name,
+                    "message": f"Failed to launch '{exec_name}': {e}",
+                    "spoken_summary": f"Could not launch {app_name}."
+                }
+
+        # If executable cannot be resolved, return clear error WITHOUT false success
+        return {
+            "status": "error",
+            "app_name": app_name,
+            "message": f"Application '{app_name}' was not found on your system.",
+            "spoken_summary": f"I could not find application '{app_name}' on your computer."
+        }
 
     # -------------------------------------------------------------
     # 2. FILE & FOLDER OPENER
     # -------------------------------------------------------------
     def open_folder_or_file(self, target_path):
         """Opens a folder or file using Windows Explorer or default association."""
-        clean_target = target_path.strip().lower()
+        if not target_path or not str(target_path).strip():
+            return {
+                "status": "error",
+                "path": "",
+                "message": "Target path cannot be empty.",
+                "spoken_summary": "Please specify a folder or file to open."
+            }
+
+        clean_target = str(target_path).strip().lower()
 
         # Check known user folders (e.g. "downloads", "documents")
         if clean_target in self.known_folders:
@@ -170,7 +297,7 @@ class SystemNavigator:
     # -------------------------------------------------------------
     def open_drive(self, drive_letter):
         """Opens drive root (e.g. C:, D:, E:) in Windows Explorer."""
-        clean_letter = drive_letter.strip().upper().replace("DRIVE", "").replace(":", "").strip()
+        clean_letter = str(drive_letter).strip().upper().replace("DRIVE", "").replace(":", "").strip()
         if not clean_letter:
             clean_letter = "C"
 
@@ -207,24 +334,22 @@ class SystemNavigator:
         Traverses directories to locate files matching query.
         Defaults to current directory or home directory if root_dir not specified.
         """
-        query_clean = query.strip().lower()
+        query_clean = str(query).strip().lower()
         if not query_clean:
             return {"status": "error", "message": "Search query cannot be empty.", "matches": [], "spoken_summary": "Please specify a file name to search for."}
 
         if not root_dir or not os.path.exists(root_dir):
-            # Default search roots: current working dir first, then user home directory
             search_roots = [os.getcwd(), self.user_dir]
         else:
             search_roots = [root_dir]
 
         matches = []
-        skip_dirs = {".git", ".venv", "__pycache__", "node_modules", "$Recycle.Bin", "System Volume Information", "AppData"}
+        skip_dirs = {"$Recycle.Bin", "System Volume Information", "Windows", ".git", "__pycache__", "node_modules", ".venv"}
 
         for s_root in search_roots:
-            if len(matches) >= limit:
-                break
+            if not os.path.exists(s_root):
+                continue
             for root, dirs, files in os.walk(s_root):
-                # Exclude hidden/system directories for fast search
                 dirs[:] = [d for d in dirs if d not in skip_dirs and not d.startswith(".")]
 
                 for f in files:
@@ -263,21 +388,51 @@ class SystemNavigator:
         }
 
     # -------------------------------------------------------------
-    # 5. WEBSITE LAUNCHER
+    # 5. WEBSITE LAUNCHER & YOUTUBE SEARCH
     # -------------------------------------------------------------
-    def launch_website(self, target):
-        """Launches a URL or known website shortcut in default web browser."""
-        clean_target = target.strip().lower()
+    def launch_website(self, target, search_query=None):
+        """Launches a URL, YouTube search, or known website shortcut in default web browser."""
+        if not target or not str(target).strip():
+            return {
+                "status": "error",
+                "url": "",
+                "message": "Website URL cannot be empty.",
+                "spoken_summary": "Please specify a website address to launch."
+            }
 
+        clean_target = str(target).strip().lower()
+
+        # Handle YouTube Search Queries
+        if ("youtube" in clean_target or clean_target == "youtube.com") and search_query:
+            clean_search = str(search_query).strip()
+            clean_search = re.sub(r'^(i want to watch|play|search|search for|play music|play video)\s+', '', clean_search, flags=re.IGNORECASE).strip()
+            clean_search = re.sub(r'\s+(on|something on)\s+youtube$', '', clean_search, flags=re.IGNORECASE).strip()
+            clean_search = re.sub(r'^\s*something\s+', '', clean_search, flags=re.IGNORECASE).strip()
+            
+            if clean_search and clean_search != "youtube":
+                encoded_q = urllib.parse.quote(clean_search)
+                url = f"https://www.youtube.com/results?search_query={encoded_q}"
+                site_name = f"YouTube Search: '{clean_search}'"
+            else:
+                url = "https://www.youtube.com"
+                site_name = "YouTube"
         # Check known website mapping
-        if clean_target in self.known_websites:
+        elif clean_target in self.known_websites:
             url = self.known_websites[clean_target]
             site_name = clean_target.title()
+        elif clean_target.startswith("http://") or clean_target.startswith("https://"):
+            url = clean_target
+            site_name = clean_target
+        elif re.search(r'\b[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?::\d+)?(?:/.*)?$', clean_target):
+            url = "https://" + clean_target
+            site_name = clean_target
         else:
-            url = target.strip()
-            if not url.startswith("http://") and not url.startswith("https://"):
-                url = "https://" + url
-            site_name = target
+            return {
+                "status": "error",
+                "url": target,
+                "message": f"'{target}' does not represent a valid website URL or domain.",
+                "spoken_summary": f"I could not launch '{target}' because it is not a valid website URL."
+            }
 
         try:
             webbrowser.open(url)
@@ -298,5 +453,5 @@ class SystemNavigator:
 
 if __name__ == "__main__":
     nav = SystemNavigator()
-    print("SEARCH FILE TEST:", nav.search_files("jarvius.py"))
-    print("OPEN APP TEST:", nav.open_application("notepad"))
+    print("CHROME RESOLVE TEST:", nav.open_application("chrome"))
+    print("NONEXISTENT APP TEST:", nav.open_application("nonexistentapp9999"))

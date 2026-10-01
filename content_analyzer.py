@@ -11,7 +11,7 @@ class ContentAnalyzer:
     - Live News Analysis (Global or Topic-based)
     - Web Article & URL Reader & Summarizer
     - Local File & Document Analysis
-    - Knowledge / Topic / AI Model Lookup & Synthesis (Wikipedia REST API)
+    - Real-Time Knowledge / Topic / AI Model Lookup & Synthesis (Wikipedia REST API)
     """
 
     def __init__(self):
@@ -201,11 +201,24 @@ class ContentAnalyzer:
             }
 
     # -------------------------------------------------------------
-    # 3. TOPIC & AI MODEL / CONCEPT ANALYZER (Wikipedia API)
+    # 3. TOPIC & REAL-TIME KNOWLEDGE ANALYZER (Wikipedia API)
     # -------------------------------------------------------------
     def analyze_topic(self, topic):
         """Analyzes any concept, technology, AI model, or historical entity via Wikipedia REST API."""
         try:
+            clean_t = topic.lower().strip()
+            clean_t = re.sub(r'[?\!\,\;]', '', clean_t).strip()
+
+            # Filter out greetings / JARVIS wake words to prevent Wikipedia misclassifications
+            if clean_t in ["jarvis", "jardvis", "hey jarvis", "hey jardvis", "hi jarvis", "hi jardvis", "hello jarvis", "namaste"]:
+                return {
+                    "status": "success",
+                    "title": "JARVIS Assistant",
+                    "description": "AI Personal Assistant",
+                    "summary": "JARVIS (Just A Rather Very Intelligent System) is your personal AI voice & system assistant.",
+                    "spoken_summary": "Yes sir! I am JARVIS, your AI assistant, online and ready for your commands."
+                }
+
             formatted_topic = topic.strip().replace(" ", "_")
             api_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(formatted_topic)}"
 
@@ -216,7 +229,7 @@ class ContentAnalyzer:
                 extract = data.get("extract", "No detailed overview available.")
                 description = data.get("description", "Concept Analysis")
 
-                spoken = f"Here is the analysis of {title}: {extract[:200]}..."
+                spoken = f"Here is the real-time analysis of {title}: {extract[:200]}..."
 
                 return {
                     "status": "success",
@@ -296,5 +309,5 @@ class ContentAnalyzer:
 
 if __name__ == "__main__":
     ca = ContentAnalyzer()
+    print("GREETING TEST:", ca.analyze_topic("Hey, Jardvis.")["spoken_summary"])
     print("NEWS TEST:", ca.analyze_news("AI")["spoken_summary"])
-    print("TOPIC TEST:", ca.analyze_topic("Quantum computing")["spoken_summary"])

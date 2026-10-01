@@ -1,0 +1,205 @@
+import os
+import sys
+import io
+import time
+import wave
+import numpy as np
+from rich.console import Console
+from config.settings import Settings
+
+# Ensure DLL path environment setup for CTranslate2 / CUDA cuBLAS DLLs on Windows
+if sys.platform == 'win32':
+    try:
+        venv_base = os.path.dirname(os.path.dirname(sys.executable))
+        site_packages = os.path.join(venv_base, 'Lib', 'site-packages')
+        dll_paths = [
+            os.path.join(site_packages, 'ctranslate2'),
+            os.path.join(site_packages, 'torch', 'lib'),
+            os.path.join(site_packages, 'nvidia', 'cublas', 'bin'),
+            os.path.join(site_packages, 'nvidia', 'cudnn', 'bin'),
+        ]
+        for p in dll_paths:
+            if os.path.exists(p):
+                os.environ['PATH'] = p + os.pathsep + os.environ.get('PATH', '')
+                if hasattr(os, 'add_dll_directory'):
+                    try:
+                        os.add_dll_directory(p)
+                    except Exception:
+                        pass
+        # Add virtualenv Library/bin if present
+        lib_bin = os.path.join(venv_base, 'Library', 'bin')
+        if os.path.exists(lib_bin):
+            os.environ['PATH'] = lib_bin + os.pathsep + os.environ.get('PATH', '')
+            if hasattr(os, 'add_dll_directory'):
+                try:
+                    os.add_dll_directory(lib_bin)
+                except Exception:
+                    pass
+    except Exception:
+        pass
+
+try:
+    from faster_whisper import WhisperModel
+    HAS_WHISPER = True
+except ImportError:
+    HAS_WHISPER = False
+
+try:
+    import speech_recognition as sr
+    HAS_SR = True
+except ImportError:
+    HAS_SR = False
+
+console = Console()
+
+class SpeechToTextEngine:
+    """
+    GPU-Accelerated Speech-to-Text Engine for JARVIS (Phase 5).
+    Features:
+    - Cached singleton model loading (loads model ONCE, never reloads per command).
+    - CUDA GPU acceleration on NVIDIA RTX 3050 (float16) with automatic CPU fallback (int8).
+    - Custom Initial Prompt Vocabulary Injection (biases Whisper logits toward JARVIS terms).
+    - Configurable STT model selection ("base.en", "base", "small.en", "small").
+    - Explicit language lock to eliminate language auto-detect misclassifications.
+    """
+
+    _cached_model = None
+    _cached_model_params = None
+
+    def __init__(self, model_size=None, device=None, language=None):
+        self.model_size = model_size or Settings.STT_MODEL
+        self.preferred_device = device or Settings.STT_DEVICE
+        self.language = language or Settings.STT_LANGUAGE
+        self.device = "cpu"
+        self.compute_type = "int8"
+        self._cuda_verified = None
+
+    def _verify_cuda_functional(self):
+        """Probes CUDA execution with dummy audio buffer to verify cuBLAS DLL loading."""
+        if self._cuda_verified is not None:
+            return self._cuda_verified
+
+        if not HAS_WHISPER:
+            self._cuda_verified = False
+            return False
+
+        try:
+            import ctranslate2
+            if ctranslate2.get_cuda_device_count() == 0:
+                self._cuda_verified = False
+                return False
+
+            # Test CUDA instantiation and execution on 0.1s dummy PCM
+            test_model = WhisperModel(self.model_size, device="cuda", compute_type=Settings.STT_COMPUTE_TYPE_GPU)
+            wav_io = io.BytesIO()
+            with wave.open(wav_io, 'wb') as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(16000)
+                wf.writeframes(np.zeros(1600, dtype=np.int16).tobytes())
+            wav_io.seek(0)
+            
+            list(test_model.transcribe(wav_io, beam_size=1, language="en")[0])
+            self._cuda_verified = True
+            return True
+        except Exception:
+            self._cuda_verified = False
+            return False
+
+    def _determine_device_and_compute(self):
+        """Determines whether CUDA float16 or CPU int8 should be used."""
+        if self.preferred_device == "cpu":
+            return "cpu", Settings.STT_COMPUTE_TYPE_CPU
+
+        if self._verify_cuda_functional():
+            return "cuda", Settings.STT_COMPUTE_TYPE_GPU
+
+        return "cpu", Settings.STT_COMPUTE_TYPE_CPU
+
+    def load_model(self):
+        """Loads and caches the Faster-Whisper model singleton."""
+        if not HAS_WHISPER:
+            console.print("[bold red]faster-whisper package unavailable.[/bold red]")
+            return None
+
+        target_device, target_compute = self._determine_device_and_compute()
+        cache_key = (self.model_size, target_device, target_compute)
+
+        if SpeechToTextEngine._cached_model is not None and SpeechToTextEngine._cached_model_params == cache_key:
+            self.device = target_device
+            self.compute_type = target_compute
+            return SpeechToTextEngine._cached_model
+
+        if target_device == "cuda":
+            try:
+                console.print(f"[dim cyan][STT] Loading Faster-Whisper on NVIDIA RTX 3050 CUDA GPU (model: '{self.model_size}', compute: '{target_compute}')...[/dim cyan]")
+                model = WhisperModel(self.model_size, device="cuda", compute_type=target_compute)
+                SpeechToTextEngine._cached_model = model
+                SpeechToTextEngine._cached_model_params = cache_key
+                self.device = "cuda"
+                self.compute_type = target_compute
+                return model
+            except Exception as cuda_err:
+                console.print(f"[bold yellow]CUDA GPU init fallback ({cuda_err}). Switching to CPU...[/bold yellow]")
+
+        # Fallback to CPU execution
+        try:
+            console.print(f"[dim cyan][STT] Loading Faster-Whisper on CPU (model: '{self.model_size}', compute: '{Settings.STT_COMPUTE_TYPE_CPU}')...[/dim cyan]")
+            model = WhisperModel(self.model_size, device="cpu", compute_type=Settings.STT_COMPUTE_TYPE_CPU)
+            SpeechToTextEngine._cached_model = model
+            SpeechToTextEngine._cached_model_params = (self.model_size, "cpu", Settings.STT_COMPUTE_TYPE_CPU)
+            self.device = "cpu"
+            self.compute_type = Settings.STT_COMPUTE_TYPE_CPU
+            return model
+        except Exception as cpu_err:
+            console.print(f"[bold red]Whisper model load error: {cpu_err}[/bold red]")
+            return None
+
+    def transcribe_audio(self, wav_io, language=None):
+        """
+        Transcribes WAV audio buffer using local high-precision Whisper STT model
+        with custom initial prompt vocabulary injection.
+        Returns (transcription_text, err_msg).
+        """
+        if wav_io is None:
+            return None, "No audio input provided for transcription."
+
+        if isinstance(wav_io, io.BytesIO):
+            wav_io.seek(0)
+
+        target_lang = language or self.language
+        if target_lang in ["auto", "default"] or "en" in self.model_size:
+            target_lang = "en"
+
+        start_stt_time = time.time()
+        model = self.load_model()
+        if model is not None:
+            try:
+                initial_prompt = getattr(Settings, "STT_INITIAL_PROMPT", None)
+                transcribe_args = {
+                    "beam_size": Settings.STT_BEAM_SIZE,
+                    "temperature": 0.0,
+                    "condition_on_previous_text": False,
+                    "vad_filter": False,
+                    "language": target_lang
+                }
+                if initial_prompt:
+                    transcribe_args["initial_prompt"] = initial_prompt
+
+                segments, info = model.transcribe(wav_io, **transcribe_args)
+                text = " ".join([segment.text for segment in segments]).strip()
+                stt_latency = round(time.time() - start_stt_time, 2)
+                
+                if text:
+                    console.print(f"[dim cyan][STT Latency: {stt_latency}s | Device: {self.device.upper()} ({self.compute_type})][/dim cyan]")
+                    return text, None
+                else:
+                    return None, "Speech was too quiet to transcribe. Please speak clearly into your microphone."
+            except Exception as e:
+                return None, f"Whisper transcription error: {str(e)}"
+
+        return None, "STT Model unavailable."
+
+if __name__ == "__main__":
+    stt = SpeechToTextEngine()
+    print("STT Engine Hardware:", stt._determine_device_and_compute())
