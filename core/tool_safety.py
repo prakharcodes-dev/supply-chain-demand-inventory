@@ -48,20 +48,31 @@ class ToolSafetyGate:
         if not self._pending_action:
             return False, None, None
 
-        resp = user_response.lower().strip()
+        resp = user_response.lower().strip().rstrip(".!?").replace(",", "")
         action = self._pending_action
         params = self._pending_params
+
+        # Do not mistake ordinary words containing "y" for explicit approval.
+        approved = {"yes", "y", "yes please", "confirm", "do it", "do that", "go ahead", "proceed", "okay", "ok", "sure"}
+        declined = {"no", "n", "no thanks", "cancel", "cancel that", "stop", "don't", "dont", "don't do it", "nope"}
+        if resp not in approved and resp not in declined:
+            return None, action, params
 
         # Clear state
         self._pending_action = None
         self._pending_params = None
 
-        if any(w in resp for w in ["yes", "y", "confirm", "do it", "sure", "proceed", "okay", "ok"]):
+        if resp in approved:
             console.print(f"[bold green][✓ SAFETY GATE] Confirmation GRANTED for '{action}'. Executing...[/bold green]")
             return True, action, params
         else:
             console.print(f"[bold red][X SAFETY GATE] Confirmation CANCELLED for '{action}'. Aborting...[/bold red]")
             return False, action, params
+
+    def clear_pending_confirmation(self):
+        """Cancels an outstanding confirmation without executing its action."""
+        self._pending_action = None
+        self._pending_params = None
 
 if __name__ == "__main__":
     gate = ToolSafetyGate()

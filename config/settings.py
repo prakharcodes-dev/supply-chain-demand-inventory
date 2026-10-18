@@ -1,6 +1,21 @@
 import os
 import json
 
+
+def _float_env(name, default):
+    try:
+        return float(os.environ.get(name, default))
+    except (TypeError, ValueError):
+        return float(default)
+
+
+def _int_env(name, default):
+    try:
+        return max(0, int(os.environ.get(name, default)))
+    except (TypeError, ValueError):
+        return int(default)
+
+
 class Settings:
     """
     JARVIS Central Configuration.
@@ -32,13 +47,15 @@ class Settings:
     # Text-to-Speech (TTS) Settings
     # Supported TTS_ENGINE options: "kokoro", "pyttsx3", "auto"
     TTS_ENGINE = "kokoro"
-    TTS_VOICE = "default"
-    TTS_RATE = 175
+    # Uses a locally installed masculine voice when the system provides one;
+    # falls back to its first available voice otherwise.
+    TTS_VOICE = "male"
+    TTS_RATE = 160
     TTS_VOLUME = 1.0
     ENABLE_BARGE_IN = True       # Allows immediate user speech interrupt during TTS output
 
     # Voice Activity Detection (VAD) & Adaptive Silence Thresholds
-    SILENCE_TIMEOUT = 1.0        # Sustained trailing silence (seconds) before stopping recording
+    SILENCE_TIMEOUT = 0.6        # Sustained trailing silence (seconds) before stopping recording
     PAUSE_THRESHOLD = 0.5        # Brief pause allowance (seconds) within speech
     MAX_RECORDING_TIME = 10.0    # Maximum recording duration (seconds)
     MIN_SPEECH_DURATION = 0.2    # Minimum speech duration (seconds) to catch short commands like "yes" / "hi"
@@ -56,6 +73,15 @@ class Settings:
     # Application Behavior
     VOICE_ENABLED = True
     LOG_LEVEL = "INFO"
+
+    # Optional local Ollama integration. Model loading is on-demand by Ollama;
+    # checking /api/tags does not load or download a model.
+    OLLAMA_BASE_URL = os.environ.get("JARVIUS_OLLAMA_URL", "http://localhost:11434")
+    OLLAMA_MODEL = os.environ.get("JARVIUS_OLLAMA_MODEL", "qwen2.5-coder:3b")
+    OLLAMA_CONNECT_TIMEOUT = _float_env("JARVIUS_OLLAMA_CONNECT_TIMEOUT", "2")
+    OLLAMA_READ_TIMEOUT = _float_env("JARVIUS_OLLAMA_READ_TIMEOUT", "180")
+    OLLAMA_KEEP_ALIVE = os.environ.get("JARVIUS_OLLAMA_KEEP_ALIVE", "5m")
+    OLLAMA_HISTORY_TURNS = _int_env("JARVIUS_OLLAMA_HISTORY_TURNS", "4")
 
     # Multilingual World Languages Reference Dictionary
     SUPPORTED_LANGUAGES = {

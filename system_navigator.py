@@ -6,6 +6,7 @@ import winreg
 import subprocess
 import webbrowser
 import urllib.parse
+import time
 from rich.console import Console
 
 console = Console()
@@ -72,6 +73,12 @@ def resolve_win_app(app_name):
         "vscode": [
             r"Microsoft VS Code\Code.exe",
             r"Programs\Microsoft VS Code\Code.exe"
+        ],
+        "opera": [
+            r"Programs\Opera\launcher.exe",
+            r"Programs\Opera\opera.exe",
+            r"Programs\Opera GX\launcher.exe",
+            r"Programs\Opera GX\opera.exe"
         ]
     }
 
@@ -134,6 +141,7 @@ class SystemNavigator:
             "explorer": "explorer.exe",
             "chrome": "chrome.exe",
             "google chrome": "chrome.exe",
+            "opera": "launcher.exe",
             "edge": "msedge.exe",
             "msedge": "msedge.exe",
             "vs code": "code.exe",
@@ -154,6 +162,110 @@ class SystemNavigator:
             "gmail": "https://mail.google.com",
             "maps": "https://maps.google.com"
         }
+        self._start_menu_apps = None
+        self._start_menu_scanned_at = 0.0
+        self._pending_file_matches = []
+
+    @staticmethod
+    def _normalize_item_name(value):
+        value = os.path.splitext(os.path.basename(str(value)))[0].lower()
+        value = re.sub(r"^microsoft\s+", "", value)
+        return re.sub(r"[^a-z0-9]+", "", value)
+
+    def _discover_start_menu_apps(self):
+        """Refreshes a short-lived index of installed Start Menu shortcuts."""
+        now = time.monotonic()
+        if self._start_menu_apps is not None and now - self._start_menu_scanned_at < 5:
+            return self._start_menu_apps
+
+        roots = [
+            os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), r"Microsoft\Windows\Start Menu\Programs"),
+            os.path.join(os.environ.get("APPDATA", ""), r"Microsoft\Windows\Start Menu\Programs"),
+        ]
+        apps = []
+        for base in roots:
+            if not base or not os.path.isdir(base):
+                continue
+            for current, dirs, files in os.walk(base):
+                dirs[:] = [name for name in dirs if name.lower() not in {"startup", "uninstall"}]
+                for filename in files:
+                    if filename.lower().endswith((".lnk", ".exe")):
+                        path = os.path.join(current, filename)
+                        apps.append({"name": os.path.splitext(filename)[0], "path": path})
+
+        self._start_menu_apps = apps
+        self._start_menu_scanned_at = now
+        return apps
+
+    def _find_installed_app_shortcut(self, app_name):
+        query = self._normalize_item_name(app_name)
+        if not query:
+            return None
+        apps = self._discover_start_menu_apps()
+        for app in apps:
+            if self._normalize_item_name(app["name"]) == query:
+                return app
+        partial_matches = [
+            app for app in apps
+            if query in self._normalize_item_name(app["name"])
+        ]
+        if len(partial_matches) == 1:
+            return partial_matches[0]
+
+        return None
+
+    def _open_discovered_app(self, app):
+        path = app["path"]
+        try:
+            if path.lower().endswith(".lnk"):
+                os.startfile(path)
+            else:
+                subprocess.Popen([path], shell=False)
+            return {
+                "status": "success",
+                "app_name": app["name"],
+                "message": f"Successfully launched {app['name']} from its Start Menu shortcut.",
+                "spoken_summary": f"Opening {app['name']}.",
+            }
+        except Exception as e:
+            return {
+                "status": "error",
+                "app_name": app["name"],
+                "message": f"Windows couldn't start '{path}': {e}",
+                "spoken_summary": f"I found {app['name']}, but Windows couldn't start it. Try opening it from the Start menu.",
+            }
+
+    def select_pending_file(self, choice):
+        """Opens a numbered result from the most recent ambiguous file request."""
+        if not self._pending_file_matches:
+            return None
+        text = str(choice).strip().lower().replace("open ", "").replace("the ", "").replace("number ", "")
+        text = re.sub(r"\s+(?:one|file|result)$", "", text)
+        if text in {"cancel", "never mind", "nevermind", "stop"}:
+            self._pending_file_matches = []
+            return {
+                "status": "warning",
+                "message": "File selection cancelled.",
+                "spoken_summary": "Okay, I cancelled the file selection.",
+                "cancelled": True,
+            }
+        aliases = {"first": 1, "1st": 1, "one": 1, "second": 2, "2nd": 2, "two": 2,
+                   "third": 3, "3rd": 3, "three": 3, "fourth": 4, "4th": 4, "four": 4,
+                   "fifth": 5, "5th": 5, "five": 5}
+        number_match = re.search(r"\d+", text)
+        selected = int(number_match.group()) if number_match else aliases.get(text)
+        if selected is None or not 1 <= selected <= len(self._pending_file_matches):
+            return {
+                "status": "warning",
+                "message": "Please choose a listed number, or say cancel.",
+                "spoken_summary": "Please choose one of the numbered matches, or say cancel.",
+            }
+        match = self._pending_file_matches[selected - 1]
+        self._pending_file_matches = []
+        return self._execute_open_path(match["path"], display_name=match["name"])
+
+    def has_pending_file_selection(self):
+        return bool(self._pending_file_matches)
 
     # -------------------------------------------------------------
     # 1. APPLICATION LAUNCHER (Verified Windows Executables)
@@ -169,11 +281,17 @@ class SystemNavigator:
             }
 
         raw_clean = str(app_name).strip().lower()
+        display_name = raw_clean[:1].upper() + raw_clean[1:]
 
         # Extract keyword app matching for phrases like "chrome for me" or "my browser"
         clean_name = raw_clean
-        if "chrome" in raw_clean or "browser" in raw_clean:
+        if "opera" in raw_clean:
+            clean_name = "opera"
+        elif "chrome" in raw_clean:
             clean_name = "chrome"
+        elif "browser" in raw_clean:
+            clean_name = re.sub(r"\b(?:my|the|web)\s+", "", raw_clean)
+            clean_name = re.sub(r"\s*browser\b", "", clean_name).strip() or "browser"
         elif "notepad" in raw_clean or "text editor" in raw_clean:
             clean_name = "notepad"
         elif "calculator" in raw_clean or "calc" in raw_clean:
@@ -188,6 +306,15 @@ class SystemNavigator:
             clean_name = "powershell"
 
         exec_name = self.known_apps.get(clean_name) or self.known_apps.get(raw_clean) or clean_name
+
+        if clean_name == "browser":
+            if webbrowser.open("about:blank"):
+                return {
+                    "status": "success",
+                    "app_name": "Default browser",
+                    "message": "Opened the default browser.",
+                    "spoken_summary": "Opening your default browser.",
+                }
         
         # Resolve full executable path via winreg, shutil, or candidate paths
         resolved_path = resolve_win_app(exec_name) or resolve_win_app(clean_name)
@@ -207,8 +334,17 @@ class SystemNavigator:
                     "status": "error",
                     "app_name": app_name,
                     "message": f"Failed to start executable '{resolved_path}': {e}",
-                    "spoken_summary": f"Could not launch {app_name}."
+                    "spoken_summary": (
+                        f"I can't open {display_name} right now because Windows couldn't start it. "
+                        "Check that it is installed correctly, then try again."
+                    )
                 }
+
+        # Discover apps from current Start Menu shortcuts, so newly installed
+        # apps work without adding names to Jarvius's source code.
+        discovered = self._find_installed_app_shortcut(clean_name)
+        if discovered:
+            return self._open_discovered_app(discovered)
 
         # Fallback for standard Windows system built-ins (notepad, calc, explorer, cmd)
         if exec_name in ["notepad.exe", "calc.exe", "cmd.exe", "explorer.exe", "control.exe", "taskmgr.exe", "mspaint.exe", "powershell.exe"]:
@@ -226,15 +362,79 @@ class SystemNavigator:
                     "status": "error",
                     "app_name": app_name,
                     "message": f"Failed to launch '{exec_name}': {e}",
-                    "spoken_summary": f"Could not launch {app_name}."
+                    "spoken_summary": (
+                        f"I can't open {display_name} right now because Windows couldn't start it. "
+                        "Check that it is installed correctly, then try again."
+                    )
                 }
 
-        # If executable cannot be resolved, return clear error WITHOUT false success
+        # If no app matches, treat the request as a possible local file name.
+        # This supports "open budget.xlsx" without a separate hard-coded route.
+        search_root = None
+        drive_match = re.search(r"\b(?:in|from)\s+(?:the\s+)?([a-z])\s+drive\b", raw_clean)
+        if drive_match:
+            search_root = f"{drive_match.group(1).upper()}:\\"
+            raw_clean = raw_clean[:drive_match.start()] + raw_clean[drive_match.end():]
+        folder_match = re.search(
+            r"\b(?:in|from)\s+(?:my\s+)?(downloads?|documents?|desktop|pictures|photos|videos|music)\b",
+            raw_clean,
+        )
+        if folder_match:
+            folder_name = folder_match.group(1)
+            search_root = self.known_folders.get(folder_name)
+            raw_clean = raw_clean[:folder_match.start()] + raw_clean[folder_match.end():]
+        file_query = re.sub(r"^(?:the\s+)?(?:file|document|documents)(?:\s+named)?\s+", "", raw_clean)
+        file_query = re.sub(r"\s+(?:file|document|documents)$", "", file_query)
+        file_query = re.sub(r"^(?:the|my)\s+", "", file_query)
+        file_query = re.sub(r"\s+", " ", file_query).strip()
+        file_result = self.search_files(file_query, root_dir=search_root, limit=5) if file_query else {"matches": []}
+        matches = file_result.get("matches", [])
+        if matches:
+            query_name = self._normalize_item_name(file_query)
+            matches.sort(key=lambda item: (
+                self._normalize_item_name(item["name"]) != query_name,
+                abs(len(self._normalize_item_name(item["name"])) - len(query_name)),
+            ))
+            if len(matches) == 1:
+                return self._execute_open_path(matches[0]["path"], display_name=matches[0]["name"])
+
+            self._pending_file_matches = matches
+            choices = [f"{index}. {item['name']} — {item['path']}" for index, item in enumerate(matches, 1)]
+            return {
+                "status": "warning",
+                "app_name": app_name,
+                "message": "I found several matching files. Choose one by number:\n" + "\n".join(choices),
+                "spoken_summary": f"I found {len(matches)} matching files. Which one should I open? Say a number from one to {len(matches)}, or say cancel.",
+                "matches": matches,
+            }
+
+        # A request may name a folder rather than an application or file.
+        folder_query = re.sub(r"^(?:the\s+)?folder(?:\s+named)?\s+", "", file_query)
+        folder_query = re.sub(r"\s+folder$", "", folder_query).strip()
+        folder_result = self.search_folders(folder_query, root_dir=search_root, limit=5) if folder_query else {"matches": []}
+        folder_matches = folder_result.get("matches", [])
+        if len(folder_matches) == 1:
+            return self._execute_open_path(folder_matches[0]["path"], display_name=folder_matches[0]["name"])
+        if len(folder_matches) > 1:
+            self._pending_file_matches = folder_matches
+            choices = [f"{index}. {item['name']} — {item['path']}" for index, item in enumerate(folder_matches, 1)]
+            return {
+                "status": "warning",
+                "app_name": app_name,
+                "message": "I found several matching folders. Choose one by number:\n" + "\n".join(choices),
+                "spoken_summary": f"I found {len(folder_matches)} matching folders. Which one should I open? Say a number, or say cancel.",
+                "matches": folder_matches,
+            }
+
+        # If executable or file cannot be resolved, return a useful explanation.
         return {
             "status": "error",
             "app_name": app_name,
-            "message": f"Application '{app_name}' was not found on your system.",
-            "spoken_summary": f"I could not find application '{app_name}' on your computer."
+            "message": f"I couldn't find an app or file named '{app_name}' on your computer.",
+            "spoken_summary": (
+                f"I can't open {display_name} because I couldn't find an app or file with that name. "
+                "Try its full name or full file path."
+            )
         }
 
     # -------------------------------------------------------------
@@ -332,29 +532,40 @@ class SystemNavigator:
     def search_files(self, query, root_dir=None, limit=10):
         """
         Traverses directories to locate files matching query.
-        Defaults to current directory or home directory if root_dir not specified.
+        Searches mounted Windows volumes live unless a root is explicitly supplied.
         """
         query_clean = str(query).strip().lower()
         if not query_clean:
             return {"status": "error", "message": "Search query cannot be empty.", "matches": [], "spoken_summary": "Please specify a file name to search for."}
 
         if not root_dir or not os.path.exists(root_dir):
-            search_roots = [os.getcwd(), self.user_dir]
+            search_roots = [f"{letter}:\\" for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                            if os.path.isdir(f"{letter}:\\")]
+            if not search_roots:
+                search_roots = [os.getcwd(), self.user_dir]
         else:
             search_roots = [root_dir]
 
+        search_roots = list(dict.fromkeys(os.path.normcase(os.path.abspath(root)) for root in search_roots))
+
         matches = []
-        skip_dirs = {"$Recycle.Bin", "System Volume Information", "Windows", ".git", "__pycache__", "node_modules", ".venv"}
+        seen_paths = set()
+        skip_dirs = {"$recycle.bin", "system volume information", "windows",
+                     "program files", "program files (x86)"}
 
         for s_root in search_roots:
             if not os.path.exists(s_root):
                 continue
-            for root, dirs, files in os.walk(s_root):
-                dirs[:] = [d for d in dirs if d not in skip_dirs and not d.startswith(".")]
+            for root, dirs, files in os.walk(s_root, onerror=lambda _error: None):
+                dirs[:] = [d for d in dirs if d.lower() not in skip_dirs]
 
                 for f in files:
                     if query_clean in f.lower():
                         full_p = os.path.join(root, f)
+                        normalized_path = os.path.normcase(os.path.abspath(full_p))
+                        if normalized_path in seen_paths:
+                            continue
+                        seen_paths.add(normalized_path)
                         try:
                             size_kb = round(os.path.getsize(full_p) / 1024, 1)
                         except Exception:
@@ -364,10 +575,13 @@ class SystemNavigator:
                             "path": full_p,
                             "size_kb": size_kb
                         })
-                        if len(matches) >= limit:
-                            break
-                if len(matches) >= limit:
-                    break
+
+        query_name = self._normalize_item_name(query_clean)
+        matches.sort(key=lambda item: (
+            self._normalize_item_name(item["name"]) != query_name,
+            abs(len(self._normalize_item_name(item["name"])) - len(query_name)),
+        ))
+        matches = matches[:max(1, int(limit))]
 
         if not matches:
             return {
@@ -385,6 +599,114 @@ class SystemNavigator:
             "matches": matches,
             "count": len(matches),
             "spoken_summary": spoken
+        }
+
+    def search_folders(self, query, root_dir=None, limit=10):
+        """Searches mounted volumes live without maintaining a path database."""
+        query_clean = str(query).strip().lower()
+        if not query_clean:
+            return {
+                "status": "error", "matches": [],
+                "message": "Folder name cannot be empty.",
+                "spoken_summary": "Tell me the folder name you want me to find.",
+            }
+
+        if root_dir and os.path.isdir(root_dir):
+            search_roots = [root_dir]
+        else:
+            # Search mounted Windows volumes live; Jarvius does not keep a
+            # separate database of user file locations.
+            search_roots = [f"{letter}:\\" for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                            if os.path.isdir(f"{letter}:\\")]
+            if not search_roots:
+                search_roots = [os.getcwd(), self.user_dir]
+        search_roots = list(dict.fromkeys(os.path.normcase(os.path.abspath(root)) for root in search_roots))
+
+        skip_dirs = {"$recycle.bin", "system volume information", "windows",
+                     "program files", "program files (x86)"}
+        matches = []
+        seen_paths = set()
+        for search_root in search_roots:
+            if not os.path.isdir(search_root):
+                continue
+            for current, dirs, _files in os.walk(search_root, onerror=lambda _error: None):
+                dirs[:] = [name for name in dirs if name.lower() not in skip_dirs]
+                for dirname in dirs:
+                    if query_clean not in dirname.lower():
+                        continue
+                    full_path = os.path.join(current, dirname)
+                    key = os.path.normcase(os.path.abspath(full_path))
+                    if key in seen_paths:
+                        continue
+                    seen_paths.add(key)
+                    matches.append({"name": dirname, "path": full_path})
+
+        query_name = self._normalize_item_name(query_clean)
+        matches.sort(key=lambda item: (
+            self._normalize_item_name(item["name"]) != query_name,
+            abs(len(self._normalize_item_name(item["name"])) - len(query_name)),
+        ))
+        matches = matches[:max(1, int(limit))]
+        if not matches:
+            return {
+                "status": "warning", "query": query,
+                "matches": [],
+                "message": f"I couldn't find a folder matching '{query}'.",
+                "spoken_summary": f"I couldn't find a folder matching {query} in the searched locations.",
+            }
+
+        places = "\n".join(f"{index}. {item['name']} — {item['path']}" for index, item in enumerate(matches, 1))
+        summary = (
+            f"I found the folder {matches[0]['name']} at {matches[0]['path']}."
+            if len(matches) == 1
+            else f"I found {len(matches)} matching folders. Their paths are shown on screen."
+        )
+        return {
+            "status": "success", "query": query, "matches": matches,
+            "count": len(matches), "message": places, "spoken_summary": summary,
+        }
+
+    def count_folders(self, drive_letter, progress_callback=None):
+        """Counts accessible folders recursively on a local drive."""
+        letter = str(drive_letter).strip().upper().replace(":", "")
+        drive_path = f"{letter}:\\"
+        if not letter or len(letter) != 1 or not os.path.isdir(drive_path):
+            return {
+                "status": "error", "count": 0,
+                "message": f"Drive {letter or '?'} is not available.",
+                "spoken_summary": f"I can't count folders because drive {letter or '?'} isn't available.",
+            }
+
+        count = 0
+        inaccessible = 0
+        visited = 0
+
+        def on_walk_error(_error):
+            nonlocal inaccessible
+            inaccessible += 1
+
+        try:
+            for _current, dirs, _files in os.walk(drive_path, onerror=on_walk_error):
+                visited += 1
+                count += len(dirs)
+                if progress_callback and visited % 2000 == 0:
+                    progress_callback(visited, count)
+        except OSError as exc:
+            return {
+                "status": "error", "count": count,
+                "message": f"Folder count failed: {exc}",
+                "spoken_summary": f"I couldn't finish counting folders on drive {letter}.",
+            }
+
+        qualifier = "accessible folders"
+        if inaccessible:
+            detail = f" I skipped {inaccessible} locations Windows wouldn't let me read."
+        else:
+            detail = ""
+        summary = f"I counted {count} {qualifier} on drive {letter}, including subfolders.{detail}"
+        return {
+            "status": "success", "count": count, "inaccessible_locations": inaccessible,
+            "message": summary, "spoken_summary": summary,
         }
 
     # -------------------------------------------------------------

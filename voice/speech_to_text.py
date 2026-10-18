@@ -2,8 +2,7 @@ import os
 import sys
 import io
 import time
-import wave
-import numpy as np
+import threading
 from rich.console import Console
 from config.settings import Settings
 
@@ -65,6 +64,7 @@ class SpeechToTextEngine:
 
     _cached_model = None
     _cached_model_params = None
+    _model_lock = threading.Lock()
 
     def __init__(self, model_size=None, device=None, language=None):
         self.model_size = model_size or Settings.STT_MODEL
@@ -72,38 +72,23 @@ class SpeechToTextEngine:
         self.language = language or Settings.STT_LANGUAGE
         self.device = "cpu"
         self.compute_type = "int8"
-        self._cuda_verified = None
+        self._cuda_available = None
 
-    def _verify_cuda_functional(self):
-        """Probes CUDA execution with dummy audio buffer to verify cuBLAS DLL loading."""
-        if self._cuda_verified is not None:
-            return self._cuda_verified
+    def _has_cuda_device(self):
+        """Checks for CUDA availability; model initialization verifies runtime support."""
+        if self._cuda_available is not None:
+            return self._cuda_available
 
         if not HAS_WHISPER:
-            self._cuda_verified = False
+            self._cuda_available = False
             return False
 
         try:
             import ctranslate2
-            if ctranslate2.get_cuda_device_count() == 0:
-                self._cuda_verified = False
-                return False
-
-            # Test CUDA instantiation and execution on 0.1s dummy PCM
-            test_model = WhisperModel(self.model_size, device="cuda", compute_type=Settings.STT_COMPUTE_TYPE_GPU)
-            wav_io = io.BytesIO()
-            with wave.open(wav_io, 'wb') as wf:
-                wf.setnchannels(1)
-                wf.setsampwidth(2)
-                wf.setframerate(16000)
-                wf.writeframes(np.zeros(1600, dtype=np.int16).tobytes())
-            wav_io.seek(0)
-            
-            list(test_model.transcribe(wav_io, beam_size=1, language="en")[0])
-            self._cuda_verified = True
-            return True
+            self._cuda_available = ctranslate2.get_cuda_device_count() > 0
+            return self._cuda_available
         except Exception:
-            self._cuda_verified = False
+            self._cuda_available = False
             return False
 
     def _determine_device_and_compute(self):
@@ -111,12 +96,17 @@ class SpeechToTextEngine:
         if self.preferred_device == "cpu":
             return "cpu", Settings.STT_COMPUTE_TYPE_CPU
 
-        if self._verify_cuda_functional():
+        if self._has_cuda_device():
             return "cuda", Settings.STT_COMPUTE_TYPE_GPU
 
         return "cpu", Settings.STT_COMPUTE_TYPE_CPU
 
     def load_model(self):
+        """Loads the shared Faster-Whisper model once, safely across voice threads."""
+        with SpeechToTextEngine._model_lock:
+            return self._load_model_locked()
+
+    def _load_model_locked(self):
         """Loads and caches the Faster-Whisper model singleton."""
         if not HAS_WHISPER:
             console.print("[bold red]faster-whisper package unavailable.[/bold red]")
@@ -187,7 +177,19 @@ class SpeechToTextEngine:
                     transcribe_args["initial_prompt"] = initial_prompt
 
                 segments, info = model.transcribe(wav_io, **transcribe_args)
-                text = " ".join([segment.text for segment in segments]).strip()
+                accepted_segments = []
+                for segment in segments:
+                    segment_text = str(getattr(segment, "text", "") or "").strip()
+                    if not segment_text:
+                        continue
+                    no_speech_prob = getattr(segment, "no_speech_prob", None)
+                    try:
+                        if no_speech_prob is not None and float(no_speech_prob) >= 0.6:
+                            continue
+                    except (TypeError, ValueError):
+                        pass
+                    accepted_segments.append(segment_text)
+                text = " ".join(accepted_segments).strip()
                 stt_latency = round(time.time() - start_stt_time, 2)
                 
                 if text:

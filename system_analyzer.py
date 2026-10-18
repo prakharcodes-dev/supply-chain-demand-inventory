@@ -58,7 +58,10 @@ class SystemAnalyzer:
     def get_memory_stats(self):
         """Returns RAM and Swap memory details."""
         mem = psutil.virtual_memory()
-        swap = psutil.swap_memory()
+        try:
+            swap = psutil.swap_memory()
+        except Exception:
+            swap = None
 
         def bytes_to_gb(bytes_val):
             return round(bytes_val / (1024 ** 3), 2)
@@ -68,9 +71,9 @@ class SystemAnalyzer:
             "ram_used_gb": bytes_to_gb(mem.used),
             "ram_free_gb": bytes_to_gb(mem.available),
             "ram_percent": mem.percent,
-            "swap_total_gb": bytes_to_gb(swap.total),
-            "swap_used_gb": bytes_to_gb(swap.used),
-            "swap_percent": swap.percent
+            "swap_total_gb": bytes_to_gb(swap.total) if swap else None,
+            "swap_used_gb": bytes_to_gb(swap.used) if swap else None,
+            "swap_percent": swap.percent if swap else None
         }
 
     def get_disk_stats(self):

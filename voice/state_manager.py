@@ -22,12 +22,12 @@ class StateManager:
 
     ALLOWED_TRANSITIONS = {
         VoiceState.IDLE: [VoiceState.WAITING_FOR_WAKE, VoiceState.LISTENING, VoiceState.ERROR],
-        VoiceState.WAITING_FOR_WAKE: [VoiceState.LISTENING, VoiceState.IDLE, VoiceState.ERROR],
+        VoiceState.WAITING_FOR_WAKE: [VoiceState.LISTENING, VoiceState.SPEAKING, VoiceState.IDLE, VoiceState.ERROR],
         VoiceState.LISTENING: [VoiceState.PROCESSING, VoiceState.IDLE, VoiceState.INTERRUPTED, VoiceState.ERROR],
         VoiceState.PROCESSING: [VoiceState.EXECUTING, VoiceState.SPEAKING, VoiceState.WAITING_FOR_WAKE, VoiceState.IDLE, VoiceState.ERROR],
         VoiceState.EXECUTING: [VoiceState.SPEAKING, VoiceState.IDLE, VoiceState.ERROR],
         VoiceState.SPEAKING: [VoiceState.CONVERSATION, VoiceState.IDLE, VoiceState.INTERRUPTED, VoiceState.LISTENING, VoiceState.ERROR],
-        VoiceState.CONVERSATION: [VoiceState.LISTENING, VoiceState.WAITING_FOR_WAKE, VoiceState.IDLE, VoiceState.ERROR],
+        VoiceState.CONVERSATION: [VoiceState.LISTENING, VoiceState.SPEAKING, VoiceState.WAITING_FOR_WAKE, VoiceState.IDLE, VoiceState.ERROR],
         VoiceState.INTERRUPTED: [VoiceState.IDLE, VoiceState.LISTENING, VoiceState.WAITING_FOR_WAKE, VoiceState.ERROR],
         VoiceState.ERROR: [VoiceState.IDLE, VoiceState.WAITING_FOR_WAKE, VoiceState.LISTENING]
     }

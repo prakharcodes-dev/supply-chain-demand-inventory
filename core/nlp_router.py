@@ -64,7 +64,8 @@ class NLPRouter:
     }
 
     GREETING_PHRASES = [
-        "hey jarvis", "hey jardvis", "hi jarvis", "hi jardvis", "hello jarvis", "hello jardvis",
+        "hey jarvis", "hey jardvis", "hey jarvius", "hi jarvis", "hi jardvis", "hi jarvius",
+        "hello jarvis", "hello jardvis", "hello jarvius",
         "jarvis", "jardvis", "namaste jarvis", "namaste", "hello", "hi", "hey"
     ]
 
@@ -153,8 +154,8 @@ class NLPRouter:
     @classmethod
     def _strip_wake_phrase(cls, text):
         for gp in [
-            "hey jarvis", "hey jardvis", "hi jarvis", "hi jardvis", "hello jarvis",
-            "namaste jarvis", "jarvis", "jardvis",
+            "hey jarvis", "hey jardvis", "hey jarvius", "hi jarvis", "hi jardvis", "hi jarvius",
+            "hello jarvis", "hello jardvis", "hello jarvius", "namaste jarvis", "jarvis", "jardvis",
         ]:
             if text.startswith(gp + " "):
                 return text[len(gp):].strip()
@@ -177,6 +178,39 @@ class NLPRouter:
             if key in text.split():
                 return normalized
         return text.strip() or "application"
+
+    @classmethod
+    def _extract_folder_search_target(cls, text):
+        text = cls._strip_wake_phrase(text)
+        match = re.search(
+            r"\b(?:find|locate|search for)\s+(.+?)\s+folder\b",
+            text,
+        )
+        if match:
+            target = match.group(1).strip()
+        else:
+            match = re.search(r"\b(?:find|locate|search for)\s+(?:the\s+)?folder\s+(.+)$", text)
+            target = match.group(1).strip() if match else None
+        if target:
+            target = re.sub(r"\s+(?:in|on|from)\s+(?:the\s+)?[a-z]\s+drive\b.*$", "", target)
+            target = re.sub(r"\s+(?:in|on|from)\s+(?:my\s+)?(?:computer|pc|laptop)\b.*$", "", target)
+            target = re.sub(r"^(?:(?:please|can you|could you)\s+)+", "", target)
+            target = re.sub(r"^(?:(?:me|my|the|a|an)\s+)+", "", target)
+            target = re.sub(r"\s+", " ", target).strip(" .?!\t")
+            return target or None
+        return None
+
+    @classmethod
+    def _extract_folder_count_target(cls, text):
+        text = cls._strip_wake_phrase(text)
+        if not re.search(r"\b(?:how many|count|number of)\b", text):
+            return None
+        if not re.search(r"\bfolders?\b", text):
+            return None
+        drive_match = re.search(r"\b([a-z])\s+drive\b|\bdrive\s+([a-z])\b", text)
+        if drive_match:
+            return (drive_match.group(1) or drive_match.group(2)).upper()
+        return "C"
 
     @classmethod
     def _extract_website_target(cls, text):
@@ -278,9 +312,12 @@ class NLPRouter:
 
         text = cls._strip_wake_phrase(text)
 
-        if "drive" in text:
-            m = re.search(r'\b([a-z])\s*drive\b', text) or re.search(r'\bdrive\s*([a-z])\b', text)
-            drive_let = m.group(1).upper() if m else "C"
+        drive_command = re.fullmatch(
+            r"(?:(?:open|go to)\s+)?(?:the\s+)?(?:([a-z])\s*drive|drive\s*([a-z])|drive)(?:\s+please)?",
+            text,
+        )
+        if drive_command:
+            drive_let = (drive_command.group(1) or drive_command.group(2) or "C").upper()
             return {
                 "intent_type": "ACTION",
                 "action_name": "open_drive",
@@ -297,15 +334,23 @@ class NLPRouter:
                 "requires_confirmation": False
             }
 
-        if any(kw in text for kw in ["downloads", "documents", "desktop", "pictures", "photos", "videos", "music"]):
-            for folder in ["downloads", "documents", "desktop", "pictures", "photos", "videos", "music"]:
-                if folder in text:
-                    return {
-                        "intent_type": "ACTION",
-                        "action_name": "open_folder",
-                        "normalized_target": folder,
-                        "requires_confirmation": False
-                    }
+        folder_target = re.sub(r"^(?:open|launch|run|start|go to)\s+", "", text).strip()
+        folder_target = re.sub(r"\s+folder$", "", folder_target)
+        folder_target = re.sub(r"^(?:my|the)\s+", "", folder_target)
+        folder_aliases = {
+            "download": "downloads", "downloads": "downloads",
+            "document": "documents", "documents": "documents",
+            "desktop": "desktop", "picture": "pictures", "pictures": "pictures",
+            "photo": "photos", "photos": "photos", "video": "videos", "videos": "videos",
+            "music": "music",
+        }
+        if folder_target in folder_aliases:
+            return {
+                "intent_type": "ACTION",
+                "action_name": "open_folder",
+                "normalized_target": folder_aliases[folder_target],
+                "requires_confirmation": False
+            }
 
         if any(kw in text for kw in ["website", "site", ".com", ".org", ".io", ".net"]) or any(re.search(r'\b' + re.escape(s) + r'\b', text) for s in cls.SITE_SYNONYMS.keys()):
             target = cls._extract_website_target(text)
@@ -398,9 +443,12 @@ class NLPRouter:
         """
         text = cls._strip_wake_phrase(text)
 
-        if "drive" in text:
-            m = re.search(r'\b([a-z])\s*drive\b', text) or re.search(r'\bdrive\s*([a-z])\b', text)
-            drive_let = m.group(1).upper() if m else "C"
+        drive_command = re.fullmatch(
+            r"(?:(?:open|go to)\s+)?(?:the\s+)?(?:([a-z])\s*drive|drive\s*([a-z])|drive)(?:\s+please)?",
+            text,
+        )
+        if drive_command:
+            drive_let = (drive_command.group(1) or drive_command.group(2) or "C").upper()
             return {
                 "intent_type": "ACTION",
                 "action_name": "open_drive",
@@ -417,15 +465,23 @@ class NLPRouter:
                 "requires_confirmation": False,
             }
 
-        if any(kw in text for kw in ["downloads", "documents", "desktop", "pictures", "photos", "videos", "music"]):
-            for folder in ["downloads", "documents", "desktop", "pictures", "photos", "videos", "music"]:
-                if folder in text:
-                    return {
-                        "intent_type": "ACTION",
-                        "action_name": "open_folder",
-                        "normalized_target": folder,
-                        "requires_confirmation": False,
-                    }
+        folder_target = re.sub(r"^(?:open|launch|run|start|go to)\s+", "", text).strip()
+        folder_target = re.sub(r"\s+folder$", "", folder_target)
+        folder_target = re.sub(r"^(?:my|the)\s+", "", folder_target)
+        folder_aliases = {
+            "download": "downloads", "downloads": "downloads",
+            "document": "documents", "documents": "documents",
+            "desktop": "desktop", "picture": "pictures", "pictures": "pictures",
+            "photo": "photos", "photos": "photos", "video": "videos", "videos": "videos",
+            "music": "music",
+        }
+        if folder_target in folder_aliases:
+            return {
+                "intent_type": "ACTION",
+                "action_name": "open_folder",
+                "normalized_target": folder_aliases[folder_target],
+                "requires_confirmation": False,
+            }
 
         if any(kw in text for kw in ["location", "where am i", "my location", "ip address", "city", "country"]):
             return {
@@ -462,6 +518,110 @@ class NLPRouter:
         return None
 
     @classmethod
+    def _looks_like_conversation_request(cls, text):
+        return bool(str(text or "").strip())
+
+    @classmethod
+    def _classify_supported_command(cls, text):
+        text = cls._strip_wake_phrase(text)
+        clean = re.sub(r"[^\w\s.]", "", text).strip()
+
+        if re.fullmatch(r"(?:please )?(?:open|launch|start) (?:the )?phone link", clean):
+            return {"intent_type": "ACTION", "action_name": "open_phone_link",
+                    "normalized_target": "phone_link", "requires_confirmation": False}
+
+        if re.search(r"\bcontacts?\b", clean) and re.match(r"^(?:who|what|list|show|display)\b", clean):
+            return {"intent_type": "INFO", "action_name": "list_contacts",
+                    "normalized_target": "local_contacts", "requires_confirmation": False}
+
+        # Calls remain a deterministic local action: targets never go to Ollama.
+        call_text = re.sub(r"^(?:(?:using\s+)?phone\s+link)\s+(?:to\s+)?", "", clean)
+        call = re.fullmatch(r"(?:please\s+)?(?:call|phone|dial)(?:\s+(?:this\s+)?number)?(?:\s+(.+))?", call_text)
+        if call:
+            return {"intent_type": "ACTION", "action_name": "call_contact",
+                    "normalized_target": (call.group(1) or "").strip(),
+                    "requires_confirmation": False}
+
+        if clean in cls.GREETING_PHRASES:
+            return {"intent_type": "GREETING", "action_name": "greeting", "normalized_target": "jarvis", "requires_confirmation": False}
+
+        if re.fullmatch(r"(?:stop|quiet|shh|stop speaking|shut up|cancel|hush|be quiet|silence|stop talking)", clean):
+            return {"intent_type": "ACTION", "action_name": "stop", "normalized_target": "speech", "requires_confirmation": False}
+        if re.fullmatch(r"(?:exit|quit|goodbye|bye|shutdown)", clean):
+            return {"intent_type": "ACTION", "action_name": "exit", "normalized_target": "", "requires_confirmation": False}
+        if clean in {"microphones", "mics", "mic", "list mics"} or re.fullmatch(r"(?:list|show|select|change) (?:my )?(?:microphones|mics|mic)", clean):
+            return {"intent_type": "ACTION", "action_name": "microphones", "normalized_target": "", "requires_confirmation": False}
+        if re.fullmatch(r"(?:list|show) (?:supported )?languages", clean) or clean in {"languages", "multilingual support"}:
+            return {"intent_type": "INFO", "action_name": "list_languages", "normalized_target": "", "requires_confirmation": False}
+        if re.fullmatch(r"(?:set|switch|change) (?:speech )?language(?: to [\w-]+)?", clean):
+            return {"intent_type": "ACTION", "action_name": "set_language", "normalized_target": clean, "requires_confirmation": False}
+        if re.fullmatch(r"(?:show|view|load|open) (?:my )?(?:chat )?history|(?:show|view) (?:my )?(?:past chats|saved chats|previous conversations)", clean):
+            return {"intent_type": "INFO", "action_name": "load_history", "normalized_target": "history", "requires_confirmation": False}
+        if re.search(r"\b(?:clear|delete|reset) (?:my )?(?:chat )?history\b", clean):
+            return {"intent_type": "ACTION", "action_name": "clear_history", "normalized_target": "history", "requires_confirmation": True}
+
+        drive = re.fullmatch(r"(?:(?:open|go to) )?(?:the )?([a-z]) drive", clean)
+        if drive:
+            return {"intent_type": "ACTION", "action_name": "open_drive", "normalized_target": drive.group(1).upper(), "requires_confirmation": False}
+        folders = cls._extract_folder_search_target(clean)
+        if folders:
+            return {"intent_type": "ACTION", "action_name": "search_folder", "normalized_target": folders, "requires_confirmation": False}
+        drive_count = cls._extract_folder_count_target(clean)
+        if drive_count:
+            return {"intent_type": "ACTION", "action_name": "count_folders", "normalized_target": drive_count, "requires_confirmation": False}
+        if re.search(r"\b(?:find|search for|locate)\b", clean) and re.search(r"\bfiles?\b", clean):
+            target = re.sub(r".*?\b(?:search for|search|find|locate)\s+(?:a |the )?files?\s*", "", clean).strip()
+            target = target or re.sub(r".*?\b(?:search for|find|locate)\s+", "", clean).strip()
+            return {"intent_type": "ACTION", "action_name": "search_file", "normalized_target": target, "requires_confirmation": False}
+
+        if clean in {"system health", "pc status"} or re.fullmatch(r"(?:run|check|show|analy[sz]e|diagnose) (?:the )?system health", clean):
+            return {"intent_type": "INFO", "action_name": "system_health", "normalized_target": "system", "requires_confirmation": False}
+        if re.match(r"^(?:please )?(?:check|show|analy[sz]e|diagnose|monitor)\b", clean) and re.search(r"\b(?:system|pc|computer|cpu|processor|ram|memory|battery|gpu|storage|disk)\b", clean):
+            return {"intent_type": "INFO", "action_name": "system_health", "normalized_target": "system", "requires_confirmation": False}
+        if re.search(r"\b(?:my|this) (?:system|pc|computer)\b", clean) and re.search(r"\b(?:health|status|performance|usage)\b", clean):
+            return {"intent_type": "INFO", "action_name": "system_health", "normalized_target": "system", "requires_confirmation": False}
+        if re.fullmatch(r"(?:what is|how much is|check) my (?:cpu|processor|ram|memory|battery|gpu|storage|disk)(?: usage| status| level)?", clean):
+            return {"intent_type": "INFO", "action_name": "system_health", "normalized_target": "system", "requires_confirmation": False}
+        if re.fullmatch(r"how much (?:cpu|processor|ram|memory|battery|gpu|storage|disk)(?: usage| is left)? (?:am i using|is left|do i have)", clean):
+            return {"intent_type": "INFO", "action_name": "system_health", "normalized_target": "system", "requires_confirmation": False}
+        if re.fullmatch(r"how much (?:battery|ram|memory|storage) (?:is|do i have|is left|am i using)(?: remaining| free| available| left| used)?", clean):
+            return {"intent_type": "INFO", "action_name": "system_health", "normalized_target": "system", "requires_confirmation": False}
+        if re.fullmatch(r"(?:battery|cpu|processor|ram|memory|gpu|storage|disk)(?: status| usage| level)", clean):
+            return {"intent_type": "INFO", "action_name": "system_health", "normalized_target": "system", "requires_confirmation": False}
+        if re.fullmatch(r"(?:what is the |what s the )?(?:time|date|day)(?: today)?|what time is it(?: now)?|what is (?:today s )?date|what day is it", clean):
+            return {"intent_type": "INFO", "action_name": "time_date", "normalized_target": "time", "requires_confirmation": False}
+        if re.fullmatch(r"(?:where am i|what is my location|show my location|check my location|my ip address)", clean):
+            return {"intent_type": "INFO", "action_name": "location", "normalized_target": "location", "requires_confirmation": False}
+        if re.fullmatch(r"(?:show|get|read|what is the latest) (?:the )?(?:latest )?news(?: about [\w -]+)?", clean):
+            return {"intent_type": "INFO", "action_name": "real_time_news", "normalized_target": "news", "requires_confirmation": False}
+        if re.fullmatch(r"(?:fetch|show|get|read|give me) (?:the )?(?:latest )?(?:technology |tech |business |science |sports |world )?news", clean):
+            return {"intent_type": "INFO", "action_name": "real_time_news", "normalized_target": "news", "requires_confirmation": False}
+
+        if re.fullmatch(r"play (?:some )?(?:music|a song)(?: on youtube)?|play .+ on youtube", clean):
+            return {"intent_type": "ACTION", "action_name": "launch_website", "normalized_target": "youtube.com", "requires_confirmation": False}
+
+        nav = re.fullmatch(r"(?:can you |please )?(open|launch|run|start|visit|go to|navigate to)\s+(.+)", clean)
+        if nav:
+            verb, target = nav.groups()
+            target = target.strip()
+            if target.startswith(("website ", "site ")):
+                target = target.split(" ", 1)[1]
+            if verb in {"visit", "go to", "navigate to"} or target in cls.SITE_SYNONYMS or re.search(r"\.(?:com|org|net|io|edu|gov|co|in|dev|app|ai|me)$", target):
+                site = cls._extract_website_target(target)
+                if site:
+                    return {"intent_type": "ACTION", "action_name": "launch_website", "normalized_target": site, "requires_confirmation": False}
+            if target in {"downloads", "documents", "desktop", "pictures", "photos", "videos", "music", "downloads folder", "documents folder", "desktop folder"}:
+                return {"intent_type": "ACTION", "action_name": "open_folder", "normalized_target": target.replace(" folder", ""), "requires_confirmation": False}
+            if target == "youtube" or target == "youtube.com":
+                return {"intent_type": "ACTION", "action_name": "launch_website", "normalized_target": "youtube.com", "requires_confirmation": False}
+            if target in cls.APP_SYNONYMS or target in {"chrome", "notepad", "calc", "cmd", "code"}:
+                return {"intent_type": "ACTION", "action_name": "open_application", "normalized_target": cls.APP_SYNONYMS.get(target, target), "requires_confirmation": False}
+            if not re.search(r"\b(?:folder|directory)\b", target):
+                return {"intent_type": "ACTION", "action_name": "open_application", "normalized_target": target, "requires_confirmation": False}
+            return {"intent_type": "UNSUPPORTED", "action_name": "clarify_action", "normalized_target": target, "requires_confirmation": False}
+        return None
+
+    @classmethod
     def classify_intent(cls, query):
         """
         Parses raw natural language text and returns structured intent analysis:
@@ -474,7 +634,7 @@ class NLPRouter:
           "ml_confidence": float | None
         }
         """
-        if not query or not query.strip():
+        if not query or not str(query).strip():
             return {
                 "intent_type": "UNSUPPORTED",
                 "action_name": "unknown",
@@ -484,52 +644,33 @@ class NLPRouter:
                 "ml_confidence": None,
             }
 
+        raw_command = str(query).strip()
+        path_command = re.match(r"^(?:open|launch)\s+(.+)$", raw_command, re.IGNORECASE)
+        if path_command:
+            candidate_path = path_command.group(1).strip().strip('"')
+            candidate_path = os.path.expandvars(os.path.expanduser(candidate_path))
+            if os.path.exists(candidate_path):
+                return {
+                    "intent_type": "ACTION",
+                    "action_name": "open_folder",
+                    "normalized_target": candidate_path,
+                    "requires_confirmation": False,
+                    "ml_intent": None,
+                    "ml_confidence": None,
+                }
+
         _raw_text, text = cls._normalize_text(query)
 
-        # Exact greeting phrases: deterministic (more reliable than ML for wake-only utterances).
-        if text in cls.GREETING_PHRASES:
-            greeting = {
-                "intent_type": "GREETING",
-                "action_name": "greeting",
-                "normalized_target": "jarvis",
-                "requires_confirmation": False,
-            }
-            prediction = cls._predict_ml_intent(query)
-            if prediction:
-                return cls._attach_ml_metadata(greeting, prediction[0], prediction[1])
-            return cls._attach_ml_metadata(greeting, "GREETING", None)
+        deterministic = cls._classify_supported_command(text)
+        if deterministic:
+            return cls._attach_ml_metadata(deterministic, None, None)
 
-        # Destructive / safety-gated actions always use deterministic rules.
-        rule_probe = cls._strip_wake_phrase(text)
-        if "clear history" in rule_probe or "delete history" in rule_probe or "reset chat" in rule_probe:
-            ruled = cls._classify_intent_rules(query, text)
-            return cls._attach_ml_metadata(ruled, None, None)
-
-        prediction = cls._predict_ml_intent(query)
-        if prediction is not None:
-            ml_intent, confidence = prediction
-            if confidence < cls.CONFIDENCE_THRESHOLD:
-                ml_intent = "UNKNOWN"
-
-            if ml_intent != "UNKNOWN":
-                mapped = cls._map_ml_intent_to_result(ml_intent, query, text)
-                if mapped is not None:
-                    return cls._attach_ml_metadata(mapped, ml_intent, confidence)
-
-            non_ml = cls._classify_intent_rules_non_ml(query, text)
-            if non_ml is not None:
-                return cls._attach_ml_metadata(non_ml, "UNKNOWN", confidence)
-            return cls._unknown_intent_result(confidence)
-
-        if not cls._model_missing_warned:
-            cls._model_missing_warned = True
-            print(
-                "[nlp_router] Trained intent model unavailable; using rule-based classification only.",
-                flush=True,
-            )
-
-        ruled = cls._classify_intent_rules(query, text)
-        return cls._attach_ml_metadata(ruled, None, None)
+        return cls._attach_ml_metadata({
+            "intent_type": "CONVERSATION",
+            "action_name": "general_topic",
+            "normalized_target": raw_command,
+            "requires_confirmation": False,
+        }, None, None)
 
 
 if __name__ == "__main__":

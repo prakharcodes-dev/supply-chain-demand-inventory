@@ -131,7 +131,22 @@ class TextToSpeechEngine:
                     engine.setProperty('volume', self.volume)
                     voices = engine.getProperty('voices')
                     if voices:
-                        engine.setProperty('voice', voices[0].id)
+                        preference = str(Settings.TTS_VOICE).strip().lower()
+                        preferred_voice = None
+                        if preference in {"male", "deep"}:
+                            masculine_markers = ("david", "mark", "guy", "male", "daniel", "george", "james")
+                            preferred_voice = next(
+                                (voice for voice in voices
+                                 if any(marker in f"{voice.name} {voice.id}".lower() for marker in masculine_markers)),
+                                None,
+                            )
+                        elif preference not in {"", "default"}:
+                            preferred_voice = next(
+                                (voice for voice in voices
+                                 if preference in f"{voice.name} {voice.id}".lower()),
+                                None,
+                            )
+                        engine.setProperty('voice', (preferred_voice or voices[0]).id)
                     
                     self._active_pyttsx3_engine = engine
                     
