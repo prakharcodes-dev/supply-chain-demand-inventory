@@ -116,12 +116,14 @@ class WakeWordDetector:
                         except Exception:
                             pass
 
-                    # 2. Energy Trigger Fallback
-                    float_chunk = boosted.astype(np.float32) / 32768.0
-                    energy = float(np.sqrt(np.mean(float_chunk ** 2)))
-                    if energy > (Settings.VAD_SENSITIVITY * 4.0):
-                        time.sleep(0.05)
-                        return True
+                    # Energy is only a fallback when the neural detector could
+                    # not be initialized; it must not bypass a failed neural score.
+                    if self._model is None:
+                        float_chunk = boosted.astype(np.float32) / 32768.0
+                        energy = float(np.sqrt(np.mean(float_chunk ** 2)))
+                        if energy > (Settings.VAD_SENSITIVITY * 4.0):
+                            time.sleep(0.05)
+                            return True
 
             return False
 

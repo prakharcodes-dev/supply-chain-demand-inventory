@@ -1,5 +1,6 @@
 import time
 import threading
+import queue
 from core.console_io import console, safe_console_print, is_user_actively_typing
 from config.settings import Settings
 from voice.state_manager import StateManager, VoiceState
@@ -36,6 +37,14 @@ class VoiceAssistant:
         self._cancel_event = threading.Event()
         self._assistant_thread = None
         self._last_interaction_time = 0
+        self._queued_speech = queue.Queue()
+        self.startup_started_at = None
+        self._startup_reported = False
+
+    def enqueue_speech(self, text):
+        """Queue a late asynchronous answer for playback on the voice thread."""
+        if text and self.running:
+            self._queued_speech.put(str(text))
 
     def check_hardware(self):
         """Checks microphone and GPU STT hardware readiness."""
@@ -56,10 +65,15 @@ class VoiceAssistant:
         
         self.running = True
         self._cancel_event.clear()
+        threading.Thread(target=self._warm_stt_model, daemon=True).start()
         self.state_manager.transition_to(VoiceState.WAITING_FOR_WAKE, reason="Voice pipeline initialized")
         self._assistant_thread = threading.Thread(target=self._run_loop, daemon=True)
         self._assistant_thread.start()
         console.print("[bold green][+] JARVIS Advanced Voice Pipeline Started.[/bold green]")
+
+    def _warm_stt_model(self):
+        """Load speech recognition in the background so startup and first use overlap."""
+        self.stt.load_model()
 
     def start_listening(self):
         """Alias for start_pipeline."""
@@ -71,6 +85,11 @@ class VoiceAssistant:
         self._cancel_event.set()
         self.tts.stop_speaking()
         self.wake_word.stop_listening()
+        while True:
+            try:
+                self._queued_speech.get_nowait()
+            except queue.Empty:
+                break
         self.state_manager.force_reset()
         console.print("[bold yellow][*] JARVIS Voice Pipeline Stopped.[/bold yellow]")
 
@@ -89,6 +108,22 @@ class VoiceAssistant:
         """Continuous background execution loop enforcing 8-State Machine transitions."""
         while self.running:
             try:
+                # Avoid recording while a queued answer is playing. Ollama work
+                # itself runs elsewhere, so wake detection continues during generation.
+                if self.tts.is_speaking():
+                    time.sleep(0.05)
+                    continue
+
+                try:
+                    queued_answer = self._queued_speech.get_nowait()
+                except queue.Empty:
+                    queued_answer = None
+                if queued_answer and self.running:
+                    self.state_manager.transition_to(VoiceState.SPEAKING, reason="AI response ready")
+                    self.tts.speak(queued_answer)
+                    self._last_interaction_time = time.time()
+                    self.state_manager.transition_to(VoiceState.CONVERSATION, reason="AI response delivered")
+
                 curr_state = self.state_manager.current_state
 
                 # 1. WAITING_FOR_WAKE / CONVERSATION MODE
@@ -105,6 +140,11 @@ class VoiceAssistant:
                             self.state_manager.transition_to(VoiceState.WAITING_FOR_WAKE, reason="Conversational window expired")
 
                         # Low-power wake word detection
+                        if not self._startup_reported:
+                            self._startup_reported = True
+                            if self.startup_started_at is not None:
+                                elapsed = time.perf_counter() - self.startup_started_at
+                                console.print(f"[bold cyan][Startup] Jarvius start to wake-word listener: {elapsed:.2f}s.[/bold cyan]")
                         detected = self.wake_word.listen_for_wake_word(timeout=1.0)
                         if not detected or not self.running:
                             continue
@@ -138,7 +178,9 @@ class VoiceAssistant:
                         continue
 
                     # 4. EXECUTING MODE (NLP Intent Classifier & Tool Execution Safety Gate)
-                    self.state_manager.transition_to(VoiceState.EXECUTING, reason=f"Transcribed: '{text}'")
+                    # Transcripts can contain private contact details; don't echo
+                    # user speech into runtime logs or state-change diagnostics.
+                    self.state_manager.transition_to(VoiceState.EXECUTING, reason="Transcribed command")
                     
                     response_text = None
                     if self.command_callback:

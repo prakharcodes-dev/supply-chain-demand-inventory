@@ -1,15 +1,4 @@
-import sys
-import io
-import wave
-import numpy as np
-from rich.console import Console
-from config.settings import Settings
 from voice.voice_assistant import VoiceAssistant
-from voice.text_to_speech import TextToSpeechEngine
-from voice.speech_to_text import SpeechToTextEngine
-from voice.vad import VoiceActivityDetector
-
-console = Console()
 
 class VoiceEngine:
     """
@@ -19,10 +8,12 @@ class VoiceEngine:
     """
 
     def __init__(self, voice_rate=None, volume=None, whisper_model_size=None, assistant=None):
-        self.tts = TextToSpeechEngine()
-        self.stt = SpeechToTextEngine(model_size=whisper_model_size)
-        self.vad = VoiceActivityDetector()
         self.assistant = assistant if assistant is not None else VoiceAssistant()
+        # The assistant already owns these heavyweight voice components. Reuse
+        # them instead of creating duplicate TTS, STT and microphone pipelines.
+        self.tts = self.assistant.tts
+        self.stt = self.assistant.stt
+        self.vad = self.assistant.vad
         self._mic_available = None
         self._mic_name = "Default Microphone"
 
