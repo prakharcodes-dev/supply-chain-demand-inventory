@@ -7,9 +7,8 @@ import subprocess
 import webbrowser
 import urllib.parse
 import time
-from rich.console import Console
+from core.console_io import console
 
-console = Console()
 
 def resolve_win_app(app_name):
     """

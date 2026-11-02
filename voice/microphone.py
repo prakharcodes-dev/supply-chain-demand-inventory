@@ -17,9 +17,8 @@ class MicrophoneManager:
     """
     Isolated Raw Microphone Input Module for JARVIS.
     Features:
-    - Multi-device enumeration & default device detection.
-    - Intelligent Physical Hardware Filter: Automatically prefers physical hardware microphones
-      ("Intel", "Realtek", "Microphone Array", "High Definition Audio") over disconnected virtual software drivers ("Iriun", "Virtual", "Camo", "DroidCam").
+    - Multi-device enumeration and explicit device index override support.
+    - Uses the configured device, or the OS/PortAudio default when none is configured.
     - Explicit device index override support.
     - Robust stereo-to-mono downmixing and int16 PCM normalization.
     - Comprehensive empirical signal diagnostics: Dtype, Shape, Min, Max, Mean, Std, RMS, Peak, First 10 numeric samples.
@@ -156,11 +155,24 @@ class MicrophoneManager:
         target_dev_idx = device_index if device_index is not None else self.device_index
         
         if target_dev_idx is None:
-            best_dev = self.get_best_input_device()
-            dev_idx = best_dev["index"] if best_dev else None
-            dev_name = best_dev["name"] if best_dev else "Default Microphone"
-            max_ch = best_dev.get("channels", 1) if best_dev else 1
+            default_device = sd.default.device[0] if HAS_SOUNDDEVICE else None
+            dev_idx = default_device if default_device is not None and default_device >= 0 else None
+            devices = self.list_devices()
+            matched = next((m for m in devices if m["index"] == dev_idx), None)
+            # Demote dead/unconnected virtual webcam microphones (e.g. Iriun, Camo, DroidCam) to best hardware mic
+            if matched and any(vk in matched["name"].lower() for vk in ["iriun", "virtual", "camo", "droidcam", "obs"]):
+                best = self.get_best_input_device()
+                if best:
+                    dev_idx = best["index"]
+                    matched = best
+            dev_name = matched["name"] if matched else "Default Microphone"
+            max_ch = matched.get("channels", 1) if matched else 1
         else:
+            dev_idx = target_dev_idx
+            devices = self.list_devices()
+            matched = next((m for m in devices if m["index"] == dev_idx), None)
+            dev_name = matched["name"] if matched else f"Device #{dev_idx}"
+            max_ch = matched.get("channels", 1) if matched else 1
             dev_idx = target_dev_idx
             devices = self.list_devices()
             matched = next((m for m in devices if m["index"] == dev_idx), None)

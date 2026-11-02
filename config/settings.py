@@ -28,16 +28,16 @@ class Settings:
     WAKE_WORD = "hey jarvis"
     WAKE_WORD_ALIASES = ["hey jarvis", "hey jardvis", "jarvis", "jardvis", "hey jarvius", "hi jarvis", "namaste jarvis", "hola jarvis"]
     WAKE_WORD_ENABLED = True
+    WAKE_WORD_THRESHOLD = 0.20
 
     # Speech-to-Text (STT) Settings
-    # Default: "base.en" (High-Precision English - 100% immune to Nynorsk/NN language auto-detect bugs)
-    # Multilingual models: "base", "small.en", "small"
-    STT_MODEL = "base.en"
+    # English-only model for conversational English and technical vocabulary.
+    STT_MODEL = "small.en"
     STT_LANGUAGE = "en"          # "en" for instant English/Hindi-English precision; or "auto", "hi", "es", "fr", "de"
     STT_DEVICE = "auto"          # "auto" detects CUDA GPU vs CPU automatically
     STT_COMPUTE_TYPE_GPU = "float16"
     STT_COMPUTE_TYPE_CPU = "int8"
-    STT_BEAM_SIZE = 1            # Greedy decoding for 0.1s ultra-fast latency & zero hallucinations
+    STT_BEAM_SIZE = 5            # Beam search improves accuracy with reasonable local latency.
     STT_INITIAL_PROMPT = (
         "JARVIS, Jarvius, Chrome, Notepad, YouTube, GitHub, Windows, "
         "Rudrapur, Uttarakhand, India, Python, PyTorch, CUDA, RTX 3050, "
@@ -54,6 +54,13 @@ class Settings:
     TTS_VOLUME = 1.0
     ENABLE_BARGE_IN = True       # Allows immediate user speech interrupt during TTS output
 
+    # Cloned Voice Assets Settings
+    CLONED_VOICE_ENABLED = True
+    CLONED_STARTUP_AUDIO = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "voice", "assets", "jarvis_cloned_voice.wav"
+    )
+
     # Voice Activity Detection (VAD) & Adaptive Silence Thresholds
     SILENCE_TIMEOUT = 0.6        # Sustained trailing silence (seconds) before stopping recording
     PAUSE_THRESHOLD = 0.5        # Brief pause allowance (seconds) within speech
@@ -61,7 +68,7 @@ class Settings:
     MIN_SPEECH_DURATION = 0.2    # Minimum speech duration (seconds) to catch short commands like "yes" / "hi"
     VAD_SENSITIVITY = 0.001      # Ultra-sensitive threshold to capture whispers and quiet mic inputs
     SAMPLE_RATE = 16000          # 16 kHz sampling rate for Whisper STT
-    MICROPHONE_DEVICE_INDEX = None  # None for default mic; or specify int device index
+    MICROPHONE_DEVICE_INDEX = None  # None for OS default; or specify an input device index
 
     # Conversational Listening (Active Window)
     CONVERSATIONAL_WINDOW_ENABLED = True

@@ -26,6 +26,9 @@ class ConversationHistoryTests(unittest.TestCase):
 
             db.start_conversation(older["id"])
             db.save_chat("TEXT", "What does it capture?", "Its surrounding variables.", intent="general_topic")
+            saved = db._load_data()[-1]
+            self.assertEqual(saved["user_message"]["type"], "user_message")
+            self.assertEqual(saved["assistant_message"]["type"], "assistant_response")
             continued = db.get_conversation(older["id"])
             self.assertEqual([message["query"] for message in continued["messages"]], [
                 "Explain closures", "Give me an example", "What does it capture?"
