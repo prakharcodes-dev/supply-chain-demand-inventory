@@ -35,6 +35,7 @@ from core.nlp_router import NLPRouter
 from core.tool_safety import ToolSafetyGate
 from core.task_planner import TaskPlanner
 from core.ollama_client import OllamaClient
+from core.development_workflow import DevelopmentWorkflow
 from core.calling import CallWorkflow
 from core.console_io import console, safe_console_print, safe_cli_input
 
@@ -75,6 +76,7 @@ class JarviusAssistant:
         self.safety_gate = ToolSafetyGate()
         self.task_planner = TaskPlanner()
         self.ollama = OllamaClient()
+        self.development_workflow = DevelopmentWorkflow()
         self.call_workflow = CallWorkflow()
         self.call_request_callback = None
         self.call_status_callback = None
@@ -122,7 +124,10 @@ class JarviusAssistant:
         is_general_question = nlp_res.get("action_name") == "general_topic"
         # Confirmation replies and numbered file selections must continue through
         # their existing deterministic handlers even when the router sees prose.
-        if self.safety_gate.has_pending_confirmation() or self.navigator.has_pending_file_selection():
+        if (self.safety_gate.has_pending_confirmation()
+                or self.navigator.has_pending_file_selection()
+                or getattr(self, "development_workflow", None)
+                and self.development_workflow.has_pending_confirmation()):
             is_general_question = False
         if is_general_question:
             if not self._voice_ai_pending.acquire(blocking=False):
@@ -143,7 +148,12 @@ class JarviusAssistant:
         try:
             response = self.process_command(query, is_voice_input=True, speak_output=False, nlp_result=nlp_result, conversation_id=conversation_id)
             if response:
-                self.voice_assistant.enqueue_speech(response)
+                spoken = response
+                if "Nothing has been changed yet" in response:
+                    spoken = "I've prepared project changes. Review the files in the dashboard, then say yes to apply them or no to cancel."
+                elif "No command has run yet" in response:
+                    spoken = "Project tests are ready. Review the command in the dashboard, then say yes to run or no to cancel."
+                self.voice_assistant.enqueue_speech(spoken)
         except Exception as exc:
             console.print(f"[yellow][Ollama] Assistant request failed: {exc}[/yellow]")
             message = "I couldn't complete that AI request. Please try again."
@@ -175,6 +185,13 @@ class JarviusAssistant:
             }
             if pending_call and short_confirmation in call_confirmation_words:
                 result = "Please use the Confirm or Cancel buttons in Jarvius; voice confirmation is disabled."
+                self._output_response(result, is_voice_input, speak_output)
+            elif (getattr(self, "development_workflow", None)
+                  and self.development_workflow.has_pending_confirmation()):
+                operation_kind = self.development_workflow.pending_kind
+                result = self.development_workflow.resolve_confirmation(query)
+                self.db.save_chat("VOICE" if is_voice_input else "TEXT", query, result,
+                                  intent="project_test" if operation_kind == "tests" else "project_implementation")
                 self._output_response(result, is_voice_input, speak_output)
             elif nlp_result.get("action_name") == "general_topic":
                 result = self._process_general_query(query, is_voice_input, speak_output)
@@ -208,6 +225,22 @@ class JarviusAssistant:
             except Exception as exc:
                 console.print(f"[dim yellow][History] Conversation context unavailable: {exc}[/dim yellow]")
         console.print(f"[dim yellow]Preparing conversational response for '{query}'...[/dim yellow]")
+        workflow = getattr(self, "development_workflow", None)
+        if workflow is None:
+            workflow = self.development_workflow = DevelopmentWorkflow()
+        if workflow.is_test_request(query) and not workflow.is_implementation_request(query):
+            result = workflow.request_tests(query)
+            self._output_response(result, is_voice_input, speak_output)
+            self.db.save_chat("VOICE" if is_voice_input else "TEXT", query, result, intent="project_test")
+            return result
+        if workflow.is_implementation_request(query):
+            result = workflow.handle_request(
+                query, self.ollama, history=turns, require_confirmation=is_voice_input,
+            )
+            intent = "project_implementation" if not result.startswith("I couldn't safely implement") else "project_error"
+            self._output_response(result, is_voice_input, speak_output)
+            self.db.save_chat("VOICE" if is_voice_input else "TEXT", query, result, intent=intent)
+            return result
         response_text = self.ollama.generate(query, history=turns)
         unavailable = response_text.startswith(("I can't reach Ollama", "Ollama is taking", "Ollama did not", "Ollama model ", "Ollama setup issue", "Ollama returned", "Ollama request failed"))
         if unavailable:
@@ -257,6 +290,7 @@ class JarviusAssistant:
         
         if nlp_res["intent_type"] == "GREETING" or intent == "greeting" or clean_cmd_text in greeting_words:
             greetings = [
+                "Good day, sir. All core systems are currently online and functioning at optimal capacity. I have prepared your project environment and cleared the workspace. Standing by for your next command.",
                 "Yes sir! JARVIS online and ready. How can I help you?",
                 "Online and ready, sir. What would you like me to do?",
                 "At your service, sir. How can I assist you today?",
@@ -892,6 +926,11 @@ class JarviusAssistant:
         console.print("[bold yellow][!] Hands-free Voice Mode is ACTIVE. JARVIS is listening...[/bold yellow]")
         console.print("[dim white]Type commands anytime or press Enter to trigger active voice listening.[/dim white]\n")
 
+        # Play realistic cloned voice greeting on startup if available
+        cloned_audio = getattr(Settings, "CLONED_STARTUP_AUDIO", None)
+        if getattr(Settings, "CLONED_VOICE_ENABLED", True) and cloned_audio and os.path.exists(cloned_audio):
+            self.voice.play_audio(cloned_audio, block=False)
+
         # Start continuous voice assistant in background thread
         self.voice_assistant.start_listening()
         # A tags check is cheap and non-blocking; the Ollama model stays unloaded
@@ -901,15 +940,18 @@ class JarviusAssistant:
         try:
             while self.running:
                 user_input = safe_cli_input("\n[JARVIUS CLI] > ")
-                if not user_input:
+                if not user_input or user_input.lower() == "v":
+                    console.print("[bold cyan][🎤] Manual Voice Trigger: Listening...[/bold cyan]")
+                    self.voice_assistant.state_manager.transition_to(
+                        VoiceState.LISTENING,
+                        reason="Manual trigger via Enter/v"
+                    )
                     continue
 
                 if user_input.lower() in ["exit", "quit", "q"]:
                     break
                 elif user_input.lower() in ["microphones", "mics"]:
                     self.process_command("microphones", is_voice_input=False)
-                elif user_input.lower() == "v":
-                    console.print("[bold cyan][🎤] Voice Mode Listening...[/bold cyan]")
                 else:
                     self.process_command(user_input, is_voice_input=False)
 

@@ -1,7 +1,5 @@
-from rich.console import Console
+from core.console_io import console
 from config.settings import Settings
-
-console = Console()
 
 class ToolSafetyGate:
     """

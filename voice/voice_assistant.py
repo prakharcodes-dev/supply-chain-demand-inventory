@@ -11,6 +11,7 @@ from voice.wake_word import WakeWordDetector
 from core.response_manager import ResponseManager
 from core.nlp_router import NLPRouter
 from core.tool_safety import ToolSafetyGate
+from core.input_quality import validate_voice_transcript
 
 class VoiceAssistant:
     """
@@ -31,6 +32,7 @@ class VoiceAssistant:
         self.stt = SpeechToTextEngine()
         self.tts = TextToSpeechEngine()
         self.wake_word = WakeWordDetector()
+        self._wake_ready = threading.Event()
         self.safety_gate = ToolSafetyGate()
         
         self.running = False
@@ -65,15 +67,19 @@ class VoiceAssistant:
         
         self.running = True
         self._cancel_event.clear()
-        threading.Thread(target=self._warm_stt_model, daemon=True).start()
+        threading.Thread(target=self._warm_voice_models, daemon=True).start()
         self.state_manager.transition_to(VoiceState.WAITING_FOR_WAKE, reason="Voice pipeline initialized")
         self._assistant_thread = threading.Thread(target=self._run_loop, daemon=True)
         self._assistant_thread.start()
         console.print("[bold green][+] JARVIS Advanced Voice Pipeline Started.[/bold green]")
 
-    def _warm_stt_model(self):
-        """Load speech recognition in the background so startup and first use overlap."""
-        self.stt.load_model()
+    def _warm_voice_models(self):
+        stt_thread = threading.Thread(target=self.stt.load_model, name="jarvius-stt-warmup", daemon=True)
+        stt_thread.start()
+        try:
+            self.wake_word.load_engine()
+        finally:
+            self._wake_ready.set()
 
     def start_listening(self):
         """Alias for start_pipeline."""
@@ -108,6 +114,9 @@ class VoiceAssistant:
         """Continuous background execution loop enforcing 8-State Machine transitions."""
         while self.running:
             try:
+                if not self._wake_ready.is_set():
+                    time.sleep(0.05)
+                    continue
                 # Avoid recording while a queued answer is playing. Ollama work
                 # itself runs elsewhere, so wake detection continues during generation.
                 if self.tts.is_speaking():
@@ -161,8 +170,18 @@ class VoiceAssistant:
                         continue
 
                     if err or not wav_io:
-                        # Return to WAITING_FOR_WAKE cleanly on silent timeout
-                        self.state_manager.transition_to(VoiceState.WAITING_FOR_WAKE, reason="No speech captured")
+                        # If wake-word was triggered and user spoke no follow-up command,
+                        # acknowledge the greeting and activate the conversational listening window.
+                        if self.command_callback and self.running:
+                            self.state_manager.transition_to(VoiceState.EXECUTING, reason="Wake-word greeting response")
+                            response_text = self.command_callback("hey jarvis")
+                            if response_text and self.running:
+                                self.state_manager.transition_to(VoiceState.SPEAKING, reason="Speaking greeting response")
+                                self.tts.speak(response_text)
+                            self._last_interaction_time = time.time()
+                            self.state_manager.transition_to(VoiceState.CONVERSATION, reason="Active follow-up window enabled")
+                        else:
+                            self.state_manager.transition_to(VoiceState.WAITING_FOR_WAKE, reason="No speech captured")
                         continue
 
                     # 3. PROCESSING MODE (Faster-Whisper CUDA GPU STT)
@@ -171,6 +190,14 @@ class VoiceAssistant:
                     text, stt_err = self.stt.transcribe_audio(wav_io)
                     if stt_err or not text:
                         self.state_manager.transition_to(VoiceState.WAITING_FOR_WAKE, reason="STT error or empty transcription")
+                        continue
+
+                    text, input_error = validate_voice_transcript(text)
+                    if input_error:
+                        self.state_manager.transition_to(VoiceState.SPEAKING, reason="Unusable speech transcript")
+                        self.tts.speak(input_error)
+                        self._last_interaction_time = time.time()
+                        self.state_manager.transition_to(VoiceState.CONVERSATION, reason="Requested speech retry")
                         continue
 
                     if is_user_actively_typing():

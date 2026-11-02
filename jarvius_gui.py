@@ -473,11 +473,52 @@ class JarviusDesktop:
             return
         self.messages.append((who, text, timestamp))
         self.chat.configure(state="normal")
-        self.chat.insert("end", f"{who}  ·  {timestamp}\n", "user" if who == "You" else "assistant")
-        self._insert_formatted_message(text)
-        self.chat.insert("end", "\n")
+        if who == "Jarvius":
+            self._insert_assistant_response(text, timestamp)
+        else:
+            self.chat.insert("end", f"{who}  ·  {timestamp}\n", "user")
+            self._insert_formatted_message(text)
+            self.chat.insert("end", "\n")
         self.chat.configure(state="disabled")
         self.chat.see("end")
+
+    def _insert_assistant_response(self, text, timestamp):
+        response = text if isinstance(text, str) else str(text or "")
+        self.chat.insert("end", f"Jarvius  ·  {timestamp}\n", "assistant")
+        self._insert_formatted_message(response)
+        self.chat.insert("end", "\n")
+        button = tk.Button(
+            self.chat, text="Copy", takefocus=True,
+            bg="#142338", fg=CYAN, activebackground="#1b304b", activeforeground=TEXT,
+            relief="flat", padx=9, pady=3, font=("Segoe UI", 8), cursor="hand2",
+        )
+        # Keep both the response and its button local to this rendered message.
+        button.configure(command=lambda content=response, control=button: self._copy_response(content, control))
+        self.response_copy_buttons.append(button)
+        self.chat.window_create("end", window=button, align="baseline")
+        self.chat.insert("end", "\n\n")
+
+    def _copy_response(self, response, button):
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(response)
+            self.root.update_idletasks()
+        except (tk.TclError, OSError):
+            self._set_copy_button_text(button, "Copy failed")
+            return
+        self._set_copy_button_text(button, "Copied!")
+        try:
+            button.after(1600, lambda: self._set_copy_button_text(button, "Copy"))
+        except tk.TclError:
+            pass
+
+    @staticmethod
+    def _set_copy_button_text(button, label):
+        try:
+            if button.winfo_exists():
+                button.configure(text=label)
+        except tk.TclError:
+            pass
 
     def _insert_formatted_message(self, text):
         pieces = __import__("re").split(r"```([^\n`]*)\n([\s\S]*?)```", str(text))
@@ -501,6 +542,7 @@ class JarviusDesktop:
         self.chat.configure(state="normal")
         self.chat.delete("1.0", "end")
         self.messages.clear()
+        self.response_copy_buttons = []
         if conversation:
             for record in conversation["messages"]:
                 stamp = record.get("timestamp", "")[-8:-3] or ""
@@ -508,10 +550,9 @@ class JarviusDesktop:
                 self.chat.insert("end", f"You  ·  {stamp}\n", "user")
                 self._insert_formatted_message(record.get("query", ""))
                 self.chat.insert("end", "\n")
-                self.messages.append(("Jarvius", record.get("response", ""), stamp))
-                self.chat.insert("end", f"Jarvius  ·  {stamp}\n", "assistant")
-                self._insert_formatted_message(record.get("response", ""))
-                self.chat.insert("end", "\n\n")
+                response = record.get("response", "")
+                self.messages.append(("Jarvius", response, stamp))
+                self._insert_assistant_response(response, stamp)
         else:
             self.chat.insert("end", "This is a new conversation. What would you like to explore?\n", "muted")
         self.chat.configure(state="disabled")
@@ -565,6 +606,7 @@ class JarviusDesktop:
         self.chat.tag_configure("code", foreground="#c9e7ff", background="#111c2b", font=("Cascadia Code", 9),
                                 lmargin1=12, lmargin2=12, rmargin=12, spacing1=6, spacing3=6)
         self.chat.tag_configure("code_label", foreground=CYAN, font=("Segoe UI", 8, "bold"))
+        self.response_copy_buttons = []
         self._render_conversation_messages()
 
     def _composer_focus(self, _event=None):
@@ -1026,8 +1068,10 @@ class JarviusDesktop:
 
 
 def main():
+    os.environ.setdefault("JARVIUS_GUI_MODE", "1")
     root = tk.Tk()
     JarviusDesktop(root)
+    print("Jarvius: dashboard ready.")
     root.mainloop()
 
 

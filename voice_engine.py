@@ -23,6 +23,10 @@ class VoiceEngine:
             return
         self.tts.speak(text, block=block)
 
+    def play_audio(self, file_path, block=False, on_complete=None):
+        """Plays a pre-recorded audio file (e.g. cloned voice greeting)."""
+        self.tts.play_audio(file_path, block=block, on_complete=on_complete)
+
     def stop_speaking(self):
         """Interrupts ongoing speech playback immediately."""
         self.tts.stop_speaking()

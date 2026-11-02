@@ -1,9 +1,10 @@
 import os
 import sys
+import re
 import time
 import threading
 import numpy as np
-from rich.console import Console
+from core.console_io import console
 from config.settings import Settings
 
 try:
@@ -17,8 +18,6 @@ try:
     HAS_SOUNDDEVICE = True
 except ImportError:
     HAS_SOUNDDEVICE = False
-
-console = Console()
 
 class TextToSpeechEngine:
     """
@@ -88,6 +87,122 @@ class TextToSpeechEngine:
         if user_interrupted:
             console.print("[bold yellow][JARVIS TTS] Playback interrupted by user.[/bold yellow]")
 
+    def _find_asset_for_text(self, text):
+        """Checks if text matches any registered cloned audio assets."""
+        if not text or not getattr(Settings, "CLONED_VOICE_ENABLED", True):
+            return None
+        norm = re.sub(r'[^a-z0-9]', '', str(text).lower())
+        # Check core startup / greeting phrases from cloned voice
+        if any(marker in norm for marker in ["allcoresystems", "gooddaysir", "standingbyforyournextcommand", "preparedyourprojectenvironment"]):
+            asset = getattr(Settings, "CLONED_STARTUP_AUDIO", None)
+            if asset and os.path.exists(asset):
+                return asset
+            local_asset = os.path.join(os.path.dirname(__file__), "assets", "jarvis_cloned_voice.wav")
+            if os.path.exists(local_asset):
+                return local_asset
+        return None
+
+    def play_audio(self, file_path, block=False, on_complete=None):
+        """
+        Plays a pre-recorded audio file (WAV, MP3, etc.) with non-blocking support,
+        barge-in interruption, and thread safety.
+        """
+        if not file_path or not os.path.exists(file_path):
+            if on_complete:
+                on_complete()
+            return
+
+        with self._engine_lock:
+            if self.is_speaking():
+                self.stop_speaking(user_interrupted=False)
+                if self._playback_thread and self._playback_thread.is_alive():
+                    self._playback_thread.join(timeout=0.6)
+
+            self._stop_requested.clear()
+
+            if block:
+                self._execute_audio_file(file_path, on_complete=on_complete)
+            else:
+                self._playback_thread = threading.Thread(
+                    target=self._execute_audio_file,
+                    args=(file_path, on_complete),
+                    daemon=True
+                )
+                self._playback_thread.start()
+
+    def _decode_audio(self, file_path):
+        """Decodes WAV or MP3 audio file into numpy array and sample rate."""
+        if file_path.lower().endswith(".wav"):
+            try:
+                import scipy.io.wavfile as wavfile
+                sr, data = wavfile.read(file_path)
+                return sr, data
+            except Exception as we:
+                console.print(f"[dim yellow]WAV read error: {we}, falling back to PyAV[/dim yellow]")
+
+        try:
+            import av
+            container = av.open(file_path)
+            audio_frames = []
+            sr = None
+            for frame in container.decode(audio=0):
+                audio_frames.append(frame.to_ndarray())
+                if sr is None:
+                    sr = frame.sample_rate
+            if not audio_frames:
+                return None, None
+            audio = np.concatenate(audio_frames, axis=1)
+            if audio.ndim == 2 and audio.shape[0] == 1:
+                audio = audio[0]
+            if audio.dtype != np.int16:
+                if np.issubdtype(audio.dtype, np.floating):
+                    audio = (np.clip(audio, -1.0, 1.0) * 32767).astype(np.int16)
+            return sr, audio
+        except Exception as ae:
+            console.print(f"[dim yellow]Audio decode error: {ae}[/dim yellow]")
+            return None, None
+
+    def _execute_audio_file(self, file_path, on_complete=None):
+        """Internal worker for playing audio files via sounddevice."""
+        with self._state_lock:
+            self._is_speaking = True
+
+        try:
+            sr, data = self._decode_audio(file_path)
+            if data is not None and len(data) > 0 and HAS_SOUNDDEVICE and not self._stop_requested.is_set():
+                if self.volume != 1.0:
+                    if np.issubdtype(data.dtype, np.floating):
+                        data = data * self.volume
+                    else:
+                        data = np.clip(data * self.volume, -32768, 32767).astype(data.dtype)
+
+                sd.play(data, sr)
+                chunk_sleep = 0.05
+                duration = len(data) / float(sr)
+                elapsed = 0.0
+                while elapsed < duration and not self._stop_requested.is_set():
+                    time.sleep(chunk_sleep)
+                    elapsed += chunk_sleep
+
+                if self._stop_requested.is_set():
+                    sd.stop()
+                else:
+                    sd.wait()
+            elif sys.platform == 'win32' and file_path.lower().endswith(".wav") and not self._stop_requested.is_set():
+                import winsound
+                winsound.PlaySound(file_path, winsound.SND_FILENAME)
+        except Exception as e:
+            console.print(f"[bold red]Audio Playback Error: {e}[/bold red]")
+        finally:
+            with self._state_lock:
+                self._is_speaking = False
+
+            if on_complete and not self._stop_requested.is_set():
+                try:
+                    on_complete()
+                except Exception:
+                    pass
+
     def speak(self, text, block=False, on_complete=None):
         """
         Speaks text asynchronously (non-blocking) or synchronously (blocking).
@@ -96,6 +211,11 @@ class TextToSpeechEngine:
         if not text or not text.strip():
             if on_complete:
                 on_complete()
+            return
+
+        matched_asset = self._find_asset_for_text(text)
+        if matched_asset:
+            self.play_audio(matched_asset, block=block, on_complete=on_complete)
             return
 
         with self._engine_lock:

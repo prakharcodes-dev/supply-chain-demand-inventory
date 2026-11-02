@@ -2,7 +2,7 @@ import time
 import io
 import wave
 import numpy as np
-from rich.console import Console
+from core.console_io import console
 from config.settings import Settings
 from voice.microphone import MicrophoneManager
 
@@ -18,16 +18,14 @@ try:
 except ImportError:
     HAS_SOUNDDEVICE = False
 
-console = Console()
-
 class VoiceActivityDetector:
     """
     Real-Time Voice Activity Detection (VAD) & Adaptive Silence Detector for JARVIS.
     Features:
-    - Multi-microphone query and physical device auto-selection via MicrophoneManager.
+    - Multi-microphone query and configured/default device selection via MicrophoneManager.
     - Microphones disconnection and automatic fallback recovery.
     - Distinguishes silence, background noise, speech onset, intra-sentence pauses, and sustained end-of-speech.
-    - Pre-processing: Butterworth 80 Hz high-pass filter, Auto Gain Control, soft noise gate.
+    - RMS-based speech gating while preserving the captured PCM for transcription.
     """
 
     def __init__(self, sample_rate=None, sensitivity=None, silence_timeout=None, max_duration=None, device_index=None):
@@ -38,13 +36,7 @@ class VoiceActivityDetector:
         self.max_duration = max_duration if max_duration is not None else Settings.MAX_RECORDING_TIME
         self.min_speech_duration = Settings.MIN_SPEECH_DURATION
         
-        # Auto-select physical hardware microphone if device_index is not explicitly specified
-        if device_index is None and Settings.MICROPHONE_DEVICE_INDEX is None:
-            best_dev = MicrophoneManager.get_best_input_device()
-            self.device_index = best_dev["index"] if best_dev else None
-        else:
-            self.device_index = device_index if device_index is not None else Settings.MICROPHONE_DEVICE_INDEX
-
+        self.device_index = device_index if device_index is not None else Settings.MICROPHONE_DEVICE_INDEX
         self.mic_manager = MicrophoneManager(sample_rate=self.sample_rate, device_index=self.device_index)
 
     @classmethod
@@ -122,8 +114,19 @@ class VoiceActivityDetector:
                 "dtype": 'int16',
                 "blocksize": chunk_samples
             }
-            if self.device_index is not None:
-                input_args["device"] = self.device_index
+            target_dev_idx = self.device_index
+            if target_dev_idx is None and HAS_SOUNDDEVICE:
+                default_dev = sd.default.device[0]
+                devices = self.list_microphones()
+                matched = next((m for m in devices if m["index"] == default_dev), None)
+                if matched and any(vk in matched["name"].lower() for vk in ["iriun", "virtual", "camo", "droidcam", "obs"]):
+                    best = MicrophoneManager.get_best_input_device()
+                    target_dev_idx = best["index"] if best else default_dev
+                else:
+                    target_dev_idx = default_dev
+
+            if target_dev_idx is not None:
+                input_args["device"] = target_dev_idx
 
             with sd.InputStream(**input_args) as stream:
                 while True:
@@ -138,9 +141,9 @@ class VoiceActivityDetector:
 
                     chunk, overflow = stream.read(chunk_samples)
                     chunk_flat = chunk.flatten()
-                    
-                    boosted_chunk = self.preprocess_audio(chunk_flat)
-                    energy = self.calculate_energy(boosted_chunk)
+                    if overflow:
+                        console.print("[dim yellow][Mic] Input buffer overflow; captured audio may have a gap.[/dim yellow]")
+                    energy = self.calculate_energy(chunk_flat)
 
                     if energy > self.sensitivity:
                         if not speech_detected:
@@ -178,11 +181,8 @@ class VoiceActivityDetector:
             if total_speech_len < self.min_speech_duration:
                 return None, f"Speech duration too short ({round(total_speech_len, 2)}s)."
 
-            # Clean full PCM audio
-            clean_pcm = self.preprocess_audio(full_pcm)
-
             # Package into WAV BytesIO stream
-            wav_io = MicrophoneManager.save_to_wav(clean_pcm, sample_rate=self.sample_rate)
+            wav_io = MicrophoneManager.save_to_wav(full_pcm, sample_rate=self.sample_rate)
             return wav_io, None
 
         except Exception as e:

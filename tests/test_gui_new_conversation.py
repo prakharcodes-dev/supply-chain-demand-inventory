@@ -158,6 +158,51 @@ class NewConversationRenderingTests(unittest.TestCase):
         self.assertEqual(thread.call_args_list[1].kwargs["args"][0], "return message")
         self.assertFalse(self.callback_errors, self.callback_errors)
 
+    def test_each_assistant_response_has_an_independent_copy_button(self):
+        self.desktop._render_page("Chat")
+        self.desktop._append_message("Jarvius", "Second response\nwith two lines", "10:05")
+        self.root.update()
+        buttons = self.desktop.response_copy_buttons
+        self.assertEqual(len(buttons), 2)
+        self.assertTrue(all(button.cget("takefocus") for button in buttons))
+
+        copied = []
+        with patch.object(self.root, "clipboard_clear"), \
+                patch.object(self.root, "clipboard_append", side_effect=copied.append), \
+                patch.object(self.root, "update_idletasks"):
+            buttons[0].invoke()
+            self.assertEqual(copied, ["Saved answer from the earlier chat"])
+            self.assertEqual(buttons[0].cget("text"), "Copied!")
+            buttons[1].invoke()
+
+        self.assertEqual(copied, [
+            "Saved answer from the earlier chat",
+            "Second response\nwith two lines",
+        ])
+
+    def test_copy_preserves_long_multiline_code_and_indentation_exactly(self):
+        self.desktop._render_page("Chat")
+        response = "```python\n" + "def example():\n    return 'ok'\n\n" * 3500 + "```\nDone."
+        self.desktop._append_message("Jarvius", response, "10:06")
+        self.root.update()
+        copied = []
+        with patch.object(self.root, "clipboard_clear"), \
+                patch.object(self.root, "clipboard_append", side_effect=copied.append), \
+                patch.object(self.root, "update_idletasks"):
+            self.desktop.response_copy_buttons[-1].invoke()
+        self.assertEqual(copied, [response])
+        self.assertIn("\n    return 'ok'\n", copied[0])
+        self.assertGreater(len(copied[0]), 100_000)
+
+    def test_copy_button_handles_clipboard_failure_without_callback_error(self):
+        self.desktop._render_page("Chat")
+        self.root.update()
+        button = self.desktop.response_copy_buttons[0]
+        with patch.object(self.root, "clipboard_clear", side_effect=tk.TclError("clipboard denied")):
+            button.invoke()
+        self.assertEqual(button.cget("text"), "Copy failed")
+        self.assertFalse(self.callback_errors, self.callback_errors)
+
 
 if __name__ == "__main__":
     unittest.main()

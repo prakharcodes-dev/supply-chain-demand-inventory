@@ -1,5 +1,6 @@
 import unittest
 import threading
+import json
 from unittest.mock import Mock, patch
 
 from core.nlp_router import NLPRouter
@@ -75,7 +76,10 @@ class RoutingArchitectureTests(unittest.TestCase):
     @patch("core.ollama_client.requests.post")
     def test_ollama_receives_bounded_ordered_context_and_current_query_once(self, post):
         response = Mock(status_code=200)
-        response.json.return_value = {"message": {"content": "answer"}}
+        response.iter_lines.return_value = [
+            b'{"message":{"content":"answer"},"done":false}',
+            b'{"message":{"content":""},"done":true,"done_reason":"stop"}',
+        ]
         post.return_value = response
         client = OllamaClient()
         client.generate(
@@ -89,6 +93,61 @@ class RoutingArchitectureTests(unittest.TestCase):
         self.assertEqual([m["role"] for m in messages], ["system", "user", "assistant", "user", "assistant", "user"])
         self.assertEqual(messages[-1]["content"], "What color was the first one?")
         self.assertEqual(sum(m["content"] == "What color was the first one?" for m in messages), 1)
+
+    @patch("core.ollama_client.requests.post")
+    def test_coding_generation_continues_after_output_limit_without_duplicate_overlap(self, post):
+        responses = []
+        for chunks, reason in [
+            (["<!doctype html><html><head><style>body { font-size: 1"], "length"),
+            (["rem; color: #333; }\n</style></head><body><h1>Hi"], "length"),
+            (["Hi</h1></body></html>"], "stop"),
+        ]:
+            response = Mock(status_code=200)
+            response.iter_lines.return_value = [
+                *(('{"message":{"content":' + json.dumps(chunk) + '},"done":false}').encode() for chunk in chunks),
+                ('{"message":{"content":""},"done":true,"done_reason":' + json.dumps(reason) + '}').encode(),
+            ]
+            responses.append(response)
+        post.side_effect = responses
+        client = OllamaClient()
+        answer = client.generate("Write a complete HTML introduction page with CSS")
+        self.assertIn("font-size: 1rem;", answer)
+        self.assertIn("color: #333;", answer)
+        self.assertIn("</style></head><body>", answer)
+        self.assertTrue(answer.endswith("</h1></body></html>"))
+        self.assertNotIn("[The response reached", answer)
+        self.assertEqual(post.call_count, 3)
+        self.assertTrue(post.call_args_list[0].kwargs["json"]["stream"])
+        self.assertEqual(post.call_args_list[0].kwargs["json"]["options"]["num_predict"], 4096)
+        continuation = post.call_args_list[1].kwargs["json"]["messages"][-1]["content"]
+        self.assertIn("Continue exactly where", continuation)
+
+    @patch("core.ollama_client.requests.post")
+    def test_response_without_ollama_completion_marker_is_labeled_incomplete(self, post):
+        response = Mock(status_code=200)
+        response.iter_lines.return_value = [b'{"message":{"content":"partial answer"},"done":false}']
+        post.return_value = response
+        answer = OllamaClient().generate("Explain photosynthesis")
+        self.assertIn("partial answer", answer)
+        self.assertIn("may be incomplete", answer)
+
+    @patch("core.ollama_client.requests.post")
+    def test_structured_project_generation_uses_coding_token_budget(self, post):
+        response = Mock(status_code=200)
+        response.iter_lines.return_value = [
+            json.dumps({"message": {"content": '{"summary":"ok","files":[]}'}, "done": False}).encode(),
+            json.dumps({"message": {"content": ""}, "done": True, "done_reason": "stop"}).encode(),
+        ]
+        post.return_value = response
+        client = OllamaClient()
+        answer = client.generate(
+            "Build a landing page", system_prompt="Return JSON only.", json_mode=True,
+        )
+        payload = post.call_args.kwargs["json"]
+        self.assertEqual(payload["format"], "json")
+        self.assertEqual(payload["options"]["num_predict"], 4096)
+        self.assertEqual(payload["options"]["num_ctx"], 8192)
+        self.assertIn("\"files\":[]", answer)
 
     def test_only_explicit_ai_history_turns_are_eligible_for_context(self):
         records = [
@@ -119,6 +178,46 @@ class RoutingArchitectureTests(unittest.TestCase):
         assistant.response_callback.assert_called_once_with(query, "- A\n- B\n- C")
         self.assertEqual(result, "- A\n- B\n- C")
         assistant.db.save_chat.assert_called_once_with("TEXT", query, "- A\n- B\n- C", intent="general_topic")
+
+    def test_implementation_request_uses_project_workflow_and_persists_result(self):
+        assistant = object.__new__(JarviusAssistant)
+        assistant.db = Mock()
+        assistant.db.get_recent_conversation_history.return_value = []
+        assistant.ollama = Mock()
+        assistant.development_workflow = Mock()
+        assistant.development_workflow.has_pending_confirmation.return_value = False
+        assistant.development_workflow.is_implementation_request.return_value = True
+        assistant.development_workflow.handle_request.return_value = "Files written:\n- index.html"
+        assistant.response_callback = Mock()
+
+        query = "Create a website for my portfolio"
+        answer = assistant.process_command(query, is_voice_input=False, speak_output=False)
+
+        self.assertEqual(answer, "Files written:\n- index.html")
+        assistant.development_workflow.handle_request.assert_called_once()
+        self.assertEqual(assistant.development_workflow.handle_request.call_args.kwargs["require_confirmation"], False)
+        assistant.db.save_chat.assert_called_once_with(
+            "TEXT", query, "Files written:\n- index.html", intent="project_implementation",
+        )
+        assistant.ollama.generate.assert_not_called()
+        assistant.response_callback.assert_called_once_with(query, "Files written:\n- index.html")
+
+    def test_project_overwrite_confirmation_is_routed_before_natural_language(self):
+        assistant = object.__new__(JarviusAssistant)
+        assistant.db = Mock()
+        assistant.development_workflow = Mock()
+        assistant.development_workflow.has_pending_confirmation.return_value = True
+        assistant.development_workflow.pending_kind = "changes"
+        assistant.development_workflow.resolve_confirmation.return_value = "Files written:\n- app.py"
+        assistant.response_callback = Mock()
+
+        result = assistant.process_command("yes", is_voice_input=False, speak_output=False)
+
+        self.assertIn("Files written", result)
+        assistant.development_workflow.resolve_confirmation.assert_called_once_with("yes")
+        assistant.db.save_chat.assert_called_once_with(
+            "TEXT", "yes", "Files written:\n- app.py", intent="project_implementation",
+        )
 
     @patch("core.ollama_client.requests.post", side_effect=__import__("requests").ConnectionError())
     def test_ollama_unavailable_returns_friendly_error(self, post):

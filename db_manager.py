@@ -1,12 +1,12 @@
 import os
 import json
 import datetime
+import re
 import threading
 import uuid
 from contextlib import contextmanager
-from rich.console import Console
-
-console = Console()
+from core.console_io import console
+from core.input_quality import validate_voice_transcript
 
 class DatabaseManager:
     """
@@ -86,6 +86,15 @@ class DatabaseManager:
                     "query": query.strip(),
                     "intent": intent,
                     "response": response.strip(),
+                    "user_message": {"type": "user_message", "content": query.strip()},
+                    "assistant_message": {
+                        "type": "assistant_response" if intent in {"general_topic", "greeting", "ollama_error", "project_implementation", "project_error", "project_test"} else "tool_result",
+                        "content": response.strip(),
+                    },
+                    "code_artifacts": [
+                        {"language": match.group(1).strip(), "content": match.group(2).rstrip("\n")}
+                        for match in re.finditer(r"```([^\n`]*)\n([\s\S]*?)```", response or "")
+                    ],
                     "topic_context": topic_context,
                     "conversation_id": conversation_id,
                 }
@@ -98,8 +107,17 @@ class DatabaseManager:
 
     def get_recent_history(self, limit=10):
         """Retrieves the most recent N conversation logs."""
-        chats = self._load_data()
+        chats = [record for record in self._load_data() if self._displayable_record(record)]
         return chats[-limit:] if len(chats) >= limit else chats
+
+    @staticmethod
+    def _displayable_record(record):
+        if not isinstance(record, dict):
+            return False
+        if str(record.get("mode", "")).upper() != "VOICE":
+            return True
+        accepted, _ = validate_voice_transcript(record.get("query", record.get("user", "")))
+        return accepted is not None
 
     def get_recent_chats(self, limit=10):
         """Alias for get_recent_history to support get_recent_chats callers."""
@@ -138,6 +156,8 @@ class DatabaseManager:
         legacy_time = None
         for record in records:
             if not isinstance(record, dict):
+                continue
+            if not self._displayable_record(record):
                 continue
             timestamp = str(record.get("timestamp") or "")
             stored_id = record.get("conversation_id")
@@ -197,7 +217,9 @@ class DatabaseManager:
         else:
             candidates = self._load_data()
         for record in candidates:
-            if not isinstance(record, dict) or record.get("intent") != "general_topic":
+            if not isinstance(record, dict) or record.get("intent") not in {"general_topic", "project_implementation"}:
+                continue
+            if not self._displayable_record(record):
                 continue
             user_text = record.get("query") or record.get("user")
             assistant_text = record.get("response") or record.get("jarvis")
@@ -223,6 +245,8 @@ class DatabaseManager:
         
         matches = []
         for record in chats:
+            if not self._displayable_record(record):
+                continue
             q = record.get("query", "").lower()
             r = record.get("response", "").lower()
             i = record.get("intent", "").lower()
