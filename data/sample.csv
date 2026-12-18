@@ -1,0 +1,3658 @@
+date,product_id,category,demand
+2010-12-01,21212,Norway,24
+2010-12-01,21212,United Kingdom,217
+2010-12-01,21977,Norway,24
+2010-12-01,21977,United Kingdom,98
+2010-12-01,22197,Norway,72
+2010-12-01,22197,United Kingdom,199
+2010-12-01,22492,EIRE,36
+2010-12-01,22492,France,36
+2010-12-01,22492,United Kingdom,36
+2010-12-01,22616,United Kingdom,40
+2010-12-01,84879,United Kingdom,224
+2010-12-01,85099B,United Kingdom,556
+2010-12-01,85123A,United Kingdom,454
+2010-12-02,21212,Germany,24
+2010-12-02,21212,United Kingdom,435
+2010-12-02,21977,Germany,24
+2010-12-02,21977,United Kingdom,120
+2010-12-02,22197,United Kingdom,74
+2010-12-02,22492,United Kingdom,288
+2010-12-02,22616,United Kingdom,616
+2010-12-02,84077,United Kingdom,3264
+2010-12-02,84879,United Kingdom,503
+2010-12-02,85099B,United Kingdom,48
+2010-12-02,85123A,United Kingdom,309
+2010-12-03,21212,Belgium,120
+2010-12-03,21212,United Kingdom,134
+2010-12-03,21977,Belgium,120
+2010-12-03,21977,United Kingdom,13
+2010-12-03,22197,United Kingdom,67
+2010-12-03,22492,United Kingdom,38
+2010-12-03,22616,United Kingdom,60
+2010-12-03,84077,United Kingdom,49
+2010-12-03,84879,United Kingdom,48
+2010-12-03,85099B,Belgium,10
+2010-12-03,85099B,Germany,30
+2010-12-03,85099B,United Kingdom,9
+2010-12-03,85123A,United Kingdom,25
+2010-12-05,21212,United Kingdom,21
+2010-12-05,21977,United Kingdom,10
+2010-12-05,22197,Germany,24
+2010-12-05,22197,United Kingdom,57
+2010-12-05,22492,United Kingdom,36
+2010-12-05,22616,United Kingdom,13
+2010-12-05,84077,United Kingdom,96
+2010-12-05,84879,United Kingdom,129
+2010-12-05,85099B,Germany,10
+2010-12-05,85099B,United Kingdom,29
+2010-12-05,85123A,United Kingdom,198
+2010-12-06,21212,United Kingdom,141
+2010-12-06,21977,United Kingdom,56
+2010-12-06,22197,United Kingdom,265
+2010-12-06,22616,United Kingdom,81
+2010-12-06,84077,United Kingdom,8
+2010-12-06,84879,United Kingdom,130
+2010-12-06,85099B,United Kingdom,157
+2010-12-06,85123A,United Kingdom,161
+2010-12-07,21212,France,24
+2010-12-07,21212,United Kingdom,237
+2010-12-07,21977,United Kingdom,9
+2010-12-07,22197,United Kingdom,130
+2010-12-07,22492,Iceland,36
+2010-12-07,22492,United Kingdom,3
+2010-12-07,22616,United Kingdom,15
+2010-12-07,84077,United Kingdom,50
+2010-12-07,84879,United Kingdom,271
+2010-12-07,85099B,United Kingdom,343
+2010-12-07,85123A,United Kingdom,331
+2010-12-08,21212,Norway,24
+2010-12-08,21212,United Kingdom,110
+2010-12-08,21977,Norway,24
+2010-12-08,21977,United Kingdom,33
+2010-12-08,22197,Norway,72
+2010-12-08,22197,United Kingdom,141
+2010-12-08,22492,United Kingdom,144
+2010-12-08,22616,United Kingdom,109
+2010-12-08,84077,United Kingdom,240
+2010-12-08,84879,United Kingdom,91
+2010-12-08,85099B,United Kingdom,205
+2010-12-08,85123A,United Kingdom,151
+2010-12-09,21212,EIRE,24
+2010-12-09,21212,United Kingdom,53
+2010-12-09,21977,United Kingdom,33
+2010-12-09,22197,EIRE,36
+2010-12-09,22197,France,12
+2010-12-09,22197,United Kingdom,212
+2010-12-09,22492,United Kingdom,1394
+2010-12-09,22616,United Kingdom,25
+2010-12-09,84077,United Kingdom,52
+2010-12-09,84879,United Kingdom,120
+2010-12-09,85099B,United Kingdom,21
+2010-12-09,85123A,Spain,1
+2010-12-09,85123A,United Kingdom,194
+2010-12-10,21212,Germany,24
+2010-12-10,21212,United Kingdom,462
+2010-12-10,21977,United Kingdom,75
+2010-12-10,22197,United Kingdom,95
+2010-12-10,22492,United Kingdom,219
+2010-12-10,22616,United Kingdom,53
+2010-12-10,84077,United Kingdom,67
+2010-12-10,84879,France,120
+2010-12-10,84879,United Kingdom,32
+2010-12-10,85099B,Portugal,10
+2010-12-10,85099B,United Kingdom,115
+2010-12-10,85123A,United Kingdom,165
+2010-12-12,21212,United Kingdom,5
+2010-12-12,21977,United Kingdom,2
+2010-12-12,22197,United Kingdom,49
+2010-12-12,22492,United Kingdom,36
+2010-12-12,22616,United Kingdom,36
+2010-12-12,84077,United Kingdom,96
+2010-12-12,84879,United Kingdom,25
+2010-12-12,85099B,United Kingdom,1
+2010-12-12,85123A,United Kingdom,42
+2010-12-13,21212,United Kingdom,33
+2010-12-13,21977,United Kingdom,36
+2010-12-13,22197,United Kingdom,45
+2010-12-13,22492,United Kingdom,36
+2010-12-13,22616,United Kingdom,13
+2010-12-13,84077,Spain,48
+2010-12-13,84077,United Kingdom,194
+2010-12-13,84879,United Kingdom,82
+2010-12-13,85099B,United Kingdom,28
+2010-12-13,85123A,United Kingdom,337
+2010-12-14,21212,United Kingdom,188
+2010-12-14,21977,United Kingdom,53
+2010-12-14,22197,United Kingdom,282
+2010-12-14,22616,United Kingdom,60
+2010-12-14,84077,United Kingdom,144
+2010-12-14,84879,Cyprus,24
+2010-12-14,84879,United Kingdom,204
+2010-12-14,85099B,United Kingdom,63
+2010-12-14,85123A,Cyprus,64
+2010-12-14,85123A,United Kingdom,121
+2010-12-15,21212,United Kingdom,194
+2010-12-15,21977,United Kingdom,24
+2010-12-15,22197,United Kingdom,355
+2010-12-15,22492,United Kingdom,36
+2010-12-15,84879,United Kingdom,120
+2010-12-15,85099B,United Kingdom,80
+2010-12-15,85123A,United Kingdom,112
+2010-12-16,21977,Finland,144
+2010-12-16,21977,United Kingdom,24
+2010-12-16,22197,United Kingdom,19
+2010-12-16,22492,United Kingdom,82
+2010-12-16,22616,Finland,72
+2010-12-16,22616,United Kingdom,49
+2010-12-16,84077,United Kingdom,51
+2010-12-16,84879,United Kingdom,160
+2010-12-16,85099B,United Kingdom,210
+2010-12-16,85123A,EIRE,24
+2010-12-16,85123A,United Kingdom,766
+2010-12-17,21212,Sweden,240
+2010-12-17,21212,United Kingdom,9
+2010-12-17,21977,EIRE,24
+2010-12-17,21977,Sweden,240
+2010-12-17,21977,United Kingdom,3
+2010-12-17,22197,United Kingdom,272
+2010-12-17,22492,France,72
+2010-12-17,22492,United Kingdom,1
+2010-12-17,22616,United Kingdom,23
+2010-12-17,84077,Sweden,576
+2010-12-17,84077,United Kingdom,61
+2010-12-17,84879,United Kingdom,40
+2010-12-17,85099B,Australia,10
+2010-12-17,85099B,Spain,10
+2010-12-17,85099B,United Kingdom,25
+2010-12-17,85123A,Portugal,6
+2010-12-17,85123A,United Kingdom,52
+2010-12-19,21977,United Kingdom,1
+2010-12-19,22197,United Kingdom,8
+2010-12-19,22616,United Kingdom,6
+2010-12-19,84077,United Kingdom,99
+2010-12-19,84879,United Kingdom,8
+2010-12-19,85099B,United Kingdom,1
+2010-12-19,85123A,United Kingdom,42
+2010-12-20,21212,United Kingdom,991
+2010-12-20,21977,United Kingdom,507
+2010-12-20,22197,France,24
+2010-12-20,22197,United Kingdom,145
+2010-12-20,22492,United Kingdom,73
+2010-12-20,22616,United Kingdom,89
+2010-12-20,84077,United Kingdom,52
+2010-12-20,85099B,United Kingdom,47
+2010-12-20,85123A,United Kingdom,85
+2010-12-21,21212,EIRE,48
+2010-12-21,21212,Netherlands,240
+2010-12-21,21212,United Kingdom,12
+2010-12-21,21977,Italy,24
+2010-12-21,21977,United Kingdom,3
+2010-12-21,22197,EIRE,24
+2010-12-21,22197,United Kingdom,51
+2010-12-21,22616,United Kingdom,1297
+2010-12-21,84077,United Kingdom,48
+2010-12-21,84879,Belgium,8
+2010-12-21,84879,United Kingdom,16
+2010-12-21,85099B,EIRE,10
+2010-12-21,85099B,United Kingdom,112
+2010-12-21,85123A,EIRE,24
+2010-12-21,85123A,United Kingdom,17
+2010-12-22,21212,Belgium,24
+2010-12-22,22492,Belgium,36
+2010-12-22,22492,United Kingdom,72
+2010-12-22,85099B,United Kingdom,1
+2010-12-22,85123A,United Kingdom,25
+2010-12-23,21212,Germany,24
+2010-12-23,21212,United Kingdom,24
+2010-12-23,22197,United Kingdom,8
+2010-12-23,22616,Germany,24
+2010-12-23,22616,United Kingdom,13
+2010-12-23,84879,Germany,16
+2010-12-23,85099B,United Kingdom,11
+2010-12-23,85123A,United Kingdom,47
+2011-01-04,21212,United Kingdom,25
+2011-01-04,21977,United Kingdom,3
+2011-01-04,22197,United Kingdom,23
+2011-01-04,22616,United Kingdom,1
+2011-01-04,84077,United Kingdom,1
+2011-01-04,84879,United Kingdom,72
+2011-01-04,85099B,United Kingdom,27
+2011-01-04,85123A,United Kingdom,67
+2011-01-05,21212,France,24
+2011-01-05,21977,France,24
+2011-01-05,21977,United Kingdom,50
+2011-01-05,22197,United Kingdom,3
+2011-01-05,84077,United Kingdom,624
+2011-01-05,84879,United Kingdom,232
+2011-01-05,85099B,United Kingdom,436
+2011-01-05,85123A,United Kingdom,304
+2011-01-06,21212,France,24
+2011-01-06,21212,United Kingdom,56
+2011-01-06,21977,United Kingdom,26
+2011-01-06,22197,United Kingdom,736
+2011-01-06,22492,Australia,576
+2011-01-06,22616,United Kingdom,48
+2011-01-06,84879,United Kingdom,88
+2011-01-06,85099B,France,10
+2011-01-06,85099B,United Kingdom,344
+2011-01-06,85123A,United Kingdom,171
+2011-01-07,21212,Germany,24
+2011-01-07,21212,United Kingdom,147
+2011-01-07,21977,United Kingdom,28
+2011-01-07,22197,Spain,12
+2011-01-07,22197,United Kingdom,24
+2011-01-07,22492,Spain,36
+2011-01-07,22492,United Kingdom,36
+2011-01-07,22616,United Kingdom,13
+2011-01-07,84879,United Kingdom,24
+2011-01-07,85099B,Germany,10
+2011-01-07,85099B,United Kingdom,504
+2011-01-07,85123A,Spain,6
+2011-01-07,85123A,United Kingdom,328
+2011-01-09,21212,United Kingdom,24
+2011-01-09,21977,United Kingdom,48
+2011-01-09,22197,United Kingdom,9
+2011-01-09,22616,United Kingdom,48
+2011-01-09,84879,United Kingdom,64
+2011-01-09,85099B,United Kingdom,43
+2011-01-09,85123A,United Kingdom,97
+2011-01-10,21212,United Kingdom,28
+2011-01-10,21977,Spain,24
+2011-01-10,21977,United Kingdom,53
+2011-01-10,22197,United Kingdom,7
+2011-01-10,22492,United Kingdom,111
+2011-01-10,84077,United Kingdom,48
+2011-01-10,84879,United Kingdom,88
+2011-01-10,85099B,France,10
+2011-01-10,85099B,United Kingdom,47
+2011-01-10,85123A,United Kingdom,12
+2011-01-11,21212,France,120
+2011-01-11,21212,Spain,24
+2011-01-11,21212,United Kingdom,25
+2011-01-11,22197,United Kingdom,20
+2011-01-11,22616,United Kingdom,39
+2011-01-11,84077,Spain,48
+2011-01-11,84077,United Kingdom,96
+2011-01-11,84879,Spain,40
+2011-01-11,84879,United Kingdom,216
+2011-01-11,85099B,United Kingdom,1
+2011-01-11,85123A,United Kingdom,3114
+2011-01-12,21212,France,24
+2011-01-12,21212,United Kingdom,155
+2011-01-12,21977,United Kingdom,4
+2011-01-12,22197,United Kingdom,24
+2011-01-12,22492,Belgium,36
+2011-01-12,22492,United Kingdom,36
+2011-01-12,22616,United Kingdom,2
+2011-01-12,84077,United Kingdom,48
+2011-01-12,84879,United Kingdom,32
+2011-01-12,85099B,United Kingdom,4
+2011-01-12,85123A,United Kingdom,83
+2011-01-13,21212,United Kingdom,73
+2011-01-13,21977,United Kingdom,24
+2011-01-13,22197,United Kingdom,29
+2011-01-13,84879,United Kingdom,38
+2011-01-13,85099B,United Kingdom,33
+2011-01-13,85123A,United Kingdom,8
+2011-01-14,21212,Netherlands,120
+2011-01-14,21212,United Kingdom,50
+2011-01-14,21977,United Kingdom,2
+2011-01-14,22197,United Kingdom,34
+2011-01-14,22492,France,36
+2011-01-14,84077,France,48
+2011-01-14,84077,United Kingdom,1
+2011-01-14,84879,United Kingdom,24
+2011-01-14,85099B,France,30
+2011-01-14,85099B,United Kingdom,90
+2011-01-14,85123A,United Kingdom,89
+2011-01-16,22197,United Kingdom,230
+2011-01-16,22616,United Kingdom,60
+2011-01-16,84879,United Kingdom,4
+2011-01-16,85099B,United Kingdom,10
+2011-01-16,85123A,United Kingdom,23
+2011-01-17,21212,United Kingdom,2
+2011-01-17,21977,United Kingdom,25
+2011-01-17,22197,Germany,10
+2011-01-17,22197,United Kingdom,31
+2011-01-17,22492,United Kingdom,36
+2011-01-17,22616,United Kingdom,6
+2011-01-17,84879,United Kingdom,33
+2011-01-17,85099B,United Kingdom,37
+2011-01-17,85123A,United Kingdom,220
+2011-01-18,21212,United Kingdom,73
+2011-01-18,21977,United Kingdom,2
+2011-01-18,22197,United Kingdom,4
+2011-01-18,22492,United Kingdom,2
+2011-01-18,22616,United Kingdom,1
+2011-01-18,23166,United Kingdom,74215
+2011-01-18,84879,United Kingdom,16
+2011-01-18,85099B,United Kingdom,87
+2011-01-18,85123A,United Kingdom,18
+2011-01-19,21212,Netherlands,1440
+2011-01-19,21212,Switzerland,48
+2011-01-19,21212,United Kingdom,52
+2011-01-19,21977,United Kingdom,2
+2011-01-19,22197,United Kingdom,52
+2011-01-19,22616,France,24
+2011-01-19,22616,United Kingdom,2
+2011-01-19,84879,United Kingdom,8
+2011-01-19,85099B,Netherlands,200
+2011-01-19,85099B,Switzerland,20
+2011-01-19,85099B,United Kingdom,22
+2011-01-19,85123A,Netherlands,256
+2011-01-19,85123A,United Kingdom,15
+2011-01-20,21212,United Kingdom,1
+2011-01-20,21977,United Kingdom,1
+2011-01-20,22197,United Kingdom,12
+2011-01-20,22616,United Kingdom,15
+2011-01-20,84879,United Kingdom,24
+2011-01-20,85099B,United Kingdom,4
+2011-01-20,85123A,Australia,6
+2011-01-20,85123A,United Kingdom,36
+2011-01-21,21212,Netherlands,120
+2011-01-21,21212,United Kingdom,9
+2011-01-21,21977,Netherlands,120
+2011-01-21,21977,United Kingdom,4
+2011-01-21,22197,United Kingdom,152
+2011-01-21,22616,United Kingdom,25
+2011-01-21,84879,United Kingdom,24
+2011-01-21,85099B,Netherlands,100
+2011-01-21,85099B,United Kingdom,24
+2011-01-21,85123A,United Kingdom,63
+2011-01-23,21212,United Kingdom,8
+2011-01-23,22616,United Kingdom,12
+2011-01-23,84879,United Kingdom,34
+2011-01-23,85099B,United Kingdom,100
+2011-01-23,85123A,United Kingdom,47
+2011-01-24,21212,United Kingdom,170
+2011-01-24,21977,United Kingdom,32
+2011-01-24,22197,United Kingdom,23
+2011-01-24,22492,United Kingdom,36
+2011-01-24,22616,United Kingdom,1
+2011-01-24,84077,United Kingdom,288
+2011-01-24,84879,United Kingdom,208
+2011-01-24,85099B,United Kingdom,56
+2011-01-24,85123A,EIRE,6
+2011-01-24,85123A,United Kingdom,5
+2011-01-25,21212,Singapore,24
+2011-01-25,21212,United Kingdom,127
+2011-01-25,21977,Singapore,24
+2011-01-25,21977,United Kingdom,27
+2011-01-25,22197,Singapore,100
+2011-01-25,22197,United Kingdom,34
+2011-01-25,22616,Germany,24
+2011-01-25,84077,United Kingdom,2
+2011-01-25,84879,United Kingdom,32
+2011-01-25,85099B,Germany,10
+2011-01-25,85099B,Singapore,10
+2011-01-25,85099B,United Kingdom,373
+2011-01-25,85123A,Singapore,18
+2011-01-25,85123A,United Kingdom,74
+2011-01-26,21212,United Kingdom,169
+2011-01-26,21977,United Kingdom,4
+2011-01-26,22197,United Kingdom,103
+2011-01-26,22492,United Kingdom,37
+2011-01-26,84077,United Kingdom,48
+2011-01-26,84879,United Kingdom,24
+2011-01-26,85099B,United Kingdom,1
+2011-01-26,85123A,United Kingdom,183
+2011-01-27,21212,United Kingdom,47
+2011-01-27,21977,Spain,24
+2011-01-27,21977,United Kingdom,30
+2011-01-27,22197,United Kingdom,57
+2011-01-27,22492,Germany,36
+2011-01-27,22492,United Kingdom,36
+2011-01-27,22616,United Kingdom,144
+2011-01-27,84077,United Kingdom,144
+2011-01-27,84879,United Kingdom,16
+2011-01-27,85099B,United Kingdom,51
+2011-01-27,85123A,United Kingdom,64
+2011-01-28,21212,United Kingdom,16
+2011-01-28,22197,Switzerland,12
+2011-01-28,22197,United Kingdom,12
+2011-01-28,22492,France,72
+2011-01-28,22492,Sweden,576
+2011-01-28,84077,United Kingdom,48
+2011-01-28,84879,United Kingdom,40
+2011-01-28,85099B,United Kingdom,1
+2011-01-28,85123A,United Kingdom,68
+2011-01-30,21212,United Kingdom,4
+2011-01-30,21977,United Kingdom,3
+2011-01-30,22197,United Kingdom,10
+2011-01-30,84879,United Kingdom,24
+2011-01-30,85123A,United Kingdom,123
+2011-01-31,21212,Germany,48
+2011-01-31,21212,United Kingdom,110
+2011-01-31,21977,United Kingdom,174
+2011-01-31,22197,United Kingdom,61
+2011-01-31,22492,France,108
+2011-01-31,22492,United Kingdom,108
+2011-01-31,84077,United Kingdom,48
+2011-01-31,84879,France,160
+2011-01-31,84879,Germany,24
+2011-01-31,84879,United Kingdom,182
+2011-01-31,85099B,United Kingdom,52
+2011-01-31,85123A,United Kingdom,29
+2011-02-01,21212,United Kingdom,148
+2011-02-01,21977,United Kingdom,103
+2011-02-01,22197,United Kingdom,6
+2011-02-01,22616,United Kingdom,60
+2011-02-01,84077,United Kingdom,48
+2011-02-01,84879,Spain,40
+2011-02-01,84879,United Kingdom,264
+2011-02-01,85099B,Austria,10
+2011-02-01,85099B,EIRE,10
+2011-02-01,85099B,United Kingdom,370
+2011-02-01,85123A,EIRE,6
+2011-02-01,85123A,United Kingdom,189
+2011-02-02,21212,United Kingdom,2
+2011-02-02,21977,United Kingdom,3
+2011-02-02,22197,United Kingdom,6
+2011-02-02,22492,United Kingdom,72
+2011-02-02,22616,United Kingdom,20
+2011-02-02,84077,France,48
+2011-02-02,84077,United Kingdom,52
+2011-02-02,84879,United Kingdom,224
+2011-02-02,85099B,United Kingdom,310
+2011-02-02,85123A,United Kingdom,222
+2011-02-03,21212,United Kingdom,160
+2011-02-03,21977,United Kingdom,504
+2011-02-03,84077,United Kingdom,2640
+2011-02-03,84879,Germany,8
+2011-02-03,84879,United Kingdom,16
+2011-02-03,85099B,United Kingdom,126
+2011-02-03,85123A,EIRE,32
+2011-02-03,85123A,United Kingdom,31
+2011-02-04,21212,France,24
+2011-02-04,21212,United Kingdom,66
+2011-02-04,21977,United Kingdom,3
+2011-02-04,22197,United Kingdom,34
+2011-02-04,22492,France,36
+2011-02-04,22492,Japan,1
+2011-02-04,22492,United Kingdom,216
+2011-02-04,22616,United Kingdom,888
+2011-02-04,84077,Japan,1
+2011-02-04,84879,United Kingdom,8
+2011-02-04,85099B,United Kingdom,23
+2011-02-04,85123A,United Kingdom,42
+2011-02-06,21977,United Kingdom,24
+2011-02-06,84879,United Kingdom,11
+2011-02-06,85099B,United Kingdom,64
+2011-02-06,85123A,United Kingdom,35
+2011-02-07,21212,United Kingdom,50
+2011-02-07,21977,United Kingdom,24
+2011-02-07,22197,United Kingdom,13
+2011-02-07,22492,United Kingdom,36
+2011-02-07,22616,Cyprus,24
+2011-02-07,22616,United Kingdom,48
+2011-02-07,84879,United Kingdom,8
+2011-02-07,85099B,United Kingdom,30
+2011-02-07,85123A,Cyprus,8
+2011-02-07,85123A,United Kingdom,61
+2011-02-08,21212,France,24
+2011-02-08,21212,United Kingdom,34
+2011-02-08,21977,United Kingdom,3
+2011-02-08,22197,United Kingdom,39
+2011-02-08,22492,United Kingdom,36
+2011-02-08,22616,United Kingdom,35
+2011-02-08,84077,United Kingdom,48
+2011-02-08,84879,United Kingdom,8
+2011-02-08,85099B,United Kingdom,139
+2011-02-08,85123A,United Kingdom,153
+2011-02-09,21212,France,24
+2011-02-09,21212,United Kingdom,29
+2011-02-09,21977,United Kingdom,24
+2011-02-09,22197,Germany,12
+2011-02-09,22197,United Kingdom,24
+2011-02-09,22492,France,36
+2011-02-09,22616,United Kingdom,48
+2011-02-09,84879,United Kingdom,16
+2011-02-09,85099B,France,10
+2011-02-09,85099B,United Kingdom,26
+2011-02-09,85123A,Spain,6
+2011-02-09,85123A,United Kingdom,8
+2011-02-10,21212,United Kingdom,26
+2011-02-10,21977,United Kingdom,24
+2011-02-10,22197,United Kingdom,44
+2011-02-10,22492,France,108
+2011-02-10,22616,France,24
+2011-02-10,22616,United Kingdom,432
+2011-02-10,84879,United Kingdom,72
+2011-02-10,85123A,United Kingdom,66
+2011-02-11,21212,United Kingdom,134
+2011-02-11,22197,United Kingdom,102
+2011-02-11,84879,United Kingdom,32
+2011-02-11,85099B,United Kingdom,43
+2011-02-11,85123A,United Kingdom,209
+2011-02-13,21212,United Kingdom,26
+2011-02-13,22197,United Kingdom,5
+2011-02-13,84879,United Kingdom,24
+2011-02-13,85099B,United Kingdom,40
+2011-02-13,85123A,United Kingdom,6
+2011-02-14,21212,EIRE,72
+2011-02-14,21212,United Kingdom,30
+2011-02-14,21977,United Kingdom,30
+2011-02-14,22197,United Kingdom,17
+2011-02-14,22616,United Kingdom,4
+2011-02-14,84077,United Kingdom,48
+2011-02-14,84879,EIRE,24
+2011-02-14,84879,United Kingdom,212
+2011-02-14,85099B,EIRE,10
+2011-02-14,85099B,United Kingdom,416
+2011-02-14,85123A,United Kingdom,66
+2011-02-15,21212,Australia,120
+2011-02-15,21212,United Kingdom,24
+2011-02-15,21977,Australia,120
+2011-02-15,21977,United Kingdom,61
+2011-02-15,22197,United Kingdom,633
+2011-02-15,84879,United Kingdom,84
+2011-02-15,85099B,EIRE,2
+2011-02-15,85099B,United Kingdom,52
+2011-02-15,85123A,United Kingdom,12
+2011-02-16,21212,United Kingdom,27
+2011-02-16,21977,United Kingdom,25
+2011-02-16,22197,United Kingdom,21
+2011-02-16,22492,France,36
+2011-02-16,22492,United Kingdom,36
+2011-02-16,22616,United Kingdom,456
+2011-02-16,84879,United Kingdom,156
+2011-02-16,85099B,United Kingdom,30
+2011-02-16,85123A,Cyprus,32
+2011-02-16,85123A,United Kingdom,171
+2011-02-17,21212,United Kingdom,43
+2011-02-17,21977,United Kingdom,57
+2011-02-17,22197,United Kingdom,311
+2011-02-17,22492,United Kingdom,36
+2011-02-17,22616,United Kingdom,43
+2011-02-17,84077,United Kingdom,96
+2011-02-17,84879,United Kingdom,24
+2011-02-17,85099B,United Kingdom,131
+2011-02-17,85123A,EIRE,6
+2011-02-17,85123A,United Kingdom,44
+2011-02-18,21212,United Kingdom,197
+2011-02-18,21977,Germany,24
+2011-02-18,21977,United Kingdom,147
+2011-02-18,22197,United Kingdom,48
+2011-02-18,22616,United Kingdom,511
+2011-02-18,84077,United Kingdom,88
+2011-02-18,84879,United Kingdom,80
+2011-02-18,85099B,United Kingdom,314
+2011-02-18,85123A,United Kingdom,6
+2011-02-20,21212,United Kingdom,13
+2011-02-20,22197,United Kingdom,10
+2011-02-20,84077,United Kingdom,192
+2011-02-20,84879,United Kingdom,8
+2011-02-20,85099B,United Kingdom,30
+2011-02-20,85123A,United Kingdom,28
+2011-02-21,21212,United Kingdom,47
+2011-02-21,21977,EIRE,24
+2011-02-21,21977,United Kingdom,6
+2011-02-21,22197,United Kingdom,9
+2011-02-21,22492,United Kingdom,36
+2011-02-21,22616,United Kingdom,9
+2011-02-21,84077,United Kingdom,65
+2011-02-21,84879,United Kingdom,40
+2011-02-21,85099B,Netherlands,100
+2011-02-21,85099B,United Kingdom,2
+2011-02-21,85123A,EIRE,6
+2011-02-21,85123A,United Kingdom,17
+2011-02-22,21212,Netherlands,120
+2011-02-22,21212,United Kingdom,219
+2011-02-22,21977,United Kingdom,89
+2011-02-22,22197,United Kingdom,106
+2011-02-22,22492,United Kingdom,72
+2011-02-22,22616,United Kingdom,24
+2011-02-22,84879,United Kingdom,40
+2011-02-22,85099B,Netherlands,100
+2011-02-22,85099B,United Kingdom,224
+2011-02-22,85123A,United Kingdom,96
+2011-02-23,21212,United Kingdom,82
+2011-02-23,22197,EIRE,400
+2011-02-23,22197,France,12
+2011-02-23,22197,United Kingdom,636
+2011-02-23,22492,France,36
+2011-02-23,22616,United Kingdom,36
+2011-02-23,84077,United Kingdom,144
+2011-02-23,84879,United Kingdom,96
+2011-02-23,85099B,United Kingdom,48
+2011-02-23,85123A,EIRE,32
+2011-02-23,85123A,United Kingdom,84
+2011-02-24,21212,Finland,24
+2011-02-24,21212,United Kingdom,50
+2011-02-24,21977,United Kingdom,48
+2011-02-24,22197,United Kingdom,48
+2011-02-24,22492,United Kingdom,36
+2011-02-24,22616,United Kingdom,49
+2011-02-24,84879,United Kingdom,32
+2011-02-24,85099B,United Kingdom,161
+2011-02-24,85123A,Switzerland,36
+2011-02-24,85123A,United Kingdom,63
+2011-02-25,21212,Germany,24
+2011-02-25,21212,United Kingdom,52
+2011-02-25,21977,United Kingdom,48
+2011-02-25,22197,United Kingdom,101
+2011-02-25,84879,United Kingdom,24
+2011-02-25,85099B,Germany,10
+2011-02-25,85099B,United Kingdom,159
+2011-02-25,85123A,United Kingdom,40
+2011-02-27,21212,United Kingdom,100
+2011-02-27,21977,United Kingdom,24
+2011-02-27,84077,United Kingdom,48
+2011-02-27,84879,United Kingdom,96
+2011-02-27,85099B,United Kingdom,6
+2011-02-27,85123A,United Kingdom,27
+2011-02-28,21212,France,24
+2011-02-28,21212,United Kingdom,80
+2011-02-28,21977,France,24
+2011-02-28,21977,United Kingdom,101
+2011-02-28,22197,United Kingdom,29
+2011-02-28,22616,United Kingdom,14
+2011-02-28,84879,United Kingdom,20
+2011-02-28,85099B,Portugal,10
+2011-02-28,85099B,United Kingdom,74
+2011-02-28,85123A,United Kingdom,37
+2011-03-01,21212,Finland,24
+2011-03-01,21212,France,24
+2011-03-01,21212,Germany,48
+2011-03-01,21212,United Kingdom,24
+2011-03-01,22197,United Kingdom,17
+2011-03-01,84077,United Kingdom,96
+2011-03-01,84879,United Kingdom,24
+2011-03-01,85099B,Finland,10
+2011-03-01,85099B,United Kingdom,278
+2011-03-01,85123A,Finland,6
+2011-03-01,85123A,United Kingdom,80
+2011-03-02,21212,Channel Islands,24
+2011-03-02,21212,United Kingdom,97
+2011-03-02,21977,United Kingdom,72
+2011-03-02,22197,Channel Islands,12
+2011-03-02,22197,United Kingdom,100
+2011-03-02,22492,United Kingdom,36
+2011-03-02,84077,United Kingdom,288
+2011-03-02,84879,United Kingdom,6
+2011-03-02,85099B,United Kingdom,16
+2011-03-02,85123A,United Kingdom,33
+2011-03-03,21212,United Kingdom,25
+2011-03-03,21977,France,24
+2011-03-03,21977,United Kingdom,25
+2011-03-03,22197,France,12
+2011-03-03,22197,United Kingdom,122
+2011-03-03,22616,United Kingdom,96
+2011-03-03,84879,Austria,16
+2011-03-03,84879,United Kingdom,32
+2011-03-03,85099B,United Kingdom,30
+2011-03-03,85123A,United Kingdom,96
+2011-03-04,21212,Spain,24
+2011-03-04,21212,United Kingdom,175
+2011-03-04,21977,United Kingdom,27
+2011-03-04,22197,EIRE,12
+2011-03-04,22197,Spain,36
+2011-03-04,22197,United Kingdom,30
+2011-03-04,22492,EIRE,72
+2011-03-04,22616,United Kingdom,12
+2011-03-04,84077,EIRE,96
+2011-03-04,84077,United Kingdom,1200
+2011-03-04,84879,EIRE,16
+2011-03-04,84879,United Kingdom,56
+2011-03-04,85099B,France,30
+2011-03-04,85099B,United Kingdom,151
+2011-03-04,85123A,EIRE,6
+2011-03-04,85123A,United Kingdom,21
+2011-03-06,21212,United Kingdom,120
+2011-03-06,21977,United Kingdom,3
+2011-03-06,84879,United Kingdom,43
+2011-03-06,85099B,United Kingdom,25
+2011-03-06,85123A,United Kingdom,101
+2011-03-07,21212,United Kingdom,86
+2011-03-07,21977,United Kingdom,49
+2011-03-07,22197,United Kingdom,67
+2011-03-07,22492,Germany,36
+2011-03-07,22492,United Kingdom,865
+2011-03-07,22616,United Kingdom,1
+2011-03-07,84077,United Kingdom,576
+2011-03-07,84879,United Kingdom,200
+2011-03-07,85099B,United Kingdom,453
+2011-03-07,85123A,United Kingdom,26
+2011-03-08,21212,United Kingdom,229
+2011-03-08,21977,United Kingdom,183
+2011-03-08,22197,United Kingdom,13
+2011-03-08,22492,Portugal,72
+2011-03-08,22616,United Kingdom,1311
+2011-03-08,84077,United Kingdom,144
+2011-03-08,84879,Portugal,24
+2011-03-08,84879,United Kingdom,56
+2011-03-08,85099B,Germany,10
+2011-03-08,85099B,Portugal,20
+2011-03-08,85099B,United Kingdom,87
+2011-03-08,85123A,United Kingdom,145
+2011-03-09,21212,Channel Islands,24
+2011-03-09,21212,United Kingdom,73
+2011-03-09,21977,Channel Islands,24
+2011-03-09,21977,United Kingdom,52
+2011-03-09,22197,Netherlands,12
+2011-03-09,22197,United Kingdom,131
+2011-03-09,22492,Netherlands,36
+2011-03-09,22492,United Kingdom,108
+2011-03-09,22616,United Kingdom,48
+2011-03-09,84077,United Kingdom,48
+2011-03-09,84879,United Kingdom,40
+2011-03-09,85099B,United Kingdom,26
+2011-03-09,85123A,Netherlands,12
+2011-03-09,85123A,United Kingdom,86
+2011-03-10,21212,EIRE,240
+2011-03-10,21212,United Kingdom,96
+2011-03-10,21977,EIRE,240
+2011-03-10,21977,United Kingdom,112
+2011-03-10,22197,United Kingdom,14
+2011-03-10,22492,United Kingdom,72
+2011-03-10,22616,United Kingdom,48
+2011-03-10,84077,United Kingdom,336
+2011-03-10,84879,Channel Islands,8
+2011-03-10,84879,United Kingdom,64
+2011-03-10,85099B,Channel Islands,10
+2011-03-10,85099B,United Kingdom,31
+2011-03-10,85123A,Channel Islands,12
+2011-03-10,85123A,United Kingdom,45
+2011-03-11,21212,Germany,24
+2011-03-11,21212,United Kingdom,40
+2011-03-11,21977,Germany,24
+2011-03-11,22197,France,36
+2011-03-11,22197,United Kingdom,506
+2011-03-11,22492,France,36
+2011-03-11,84879,United Kingdom,216
+2011-03-11,85099B,United Kingdom,101
+2011-03-11,85123A,United Kingdom,125
+2011-03-13,21212,United Kingdom,2
+2011-03-13,22492,United Kingdom,36
+2011-03-13,22616,United Kingdom,12
+2011-03-13,84077,United Kingdom,96
+2011-03-13,84879,United Kingdom,34
+2011-03-13,85123A,United Kingdom,3
+2011-03-14,21212,Sweden,480
+2011-03-14,21212,United Kingdom,75
+2011-03-14,21977,Sweden,480
+2011-03-14,21977,United Kingdom,48
+2011-03-14,22197,EIRE,100
+2011-03-14,22197,France,36
+2011-03-14,22197,United Kingdom,104
+2011-03-14,22492,Sweden,576
+2011-03-14,22492,United Kingdom,36
+2011-03-14,22616,United Kingdom,12
+2011-03-14,84077,United Kingdom,240
+2011-03-14,84879,Canada,8
+2011-03-14,84879,United Kingdom,264
+2011-03-14,85099B,United Kingdom,141
+2011-03-14,85123A,United Kingdom,19
+2011-03-15,21212,United Kingdom,100
+2011-03-15,21977,United Kingdom,29
+2011-03-15,22197,France,12
+2011-03-15,22197,United Kingdom,53
+2011-03-15,22492,United Kingdom,36
+2011-03-15,22616,United Kingdom,36
+2011-03-15,84077,United Kingdom,48
+2011-03-15,84879,United Kingdom,363
+2011-03-15,85099B,United Kingdom,45
+2011-03-15,85123A,EIRE,18
+2011-03-15,85123A,United Kingdom,96
+2011-03-16,21212,United Kingdom,360
+2011-03-16,21977,Spain,24
+2011-03-16,21977,United Kingdom,72
+2011-03-16,22197,United Kingdom,100
+2011-03-16,84077,United Kingdom,48
+2011-03-16,84879,United Kingdom,176
+2011-03-16,85099B,United Kingdom,10
+2011-03-16,85123A,United Kingdom,141
+2011-03-17,21212,United Kingdom,27
+2011-03-17,21977,United Kingdom,3
+2011-03-17,22197,United Kingdom,64
+2011-03-17,22492,United Kingdom,72
+2011-03-17,22616,United Kingdom,3
+2011-03-17,84077,United Kingdom,96
+2011-03-17,84879,United Kingdom,64
+2011-03-17,85099B,United Kingdom,1246
+2011-03-17,85123A,United Kingdom,87
+2011-03-18,21212,United Kingdom,35
+2011-03-18,21977,United Kingdom,391
+2011-03-18,22197,United Kingdom,87
+2011-03-18,22616,United Kingdom,84
+2011-03-18,84879,United Kingdom,37
+2011-03-18,85099B,United Kingdom,35
+2011-03-18,85123A,United Kingdom,57
+2011-03-20,21212,France,24
+2011-03-20,21212,United Kingdom,202
+2011-03-20,21977,United Kingdom,80
+2011-03-20,22197,United Kingdom,27
+2011-03-20,22492,France,36
+2011-03-20,22492,United Kingdom,36
+2011-03-20,22616,United Kingdom,1321
+2011-03-20,84077,United Kingdom,48
+2011-03-20,84879,United Kingdom,56
+2011-03-20,85099B,United Kingdom,71
+2011-03-20,85123A,United Kingdom,47
+2011-03-21,21212,United Kingdom,53
+2011-03-21,21977,United Kingdom,55
+2011-03-21,22197,United Kingdom,49
+2011-03-21,22492,United Kingdom,36
+2011-03-21,22616,United Kingdom,26
+2011-03-21,84879,United Kingdom,138
+2011-03-21,85099B,Belgium,10
+2011-03-21,85099B,France,1
+2011-03-21,85099B,United Kingdom,150
+2011-03-21,85123A,United Kingdom,38
+2011-03-22,21212,United Kingdom,59
+2011-03-22,21977,United Kingdom,56
+2011-03-22,22197,United Kingdom,37
+2011-03-22,22492,United Kingdom,72
+2011-03-22,22616,Germany,24
+2011-03-22,22616,United Kingdom,10
+2011-03-22,84077,United Kingdom,48
+2011-03-22,84879,United Kingdom,69
+2011-03-22,85099B,Germany,10
+2011-03-22,85099B,United Kingdom,35
+2011-03-22,85123A,Netherlands,12
+2011-03-22,85123A,United Kingdom,72
+2011-03-23,21212,Belgium,24
+2011-03-23,21212,France,48
+2011-03-23,21212,United Kingdom,53
+2011-03-23,21977,France,24
+2011-03-23,21977,United Kingdom,54
+2011-03-23,22197,United Kingdom,19
+2011-03-23,22492,Portugal,36
+2011-03-23,22492,United Kingdom,36
+2011-03-23,22616,United Kingdom,1
+2011-03-23,84077,United Kingdom,48
+2011-03-23,84879,United Kingdom,56
+2011-03-23,85099B,United Kingdom,337
+2011-03-23,85123A,United Kingdom,83
+2011-03-24,21212,Spain,24
+2011-03-24,21212,United Kingdom,187
+2011-03-24,21977,United Kingdom,207
+2011-03-24,22197,United Kingdom,34
+2011-03-24,22616,United Kingdom,72
+2011-03-24,84879,Spain,40
+2011-03-24,84879,United Kingdom,40
+2011-03-24,85099B,Belgium,10
+2011-03-24,85099B,United Kingdom,305
+2011-03-24,85123A,United Kingdom,52
+2011-03-25,21212,EIRE,24
+2011-03-25,21212,United Kingdom,27
+2011-03-25,21977,United Kingdom,11
+2011-03-25,22197,EIRE,12
+2011-03-25,22197,United Kingdom,65
+2011-03-25,22492,United Kingdom,72
+2011-03-25,22616,United Kingdom,1
+2011-03-25,84077,France,48
+2011-03-25,84077,United Kingdom,48
+2011-03-25,84879,United Kingdom,40
+2011-03-25,85099B,United Kingdom,521
+2011-03-25,85123A,United Kingdom,31
+2011-03-27,21212,France,24
+2011-03-27,21212,United Kingdom,4
+2011-03-27,21977,United Kingdom,1
+2011-03-27,22197,United Kingdom,21
+2011-03-27,84879,United Kingdom,8
+2011-03-27,85123A,United Kingdom,77
+2011-03-28,21212,France,24
+2011-03-28,21212,United Kingdom,26
+2011-03-28,21977,France,24
+2011-03-28,21977,United Kingdom,53
+2011-03-28,22197,France,12
+2011-03-28,22197,United Kingdom,26
+2011-03-28,22492,EIRE,36
+2011-03-28,22616,France,24
+2011-03-28,84077,United Kingdom,96
+2011-03-28,84879,Germany,16
+2011-03-28,84879,United Kingdom,80
+2011-03-28,85099B,United Kingdom,143
+2011-03-28,85123A,United Kingdom,44
+2011-03-29,21212,EIRE,24
+2011-03-29,21212,Netherlands,240
+2011-03-29,21212,United Kingdom,260
+2011-03-29,21977,EIRE,24
+2011-03-29,21977,United Kingdom,52
+2011-03-29,22197,United Kingdom,663
+2011-03-29,22492,United Kingdom,67
+2011-03-29,22616,United Kingdom,143
+2011-03-29,84879,United Kingdom,24
+2011-03-29,85099B,EIRE,10
+2011-03-29,85099B,Netherlands,100
+2011-03-29,85099B,United Kingdom,453
+2011-03-29,85123A,United Kingdom,185
+2011-03-30,21212,United Kingdom,78
+2011-03-30,21977,United Kingdom,121
+2011-03-30,22197,United Kingdom,28
+2011-03-30,22492,Switzerland,36
+2011-03-30,22616,United Kingdom,180
+2011-03-30,84077,United Kingdom,144
+2011-03-30,84879,United Kingdom,24
+2011-03-30,85099B,United Kingdom,331
+2011-03-30,85123A,United Kingdom,68
+2011-03-31,21212,United Kingdom,94
+2011-03-31,21977,United Kingdom,53
+2011-03-31,22197,United Kingdom,134
+2011-03-31,22492,France,216
+2011-03-31,22616,France,120
+2011-03-31,22616,United Kingdom,60
+2011-03-31,84077,United Kingdom,96
+2011-03-31,84879,France,160
+2011-03-31,84879,Portugal,8
+2011-03-31,84879,United Kingdom,156
+2011-03-31,85099B,United Kingdom,40
+2011-03-31,85123A,Portugal,12
+2011-03-31,85123A,United Kingdom,63
+2011-04-01,21212,United Kingdom,30
+2011-04-01,21977,United Kingdom,48
+2011-04-01,22197,EIRE,12
+2011-04-01,22197,United Kingdom,124
+2011-04-01,22492,United Kingdom,36
+2011-04-01,22616,United Kingdom,36
+2011-04-01,84077,United Kingdom,2304
+2011-04-01,84879,United Kingdom,117
+2011-04-01,85099B,United Kingdom,16
+2011-04-01,85123A,United Kingdom,133
+2011-04-03,21212,United Kingdom,9
+2011-04-03,21977,United Kingdom,11
+2011-04-03,22197,United Kingdom,43
+2011-04-03,22492,United Kingdom,36
+2011-04-03,22616,United Kingdom,869
+2011-04-03,84077,United Kingdom,576
+2011-04-03,85099B,United Kingdom,10
+2011-04-03,85123A,United Kingdom,77
+2011-04-04,21212,France,24
+2011-04-04,21212,United Kingdom,271
+2011-04-04,21977,United Kingdom,2
+2011-04-04,22197,United Kingdom,112
+2011-04-04,84879,United Kingdom,147
+2011-04-04,85099B,United Kingdom,329
+2011-04-04,85123A,United Kingdom,66
+2011-04-05,21212,United Kingdom,98
+2011-04-05,21977,United Kingdom,53
+2011-04-05,22197,Singapore,100
+2011-04-05,22197,United Kingdom,24
+2011-04-05,22616,Japan,96
+2011-04-05,22616,United Kingdom,440
+2011-04-05,84077,United Kingdom,48
+2011-04-05,84879,United Kingdom,248
+2011-04-05,85099B,Netherlands,200
+2011-04-05,85099B,Singapore,20
+2011-04-05,85099B,United Kingdom,113
+2011-04-05,85123A,United Kingdom,51
+2011-04-06,21212,United Kingdom,162
+2011-04-06,21977,United Kingdom,1
+2011-04-06,22197,United Kingdom,56
+2011-04-06,22616,United Kingdom,2
+2011-04-06,84077,United Kingdom,48
+2011-04-06,84879,United Kingdom,32
+2011-04-06,85099B,United Kingdom,118
+2011-04-06,85123A,United Kingdom,65
+2011-04-07,21212,United Kingdom,13
+2011-04-07,21977,United Kingdom,5
+2011-04-07,22197,Italy,48
+2011-04-07,22197,United Kingdom,184
+2011-04-07,22492,EIRE,36
+2011-04-07,22492,Iceland,36
+2011-04-07,22616,United Kingdom,60
+2011-04-07,84077,United Kingdom,200
+2011-04-07,84879,United Kingdom,57
+2011-04-07,85099B,EIRE,10
+2011-04-07,85099B,United Kingdom,33
+2011-04-07,85123A,United Kingdom,50
+2011-04-08,21212,Germany,24
+2011-04-08,21212,Portugal,24
+2011-04-08,21212,United Kingdom,28
+2011-04-08,21977,United Kingdom,96
+2011-04-08,22197,United Kingdom,16
+2011-04-08,22492,United Kingdom,252
+2011-04-08,22616,United Kingdom,12
+2011-04-08,84077,United Kingdom,48
+2011-04-08,84879,United Kingdom,232
+2011-04-08,85099B,Germany,10
+2011-04-08,85099B,United Kingdom,108
+2011-04-08,85123A,United Kingdom,68
+2011-04-10,21212,United Kingdom,25
+2011-04-10,21977,United Kingdom,2
+2011-04-10,22197,United Kingdom,24
+2011-04-10,84077,United Kingdom,48
+2011-04-10,84879,United Kingdom,37
+2011-04-10,85099B,Belgium,10
+2011-04-10,85099B,United Kingdom,24
+2011-04-10,85123A,United Kingdom,74
+2011-04-11,21212,United Kingdom,107
+2011-04-11,21212,Unspecified,24
+2011-04-11,21977,United Kingdom,397
+2011-04-11,21977,Unspecified,24
+2011-04-11,22197,EIRE,12
+2011-04-11,22197,Germany,12
+2011-04-11,22197,Spain,12
+2011-04-11,22197,United Kingdom,12
+2011-04-11,22616,United Kingdom,12
+2011-04-11,84077,EIRE,48
+2011-04-11,84077,United Kingdom,48
+2011-04-11,84879,United Kingdom,57
+2011-04-11,85099B,United Kingdom,22
+2011-04-11,85123A,EIRE,6
+2011-04-11,85123A,United Kingdom,39
+2011-04-12,21212,United Kingdom,86
+2011-04-12,21977,United Kingdom,81
+2011-04-12,22197,United Kingdom,54
+2011-04-12,22492,United Kingdom,72
+2011-04-12,22616,United Kingdom,36
+2011-04-12,84077,United Kingdom,336
+2011-04-12,84879,United Kingdom,168
+2011-04-12,85099B,United Kingdom,120
+2011-04-12,85123A,United Kingdom,198
+2011-04-13,21212,United Kingdom,24
+2011-04-13,21977,United Kingdom,168
+2011-04-13,22197,United Kingdom,25
+2011-04-13,22492,United Kingdom,36
+2011-04-13,22616,United Kingdom,84
+2011-04-13,84077,United Kingdom,1776
+2011-04-13,84879,United Kingdom,162
+2011-04-13,85099B,United Kingdom,40
+2011-04-13,85123A,United Kingdom,73
+2011-04-14,21212,Germany,24
+2011-04-14,21212,United Kingdom,216
+2011-04-14,21977,United Kingdom,72
+2011-04-14,22197,United Kingdom,640
+2011-04-14,22492,France,36
+2011-04-14,22492,United Kingdom,36
+2011-04-14,22616,United Kingdom,96
+2011-04-14,84879,United Kingdom,280
+2011-04-14,85099B,United Kingdom,148
+2011-04-14,85123A,United Kingdom,127
+2011-04-15,21212,United Kingdom,65
+2011-04-15,21977,United Kingdom,5
+2011-04-15,22197,United Kingdom,14
+2011-04-15,22492,United Kingdom,36
+2011-04-15,22616,United Kingdom,120
+2011-04-15,84077,United Kingdom,48
+2011-04-15,84879,United Kingdom,24
+2011-04-15,85099B,United Kingdom,66
+2011-04-15,85123A,United Kingdom,8
+2011-04-17,21212,United Kingdom,54
+2011-04-17,21977,United Kingdom,4
+2011-04-17,22197,United Kingdom,3
+2011-04-17,22616,United Kingdom,54
+2011-04-17,84077,France,48
+2011-04-17,84077,United Kingdom,144
+2011-04-17,84879,United Kingdom,124
+2011-04-17,85099B,France,10
+2011-04-17,85099B,United Kingdom,210
+2011-04-17,85123A,United Kingdom,23
+2011-04-18,21212,Belgium,48
+2011-04-18,21212,United Kingdom,160
+2011-04-18,21977,Belgium,48
+2011-04-18,21977,United Kingdom,28
+2011-04-18,22197,United Kingdom,46
+2011-04-18,22492,Japan,576
+2011-04-18,22492,United Kingdom,8
+2011-04-18,22616,United Kingdom,92
+2011-04-18,84077,Japan,576
+2011-04-18,84077,United Kingdom,50
+2011-04-18,84879,United Kingdom,60
+2011-04-18,85099B,United Kingdom,169
+2011-04-18,85123A,United Kingdom,2102
+2011-04-19,21212,United Kingdom,79
+2011-04-19,21977,EIRE,24
+2011-04-19,21977,United Kingdom,27
+2011-04-19,22197,United Kingdom,6
+2011-04-19,22492,United Kingdom,72
+2011-04-19,84077,United Kingdom,53
+2011-04-19,84879,Germany,72
+2011-04-19,84879,United Kingdom,176
+2011-04-19,85099B,United Kingdom,146
+2011-04-19,85123A,United Kingdom,110
+2011-04-20,21212,United Kingdom,1108
+2011-04-20,21977,United Kingdom,1046
+2011-04-20,22197,United Kingdom,48
+2011-04-20,22492,United Kingdom,36
+2011-04-20,84077,United Kingdom,48
+2011-04-20,84879,United Kingdom,16
+2011-04-20,85099B,Germany,30
+2011-04-20,85099B,United Kingdom,80
+2011-04-20,85123A,United Kingdom,73
+2011-04-21,21212,Switzerland,24
+2011-04-21,21212,United Kingdom,2
+2011-04-21,21977,United Kingdom,148
+2011-04-21,22197,Germany,12
+2011-04-21,22197,United Kingdom,120
+2011-04-21,22492,United Kingdom,108
+2011-04-21,22616,United Kingdom,1
+2011-04-21,84077,United Kingdom,1200
+2011-04-21,84879,United Kingdom,288
+2011-04-21,85099B,United Kingdom,124
+2011-04-21,85123A,United Kingdom,137
+2011-04-26,21212,Austria,24
+2011-04-26,21212,United Kingdom,115
+2011-04-26,21977,Austria,48
+2011-04-26,21977,United Kingdom,102
+2011-04-26,22197,United Kingdom,50
+2011-04-26,22492,United Kingdom,72
+2011-04-26,22616,United Kingdom,132
+2011-04-26,84077,United Kingdom,1248
+2011-04-26,84879,Austria,8
+2011-04-26,84879,France,4
+2011-04-26,84879,United Kingdom,99
+2011-04-26,85099B,United Kingdom,190
+2011-04-26,85123A,France,9
+2011-04-26,85123A,United Kingdom,170
+2011-04-27,21212,United Kingdom,53
+2011-04-27,21977,United Kingdom,9
+2011-04-27,22197,United Kingdom,60
+2011-04-27,22492,United Kingdom,36
+2011-04-27,22616,United Kingdom,48
+2011-04-27,84077,United Kingdom,1152
+2011-04-27,84879,United Kingdom,88
+2011-04-27,85099B,Germany,10
+2011-04-27,85099B,United Kingdom,57
+2011-04-27,85123A,United Kingdom,73
+2011-04-28,21212,France,24
+2011-04-28,21212,Spain,24
+2011-04-28,21212,United Kingdom,51
+2011-04-28,21977,Spain,24
+2011-04-28,21977,United Kingdom,72
+2011-04-28,22492,United Kingdom,36
+2011-04-28,22616,United Kingdom,36
+2011-04-28,84077,United Kingdom,192
+2011-04-28,84879,Germany,8
+2011-04-28,84879,United Kingdom,56
+2011-04-28,85099B,United Kingdom,33
+2011-04-28,85123A,United Kingdom,111
+2011-05-01,21212,United Kingdom,24
+2011-05-01,22197,United Kingdom,200
+2011-05-01,22492,United Kingdom,36
+2011-05-01,84879,United Kingdom,1
+2011-05-01,85099B,United Kingdom,95
+2011-05-01,85123A,United Kingdom,12
+2011-05-03,21212,France,24
+2011-05-03,21212,United Kingdom,92
+2011-05-03,21977,United Kingdom,50
+2011-05-03,22197,United Kingdom,39
+2011-05-03,22492,United Kingdom,36
+2011-05-03,84077,United Kingdom,48
+2011-05-03,84879,EIRE,16
+2011-05-03,84879,United Kingdom,36
+2011-05-03,85099B,United Kingdom,51
+2011-05-03,85123A,EIRE,6
+2011-05-03,85123A,United Kingdom,311
+2011-05-04,21212,Spain,24
+2011-05-04,21212,United Kingdom,32
+2011-05-04,21977,Spain,24
+2011-05-04,21977,United Kingdom,24
+2011-05-04,22197,United Kingdom,221
+2011-05-04,84077,Spain,48
+2011-05-04,84077,United Kingdom,384
+2011-05-04,84879,Spain,40
+2011-05-04,84879,United Kingdom,56
+2011-05-04,85099B,Germany,20
+2011-05-04,85099B,United Kingdom,28
+2011-05-04,85123A,United Kingdom,85
+2011-05-05,21212,Switzerland,48
+2011-05-05,21212,United Kingdom,98
+2011-05-05,21977,United Kingdom,50
+2011-05-05,22197,United Kingdom,19
+2011-05-05,22616,United Kingdom,36
+2011-05-05,84077,United Kingdom,53
+2011-05-05,84879,United Kingdom,114
+2011-05-05,85099B,Switzerland,40
+2011-05-05,85099B,United Kingdom,37
+2011-05-05,85123A,United Kingdom,421
+2011-05-06,21212,EIRE,240
+2011-05-06,21212,United Kingdom,152
+2011-05-06,21977,EIRE,240
+2011-05-06,21977,United Kingdom,82
+2011-05-06,22197,United Kingdom,30
+2011-05-06,22492,United Kingdom,72
+2011-05-06,22616,United Kingdom,68
+2011-05-06,84077,United Kingdom,240
+2011-05-06,84879,United Kingdom,128
+2011-05-06,85099B,United Kingdom,94
+2011-05-06,85123A,United Kingdom,179
+2011-05-08,21212,France,24
+2011-05-08,21212,United Kingdom,54
+2011-05-08,21977,United Kingdom,85
+2011-05-08,22197,United Kingdom,63
+2011-05-08,22492,United Kingdom,108
+2011-05-08,22616,United Kingdom,24
+2011-05-08,84077,United Kingdom,144
+2011-05-08,84879,France,16
+2011-05-08,84879,United Kingdom,188
+2011-05-08,85099B,United Kingdom,110
+2011-05-08,85123A,EIRE,6
+2011-05-08,85123A,United Kingdom,136
+2011-05-09,21212,United Kingdom,105
+2011-05-09,21977,United Kingdom,2
+2011-05-09,22197,United Kingdom,64
+2011-05-09,22492,United Kingdom,3
+2011-05-09,22616,United Kingdom,1
+2011-05-09,84879,United Kingdom,40
+2011-05-09,85099B,France,10
+2011-05-09,85099B,United Kingdom,66
+2011-05-09,85123A,United Kingdom,216
+2011-05-10,21212,Belgium,48
+2011-05-10,21212,United Kingdom,49
+2011-05-10,21977,EIRE,24
+2011-05-10,21977,United Kingdom,167
+2011-05-10,22197,United Kingdom,56
+2011-05-10,22492,France,36
+2011-05-10,22492,United Kingdom,72
+2011-05-10,22616,United Kingdom,61
+2011-05-10,23084,United Kingdom,2
+2011-05-10,84077,United Kingdom,288
+2011-05-10,84879,United Kingdom,176
+2011-05-10,84879,Unspecified,16
+2011-05-10,85099B,United Kingdom,396
+2011-05-10,85123A,EIRE,12
+2011-05-10,85123A,United Kingdom,130
+2011-05-11,21212,United Kingdom,52
+2011-05-11,21977,United Kingdom,52
+2011-05-11,22197,United Kingdom,84
+2011-05-11,22492,United Kingdom,72
+2011-05-11,22616,United Kingdom,24
+2011-05-11,23084,France,120
+2011-05-11,23084,Germany,18
+2011-05-11,23084,United Kingdom,71
+2011-05-11,84077,United Kingdom,288
+2011-05-11,84879,France,120
+2011-05-11,84879,United Kingdom,328
+2011-05-11,85099B,France,10
+2011-05-11,85099B,United Kingdom,144
+2011-05-11,85123A,United Kingdom,120
+2011-05-12,21212,Netherlands,1200
+2011-05-12,21212,Portugal,2
+2011-05-12,21212,United Kingdom,34
+2011-05-12,21977,Portugal,2
+2011-05-12,21977,United Kingdom,134
+2011-05-12,22197,United Kingdom,51
+2011-05-12,22492,Sweden,576
+2011-05-12,22616,United Kingdom,40
+2011-05-12,23084,Australia,12
+2011-05-12,23084,Germany,48
+2011-05-12,23084,Netherlands,24
+2011-05-12,23084,United Kingdom,17
+2011-05-12,23166,Netherlands,96
+2011-05-12,23166,United Kingdom,12
+2011-05-12,84077,Sweden,576
+2011-05-12,84879,Netherlands,160
+2011-05-12,84879,United Kingdom,200
+2011-05-12,85099B,Netherlands,100
+2011-05-12,85099B,Portugal,10
+2011-05-12,85099B,United Kingdom,127
+2011-05-12,85123A,United Kingdom,227
+2011-05-13,21212,France,24
+2011-05-13,21212,Hong Kong,24
+2011-05-13,21212,United Kingdom,80
+2011-05-13,21977,Hong Kong,24
+2011-05-13,21977,United Kingdom,73
+2011-05-13,22197,United Kingdom,115
+2011-05-13,22492,United Kingdom,36
+2011-05-13,22616,United Kingdom,4
+2011-05-13,23084,France,12
+2011-05-13,23084,United Kingdom,16
+2011-05-13,23166,United Kingdom,84
+2011-05-13,84879,United Kingdom,117
+2011-05-13,85099B,United Kingdom,340
+2011-05-13,85123A,United Kingdom,25
+2011-05-15,21212,United Kingdom,29
+2011-05-15,21977,United Kingdom,20
+2011-05-15,22197,United Kingdom,11
+2011-05-15,23084,United Kingdom,4
+2011-05-15,84077,United Kingdom,96
+2011-05-15,84879,United Kingdom,44
+2011-05-15,85099B,United Kingdom,3
+2011-05-15,85123A,EIRE,24
+2011-05-15,85123A,United Kingdom,119
+2011-05-16,21212,United Kingdom,129
+2011-05-16,21977,United Kingdom,29
+2011-05-16,22197,United Kingdom,61
+2011-05-16,22492,France,36
+2011-05-16,22616,United Kingdom,49
+2011-05-16,23084,France,12
+2011-05-16,23084,United Kingdom,25
+2011-05-16,23166,United Kingdom,87
+2011-05-16,84077,EIRE,48
+2011-05-16,84879,United Kingdom,64
+2011-05-16,85099B,United Kingdom,133
+2011-05-16,85123A,United Kingdom,201
+2011-05-17,21212,EIRE,24
+2011-05-17,21212,United Kingdom,14
+2011-05-17,21977,EIRE,24
+2011-05-17,21977,United Kingdom,54
+2011-05-17,22197,United Kingdom,556
+2011-05-17,22492,United Kingdom,1
+2011-05-17,22616,United Kingdom,27
+2011-05-17,23084,Belgium,6
+2011-05-17,23084,France,12
+2011-05-17,23084,Germany,18
+2011-05-17,23084,United Kingdom,43
+2011-05-17,84077,United Kingdom,432
+2011-05-17,84879,France,32
+2011-05-17,84879,United Kingdom,136
+2011-05-17,85099B,United Kingdom,161
+2011-05-17,85123A,EIRE,32
+2011-05-17,85123A,United Kingdom,124
+2011-05-18,21212,EIRE,24
+2011-05-18,21212,France,24
+2011-05-18,21212,United Kingdom,169
+2011-05-18,22197,EIRE,72
+2011-05-18,22197,United Kingdom,21
+2011-05-18,22616,United Kingdom,108
+2011-05-18,23084,France,12
+2011-05-18,23084,United Kingdom,38
+2011-05-18,23166,United Kingdom,253
+2011-05-18,84077,United Kingdom,144
+2011-05-18,84879,United Kingdom,136
+2011-05-18,85099B,Netherlands,100
+2011-05-18,85099B,United Kingdom,78
+2011-05-18,85123A,United Kingdom,73
+2011-05-19,21212,United Kingdom,50
+2011-05-19,21977,United Kingdom,3
+2011-05-19,22197,United Kingdom,140
+2011-05-19,22492,United Kingdom,36
+2011-05-19,22616,Germany,48
+2011-05-19,22616,United Kingdom,888
+2011-05-19,23084,EIRE,6
+2011-05-19,23084,Germany,12
+2011-05-19,23084,United Kingdom,30
+2011-05-19,23166,United Kingdom,14
+2011-05-19,84077,United Kingdom,96
+2011-05-19,84879,United Kingdom,48
+2011-05-19,85099B,France,10
+2011-05-19,85099B,United Kingdom,152
+2011-05-19,85123A,United Kingdom,108
+2011-05-20,21212,United Kingdom,29
+2011-05-20,21977,United Kingdom,28
+2011-05-20,22197,United Kingdom,420
+2011-05-20,22492,United Kingdom,360
+2011-05-20,23084,United Kingdom,12
+2011-05-20,23166,United Kingdom,12
+2011-05-20,84077,United Kingdom,288
+2011-05-20,84879,United Kingdom,136
+2011-05-20,85099B,United Kingdom,273
+2011-05-20,85123A,United Kingdom,92
+2011-05-22,21212,United Kingdom,136
+2011-05-22,21977,United Kingdom,35
+2011-05-22,22197,United Kingdom,30
+2011-05-22,22492,United Kingdom,36
+2011-05-22,23084,France,24
+2011-05-22,23084,United Kingdom,6
+2011-05-22,23166,Germany,12
+2011-05-22,23166,United Kingdom,15
+2011-05-22,84879,United Kingdom,43
+2011-05-22,85099B,United Kingdom,71
+2011-05-22,85123A,United Kingdom,153
+2011-05-23,21212,France,24
+2011-05-23,21212,Germany,24
+2011-05-23,21212,United Kingdom,15
+2011-05-23,21977,United Kingdom,2724
+2011-05-23,22197,United Kingdom,44
+2011-05-23,22492,Australia,36
+2011-05-23,22492,Austria,36
+2011-05-23,22492,France,36
+2011-05-23,22492,United Kingdom,36
+2011-05-23,22616,United Kingdom,12
+2011-05-23,23084,Belgium,6
+2011-05-23,23084,United Kingdom,2
+2011-05-23,23166,United Kingdom,99
+2011-05-23,84077,United Kingdom,144
+2011-05-23,84879,EIRE,24
+2011-05-23,84879,United Kingdom,92
+2011-05-23,85099B,United Kingdom,365
+2011-05-23,85123A,United Kingdom,113
+2011-05-24,21212,United Kingdom,98
+2011-05-24,21977,United Kingdom,25
+2011-05-24,22197,United Kingdom,63
+2011-05-24,22616,United Kingdom,72
+2011-05-24,23084,France,18
+2011-05-24,23084,United Kingdom,42
+2011-05-24,23166,United Kingdom,16
+2011-05-24,84077,United Kingdom,192
+2011-05-24,84879,United Kingdom,100
+2011-05-24,85099B,United Kingdom,251
+2011-05-24,85123A,United Kingdom,144
+2011-05-25,21212,United Kingdom,27
+2011-05-25,21977,United Kingdom,26
+2011-05-25,22197,United Kingdom,73
+2011-05-25,22492,United Kingdom,36
+2011-05-25,23084,France,48
+2011-05-25,23084,United Kingdom,32
+2011-05-25,23166,Poland,12
+2011-05-25,23166,United Kingdom,16
+2011-05-25,84077,United Kingdom,96
+2011-05-25,84879,United Kingdom,29
+2011-05-25,85099B,France,10
+2011-05-25,85099B,United Kingdom,245
+2011-05-25,85123A,United Kingdom,68
+2011-05-26,21212,United Kingdom,24
+2011-05-26,21977,United Kingdom,2
+2011-05-26,22197,EIRE,24
+2011-05-26,22197,United Kingdom,14
+2011-05-26,22492,France,72
+2011-05-26,22492,United Kingdom,36
+2011-05-26,23084,Germany,6
+2011-05-26,23084,Netherlands,240
+2011-05-26,23084,United Kingdom,17
+2011-05-26,23166,United Kingdom,12
+2011-05-26,84077,EIRE,96
+2011-05-26,84879,Netherlands,160
+2011-05-26,84879,United Kingdom,104
+2011-05-26,85099B,United Kingdom,6
+2011-05-26,85123A,EIRE,6
+2011-05-26,85123A,United Kingdom,647
+2011-05-27,21212,Belgium,24
+2011-05-27,21212,United Kingdom,112
+2011-05-27,21977,United Kingdom,48
+2011-05-27,22197,United Kingdom,4314
+2011-05-27,23084,France,6
+2011-05-27,23084,Germany,6
+2011-05-27,23084,United Kingdom,21
+2011-05-27,23166,United Kingdom,60
+2011-05-27,84077,United Kingdom,48
+2011-05-27,84879,United Kingdom,16
+2011-05-27,85099B,United Kingdom,44
+2011-05-27,85123A,United Kingdom,22
+2011-05-29,21212,United Kingdom,12
+2011-05-29,22197,United Kingdom,30
+2011-05-29,23084,United Kingdom,10
+2011-05-29,84879,United Kingdom,40
+2011-05-29,85099B,United Kingdom,12
+2011-05-29,85123A,United Kingdom,26
+2011-05-31,21212,United Kingdom,47
+2011-05-31,21977,United Kingdom,4
+2011-05-31,22197,Spain,24
+2011-05-31,22197,United Kingdom,10
+2011-05-31,22492,United Kingdom,36
+2011-05-31,22616,United Kingdom,14
+2011-05-31,23084,France,72
+2011-05-31,23084,United Kingdom,5
+2011-05-31,23166,United Kingdom,1
+2011-05-31,84077,United Kingdom,1200
+2011-05-31,84879,Spain,40
+2011-05-31,84879,United Kingdom,64
+2011-05-31,85099B,United Kingdom,29
+2011-05-31,85123A,United Kingdom,168
+2011-06-01,21212,United Kingdom,25
+2011-06-01,21977,United Kingdom,7
+2011-06-01,22197,United Kingdom,6
+2011-06-01,22492,United Kingdom,36
+2011-06-01,22616,United Kingdom,6
+2011-06-01,23084,Belgium,24
+2011-06-01,23084,United Kingdom,16
+2011-06-01,84077,Germany,48
+2011-06-01,84077,United Kingdom,2
+2011-06-01,84879,Germany,16
+2011-06-01,84879,United Kingdom,48
+2011-06-01,85099B,United Kingdom,21
+2011-06-01,85123A,United Kingdom,29
+2011-06-02,21212,Germany,30
+2011-06-02,21212,United Kingdom,48
+2011-06-02,21977,Germany,5
+2011-06-02,21977,United Kingdom,2
+2011-06-02,22197,Germany,17
+2011-06-02,22197,United Kingdom,27
+2011-06-02,22616,United Kingdom,12
+2011-06-02,23084,United Kingdom,17
+2011-06-02,23166,United Kingdom,12
+2011-06-02,84077,United Kingdom,3
+2011-06-02,84879,United Kingdom,56
+2011-06-02,85099B,Germany,2
+2011-06-02,85099B,United Kingdom,153
+2011-06-02,85123A,United Kingdom,353
+2011-06-03,21212,United Kingdom,3
+2011-06-03,21977,United Kingdom,1
+2011-06-03,22197,United Kingdom,368
+2011-06-03,23084,United Kingdom,1
+2011-06-03,23166,United Kingdom,12
+2011-06-03,84077,United Kingdom,48
+2011-06-03,84879,United Kingdom,64
+2011-06-03,85099B,Spain,10
+2011-06-03,85099B,United Kingdom,23
+2011-06-03,85123A,United Kingdom,29
+2011-06-05,21212,United Kingdom,76
+2011-06-05,21977,United Kingdom,1
+2011-06-05,22197,United Kingdom,81
+2011-06-05,22492,Germany,36
+2011-06-05,22616,United Kingdom,48
+2011-06-05,23166,United Kingdom,42
+2011-06-05,84077,France,48
+2011-06-05,84077,United Kingdom,96
+2011-06-05,84879,United Kingdom,96
+2011-06-05,85099B,United Kingdom,35
+2011-06-05,85123A,United Kingdom,49
+2011-06-06,21212,United Kingdom,48
+2011-06-06,21977,Netherlands,24
+2011-06-06,21977,United Kingdom,24
+2011-06-06,22197,United Kingdom,17
+2011-06-06,22492,United Kingdom,36
+2011-06-06,23084,United Kingdom,2
+2011-06-06,23166,United Kingdom,14
+2011-06-06,84879,United Kingdom,64
+2011-06-06,85099B,United Kingdom,123
+2011-06-06,85123A,United Kingdom,108
+2011-06-07,21212,EIRE,24
+2011-06-07,21212,United Kingdom,149
+2011-06-07,21977,United Kingdom,52
+2011-06-07,22197,United Kingdom,19
+2011-06-07,22616,United Kingdom,14
+2011-06-07,23166,United Kingdom,12
+2011-06-07,84077,United Kingdom,336
+2011-06-07,84879,United Kingdom,44
+2011-06-07,85099B,Belgium,10
+2011-06-07,85099B,United Kingdom,307
+2011-06-07,85123A,United Kingdom,56
+2011-06-08,21212,United Kingdom,124
+2011-06-08,21977,United Kingdom,4
+2011-06-08,22197,United Kingdom,51
+2011-06-08,22492,France,36
+2011-06-08,22492,United Kingdom,36
+2011-06-08,22616,United Kingdom,7
+2011-06-08,23084,United Kingdom,10
+2011-06-08,23166,United Kingdom,14
+2011-06-08,84077,United Kingdom,96
+2011-06-08,84879,United Kingdom,104
+2011-06-08,85099B,United Kingdom,135
+2011-06-08,85123A,EIRE,32
+2011-06-08,85123A,Malta,6
+2011-06-08,85123A,United Kingdom,71
+2011-06-09,21212,Netherlands,24
+2011-06-09,21212,Spain,24
+2011-06-09,21212,United Kingdom,30
+2011-06-09,21977,United Kingdom,202
+2011-06-09,22197,United Kingdom,161
+2011-06-09,22492,Belgium,108
+2011-06-09,22492,EIRE,36
+2011-06-09,22492,France,36
+2011-06-09,22492,Sweden,36
+2011-06-09,22492,United Kingdom,37
+2011-06-09,22616,United Kingdom,1
+2011-06-09,23084,Belgium,12
+2011-06-09,23084,Denmark,12
+2011-06-09,23084,Iceland,12
+2011-06-09,23084,Italy,24
+2011-06-09,23084,Spain,6
+2011-06-09,23084,Sweden,24
+2011-06-09,23084,United Kingdom,80
+2011-06-09,23166,United Kingdom,24
+2011-06-09,84077,Denmark,48
+2011-06-09,84879,United Kingdom,32
+2011-06-09,85099B,France,10
+2011-06-09,85099B,United Kingdom,78
+2011-06-09,85123A,United Kingdom,4015
+2011-06-10,21212,Switzerland,120
+2011-06-10,21212,United Kingdom,40
+2011-06-10,21977,United Kingdom,2
+2011-06-10,22197,United Kingdom,105
+2011-06-10,23084,United Kingdom,15
+2011-06-10,23166,Switzerland,48
+2011-06-10,23166,United Kingdom,12
+2011-06-10,84879,United Kingdom,40
+2011-06-10,85099B,Switzerland,50
+2011-06-10,85099B,United Kingdom,22
+2011-06-10,85123A,United Kingdom,68
+2011-06-12,21212,United Kingdom,36
+2011-06-12,21977,United Kingdom,29
+2011-06-12,22197,France,36
+2011-06-12,22197,United Kingdom,21
+2011-06-12,22616,United Kingdom,24
+2011-06-12,23084,United Kingdom,2
+2011-06-12,23166,United Kingdom,21
+2011-06-12,84879,United Kingdom,8
+2011-06-12,85099B,Germany,40
+2011-06-12,85099B,United Kingdom,108
+2011-06-12,85123A,United Kingdom,33
+2011-06-13,21212,United Kingdom,1
+2011-06-13,21977,United Kingdom,51
+2011-06-13,22197,United Kingdom,33
+2011-06-13,22492,Germany,36
+2011-06-13,22616,United Kingdom,504
+2011-06-13,23084,EIRE,6
+2011-06-13,23084,France,30
+2011-06-13,23084,Germany,24
+2011-06-13,23084,United Kingdom,2
+2011-06-13,23166,United Kingdom,12
+2011-06-13,84077,United Kingdom,1
+2011-06-13,84879,France,16
+2011-06-13,85099B,France,10
+2011-06-13,85099B,United Kingdom,25
+2011-06-13,85123A,United Kingdom,17
+2011-06-14,21212,United Kingdom,38
+2011-06-14,21977,United Kingdom,28
+2011-06-14,22197,United Kingdom,127
+2011-06-14,22492,United Kingdom,36
+2011-06-14,23084,United Kingdom,3
+2011-06-14,84077,United Kingdom,48
+2011-06-14,84879,United Kingdom,52
+2011-06-14,85099B,United Kingdom,234
+2011-06-14,85123A,United Kingdom,50
+2011-06-15,21212,Australia,240
+2011-06-15,21212,France,24
+2011-06-15,21212,United Kingdom,145
+2011-06-15,21977,Australia,120
+2011-06-15,21977,EIRE,120
+2011-06-15,21977,United Kingdom,26
+2011-06-15,22197,United Kingdom,128
+2011-06-15,22492,Australia,576
+2011-06-15,22616,United Kingdom,24
+2011-06-15,23084,Australia,240
+2011-06-15,23084,France,120
+2011-06-15,23084,United Kingdom,30
+2011-06-15,23166,Australia,96
+2011-06-15,23166,United Kingdom,12
+2011-06-15,84879,United Kingdom,48
+2011-06-15,85099B,Australia,100
+2011-06-15,85099B,United Kingdom,213
+2011-06-15,85123A,United Kingdom,118
+2011-06-16,21212,United Kingdom,122
+2011-06-16,21977,United Kingdom,48
+2011-06-16,22197,Spain,5
+2011-06-16,22197,United Kingdom,8
+2011-06-16,22492,United Kingdom,74
+2011-06-16,22616,United Kingdom,48
+2011-06-16,23084,France,24
+2011-06-16,23084,United Kingdom,14
+2011-06-16,23166,United Kingdom,5
+2011-06-16,84879,United Kingdom,57
+2011-06-16,85099B,United Kingdom,134
+2011-06-16,85123A,United Kingdom,42
+2011-06-17,21212,Channel Islands,24
+2011-06-17,21212,EIRE,24
+2011-06-17,21212,United Kingdom,91
+2011-06-17,21977,Channel Islands,24
+2011-06-17,21977,United Kingdom,48
+2011-06-17,22197,EIRE,24
+2011-06-17,22197,United Kingdom,58
+2011-06-17,22492,United Kingdom,39
+2011-06-17,22616,United Kingdom,876
+2011-06-17,23084,Belgium,6
+2011-06-17,23084,United Kingdom,72
+2011-06-17,84077,United Kingdom,48
+2011-06-17,84879,France,160
+2011-06-17,84879,United Kingdom,73
+2011-06-17,85099B,Channel Islands,10
+2011-06-17,85099B,EIRE,10
+2011-06-17,85099B,United Kingdom,100
+2011-06-17,85123A,United Kingdom,15
+2011-06-19,21212,Netherlands,120
+2011-06-19,21212,United Kingdom,27
+2011-06-19,21977,United Kingdom,6
+2011-06-19,22197,United Kingdom,54
+2011-06-19,22616,United Kingdom,60
+2011-06-19,23084,France,12
+2011-06-19,23084,United Kingdom,59
+2011-06-19,84077,United Kingdom,48
+2011-06-19,84879,United Kingdom,40
+2011-06-19,85099B,United Kingdom,123
+2011-06-19,85123A,United Kingdom,147
+2011-06-20,21212,Germany,24
+2011-06-20,21212,United Kingdom,33
+2011-06-20,21977,Germany,24
+2011-06-20,21977,United Kingdom,3
+2011-06-20,22197,Germany,12
+2011-06-20,22197,United Kingdom,47
+2011-06-20,22616,United Kingdom,25
+2011-06-20,23084,France,24
+2011-06-20,23084,Netherlands,1
+2011-06-20,23084,United Kingdom,76
+2011-06-20,23166,Germany,12
+2011-06-20,23166,United Kingdom,1
+2011-06-20,84077,Canada,288
+2011-06-20,84077,Norway,48
+2011-06-20,84077,United Kingdom,48
+2011-06-20,84879,United Kingdom,24
+2011-06-20,85099B,France,20
+2011-06-20,85099B,Germany,10
+2011-06-20,85099B,United Kingdom,326
+2011-06-20,85123A,United Kingdom,29
+2011-06-21,21212,United Kingdom,36
+2011-06-21,21977,United Kingdom,2
+2011-06-21,22197,United Kingdom,49
+2011-06-21,22492,Germany,36
+2011-06-21,22492,United Kingdom,2
+2011-06-21,22616,United Kingdom,14
+2011-06-21,23084,United Kingdom,31
+2011-06-21,84077,United Kingdom,96
+2011-06-21,84879,Norway,8
+2011-06-21,84879,United Kingdom,74
+2011-06-21,85099B,United Kingdom,162
+2011-06-21,85123A,Netherlands,6
+2011-06-21,85123A,United Kingdom,7
+2011-06-22,21212,Belgium,24
+2011-06-22,21212,United Kingdom,2
+2011-06-22,21977,United Kingdom,444
+2011-06-22,22197,United Kingdom,1
+2011-06-22,22492,France,144
+2011-06-22,23084,France,24
+2011-06-22,23084,Japan,288
+2011-06-22,23084,United Kingdom,63
+2011-06-22,23166,EIRE,12
+2011-06-22,23166,United Kingdom,20
+2011-06-22,84077,Hong Kong,144
+2011-06-22,84077,United Kingdom,96
+2011-06-22,84879,United Kingdom,60
+2011-06-22,85099B,United Kingdom,120
+2011-06-22,85123A,United Kingdom,18
+2011-06-23,21212,Belgium,24
+2011-06-23,21212,United Kingdom,35
+2011-06-23,21977,EIRE,24
+2011-06-23,21977,United Kingdom,48
+2011-06-23,22197,United Kingdom,110
+2011-06-23,22492,United Kingdom,37
+2011-06-23,22616,United Kingdom,217
+2011-06-23,23084,Finland,12
+2011-06-23,23084,United Kingdom,15
+2011-06-23,23166,United Kingdom,7
+2011-06-23,84077,Denmark,48
+2011-06-23,84077,United Kingdom,49
+2011-06-23,84879,United Kingdom,48
+2011-06-23,85099B,United Kingdom,142
+2011-06-23,85123A,United Kingdom,106
+2011-06-24,22197,United Kingdom,126
+2011-06-24,23084,France,12
+2011-06-24,23084,United Kingdom,72
+2011-06-24,84077,France,48
+2011-06-24,84077,United Kingdom,96
+2011-06-24,84879,United Kingdom,56
+2011-06-24,85099B,France,10
+2011-06-24,85099B,Germany,10
+2011-06-24,85099B,United Kingdom,11
+2011-06-24,85123A,EIRE,6
+2011-06-24,85123A,United Kingdom,32
+2011-06-26,21212,United Kingdom,3
+2011-06-26,22616,United Kingdom,24
+2011-06-26,23084,United Kingdom,33
+2011-06-26,23166,United Kingdom,2
+2011-06-26,85099B,United Kingdom,30
+2011-06-26,85123A,United Kingdom,32
+2011-06-27,21212,United Kingdom,36
+2011-06-27,21977,United Kingdom,39
+2011-06-27,22197,EIRE,12
+2011-06-27,22197,United Kingdom,48
+2011-06-27,22616,United Kingdom,6
+2011-06-27,23084,France,12
+2011-06-27,23084,United Kingdom,3
+2011-06-27,23166,United Kingdom,4
+2011-06-27,84077,EIRE,48
+2011-06-27,84879,EIRE,8
+2011-06-27,84879,United Kingdom,68
+2011-06-27,85099B,EIRE,10
+2011-06-27,85099B,United Kingdom,227
+2011-06-27,85123A,United Kingdom,66
+2011-06-28,21212,United Kingdom,53
+2011-06-28,21977,United Kingdom,24
+2011-06-28,22197,United Kingdom,56
+2011-06-28,22492,United Kingdom,36
+2011-06-28,22616,United Kingdom,432
+2011-06-28,23084,United Kingdom,2
+2011-06-28,84077,United Kingdom,96
+2011-06-28,84879,United Kingdom,40
+2011-06-28,85099B,Netherlands,200
+2011-06-28,85099B,United Kingdom,23
+2011-06-28,85123A,United Kingdom,13
+2011-06-29,21212,United Kingdom,7
+2011-06-29,21977,EIRE,24
+2011-06-29,21977,United Kingdom,25
+2011-06-29,22197,EIRE,24
+2011-06-29,22616,United Kingdom,1
+2011-06-29,23084,United Kingdom,49
+2011-06-29,84077,United Kingdom,3
+2011-06-29,84879,EIRE,8
+2011-06-29,84879,United Kingdom,96
+2011-06-29,85099B,United Kingdom,60
+2011-06-29,85123A,EIRE,6
+2011-06-29,85123A,United Kingdom,71
+2011-06-30,21212,United Kingdom,2
+2011-06-30,21977,United Kingdom,24
+2011-06-30,22197,United Kingdom,264
+2011-06-30,22616,United Kingdom,86
+2011-06-30,23084,United Kingdom,97
+2011-06-30,23166,United Kingdom,3
+2011-06-30,84077,United Kingdom,144
+2011-06-30,84879,United Kingdom,56
+2011-06-30,85099B,Germany,10
+2011-06-30,85099B,United Kingdom,225
+2011-06-30,85123A,United Kingdom,46
+2011-07-01,21212,United Kingdom,24
+2011-07-01,22197,United Kingdom,26
+2011-07-01,22492,Germany,36
+2011-07-01,23084,EIRE,6
+2011-07-01,23084,United Kingdom,2
+2011-07-01,84879,United Kingdom,16
+2011-07-01,85099B,United Kingdom,57
+2011-07-01,85123A,United Kingdom,39
+2011-07-03,21212,United Kingdom,1
+2011-07-03,21977,United Kingdom,24
+2011-07-03,22616,United Kingdom,12
+2011-07-03,23084,United Kingdom,3
+2011-07-03,85099B,United Kingdom,4
+2011-07-03,85123A,United Kingdom,18
+2011-07-04,21212,United Kingdom,97
+2011-07-04,21977,United Kingdom,48
+2011-07-04,22197,United Kingdom,57
+2011-07-04,22492,EIRE,36
+2011-07-04,22492,Germany,36
+2011-07-04,22616,United Kingdom,13
+2011-07-04,23084,France,72
+2011-07-04,23084,United Kingdom,12
+2011-07-04,23166,United Kingdom,7
+2011-07-04,84077,United Kingdom,97
+2011-07-04,84879,EIRE,8
+2011-07-04,84879,United Kingdom,24
+2011-07-04,85099B,United Kingdom,51
+2011-07-04,85123A,United Kingdom,8
+2011-07-05,21212,United Kingdom,378
+2011-07-05,21977,Finland,24
+2011-07-05,21977,United Kingdom,25
+2011-07-05,22197,United Kingdom,227
+2011-07-05,22492,United Kingdom,216
+2011-07-05,22616,United Kingdom,12
+2011-07-05,23084,United Kingdom,13
+2011-07-05,23166,United Kingdom,49
+2011-07-05,84077,United Kingdom,56
+2011-07-05,84879,United Kingdom,92
+2011-07-05,85099B,Finland,10
+2011-07-05,85099B,United Kingdom,286
+2011-07-05,85123A,United Kingdom,134
+2011-07-06,21212,United Kingdom,32
+2011-07-06,21977,United Kingdom,7
+2011-07-06,22197,United Kingdom,16
+2011-07-06,22616,United Kingdom,1
+2011-07-06,23084,United Kingdom,25
+2011-07-06,23166,United Kingdom,25
+2011-07-06,84077,Sweden,576
+2011-07-06,84077,United Kingdom,49
+2011-07-06,84879,United Kingdom,136
+2011-07-06,85099B,United Kingdom,200
+2011-07-06,85123A,United Kingdom,5
+2011-07-07,21212,Germany,24
+2011-07-07,21212,United Kingdom,540
+2011-07-07,21977,United Kingdom,12
+2011-07-07,22197,United Kingdom,48
+2011-07-07,22492,United Kingdom,144
+2011-07-07,22616,United Kingdom,217
+2011-07-07,23084,United Kingdom,2
+2011-07-07,23166,United Kingdom,1
+2011-07-07,84077,United Kingdom,235
+2011-07-07,84879,United Kingdom,120
+2011-07-07,85099B,Germany,10
+2011-07-07,85099B,United Kingdom,366
+2011-07-07,85123A,United Kingdom,59
+2011-07-08,21212,United Kingdom,22
+2011-07-08,21212,Unspecified,13
+2011-07-08,21977,United Kingdom,1
+2011-07-08,22197,France,12
+2011-07-08,22197,United Kingdom,244
+2011-07-08,22197,Unspecified,3
+2011-07-08,22616,United Kingdom,24
+2011-07-08,23084,United Kingdom,2
+2011-07-08,84077,United Kingdom,48
+2011-07-08,84077,Unspecified,48
+2011-07-08,84879,Switzerland,8
+2011-07-08,84879,United Kingdom,56
+2011-07-08,85099B,France,20
+2011-07-08,85099B,United Kingdom,414
+2011-07-08,85123A,United Kingdom,32
+2011-07-10,21212,United Kingdom,6
+2011-07-10,22197,United Kingdom,29
+2011-07-10,22616,United Kingdom,12
+2011-07-10,23084,United Kingdom,14
+2011-07-10,84879,United Kingdom,16
+2011-07-10,85099B,United Kingdom,7
+2011-07-10,85123A,United Kingdom,20
+2011-07-11,21212,United Kingdom,27
+2011-07-11,21977,Spain,1
+2011-07-11,21977,United Kingdom,8
+2011-07-11,22197,Spain,4
+2011-07-11,22197,United Kingdom,10
+2011-07-11,22492,United Kingdom,576
+2011-07-11,22616,United Kingdom,19
+2011-07-11,23084,United Kingdom,2
+2011-07-11,23166,United Kingdom,4
+2011-07-11,84077,United Kingdom,672
+2011-07-11,84879,United Kingdom,119
+2011-07-11,85099B,United Kingdom,22
+2011-07-11,85123A,Spain,2
+2011-07-11,85123A,United Kingdom,79
+2011-07-12,21212,Germany,24
+2011-07-12,21212,United Kingdom,49
+2011-07-12,21977,United Kingdom,8
+2011-07-12,22197,United Kingdom,20
+2011-07-12,22492,United Kingdom,108
+2011-07-12,22616,United Kingdom,29
+2011-07-12,23084,United Kingdom,2
+2011-07-12,23166,United Kingdom,16
+2011-07-12,84879,United Kingdom,8
+2011-07-12,85099B,United Kingdom,31
+2011-07-12,85123A,United Kingdom,786
+2011-07-13,21212,Portugal,24
+2011-07-13,21212,United Kingdom,5
+2011-07-13,21977,Portugal,24
+2011-07-13,21977,United Kingdom,3
+2011-07-13,22197,United Kingdom,35
+2011-07-13,22616,United Kingdom,1
+2011-07-13,23084,France,120
+2011-07-13,23166,United Kingdom,60
+2011-07-13,84077,United Kingdom,48
+2011-07-13,84879,United Kingdom,82
+2011-07-13,85099B,United Kingdom,76
+2011-07-13,85123A,United Kingdom,58
+2011-07-14,21212,United Kingdom,27
+2011-07-14,21977,Finland,24
+2011-07-14,21977,Germany,24
+2011-07-14,21977,United Kingdom,3
+2011-07-14,22197,EIRE,48
+2011-07-14,22197,United Kingdom,22
+2011-07-14,22492,United Kingdom,74
+2011-07-14,23084,United Kingdom,3
+2011-07-14,84077,United Kingdom,48
+2011-07-14,84879,United Kingdom,64
+2011-07-14,85099B,United Kingdom,123
+2011-07-14,85123A,EIRE,24
+2011-07-14,85123A,United Kingdom,200
+2011-07-15,21212,United Kingdom,73
+2011-07-15,21977,United Kingdom,72
+2011-07-15,22197,United Kingdom,4
+2011-07-15,22492,United Kingdom,36
+2011-07-15,22616,United Kingdom,5
+2011-07-15,23084,United Kingdom,1
+2011-07-15,23166,Poland,12
+2011-07-15,23166,United Kingdom,2
+2011-07-15,84077,United Kingdom,192
+2011-07-15,84879,United Kingdom,16
+2011-07-15,85099B,Germany,10
+2011-07-15,85099B,United Kingdom,34
+2011-07-15,85123A,United Kingdom,23
+2011-07-17,21212,United Kingdom,24
+2011-07-17,21977,United Kingdom,24
+2011-07-17,22197,United Kingdom,14
+2011-07-17,22616,United Kingdom,24
+2011-07-17,84077,Switzerland,48
+2011-07-17,84077,United Kingdom,96
+2011-07-17,84879,Switzerland,10
+2011-07-17,84879,United Kingdom,73
+2011-07-17,85099B,Germany,10
+2011-07-17,85099B,United Kingdom,125
+2011-07-17,85123A,United Kingdom,23
+2011-07-18,21212,EIRE,24
+2011-07-18,21212,United Kingdom,42
+2011-07-18,21977,United Kingdom,28
+2011-07-18,22197,United Kingdom,48
+2011-07-18,22492,United Kingdom,144
+2011-07-18,22616,United Kingdom,96
+2011-07-18,84879,EIRE,8
+2011-07-18,84879,United Kingdom,74
+2011-07-18,85099B,United Kingdom,71
+2011-07-18,85123A,Singapore,32
+2011-07-18,85123A,United Kingdom,82
+2011-07-19,21212,United Kingdom,112
+2011-07-19,21977,United Kingdom,624
+2011-07-19,22197,EIRE,12
+2011-07-19,22197,United Kingdom,85
+2011-07-19,22492,Australia,36
+2011-07-19,22492,EIRE,216
+2011-07-19,22616,United Kingdom,48
+2011-07-19,23166,Australia,1
+2011-07-19,84077,EIRE,96
+2011-07-19,84077,United Kingdom,144
+2011-07-19,84879,United Kingdom,134
+2011-07-19,85099B,Australia,1
+2011-07-19,85099B,United Kingdom,272
+2011-07-19,85123A,United Kingdom,157
+2011-07-20,21212,United Kingdom,95
+2011-07-20,21977,United Kingdom,27
+2011-07-20,22197,United Kingdom,74
+2011-07-20,22616,United Kingdom,689
+2011-07-20,84077,United Kingdom,96
+2011-07-20,84879,United Kingdom,18
+2011-07-20,85099B,Portugal,20
+2011-07-20,85099B,United Kingdom,259
+2011-07-20,85123A,United Kingdom,104
+2011-07-21,21212,United Kingdom,1
+2011-07-21,21977,United Kingdom,49
+2011-07-21,22197,United Kingdom,168
+2011-07-21,22616,United Kingdom,24
+2011-07-21,23084,United Kingdom,2
+2011-07-21,23166,EIRE,48
+2011-07-21,84077,United Kingdom,240
+2011-07-21,84879,United Kingdom,160
+2011-07-21,85099B,United Kingdom,45
+2011-07-21,85123A,United Kingdom,52
+2011-07-22,21212,United Kingdom,33
+2011-07-22,21977,United Kingdom,3
+2011-07-22,22197,United Kingdom,100
+2011-07-22,22616,United Kingdom,12
+2011-07-22,23084,United Kingdom,24
+2011-07-22,84077,United Kingdom,102
+2011-07-22,84879,United Kingdom,56
+2011-07-22,85099B,United Kingdom,40
+2011-07-22,85123A,United Kingdom,132
+2011-07-24,21212,United Kingdom,28
+2011-07-24,21977,United Kingdom,600
+2011-07-24,22197,United Kingdom,134
+2011-07-24,22616,United Kingdom,67
+2011-07-24,23166,United Kingdom,144
+2011-07-24,84077,United Kingdom,48
+2011-07-24,84879,United Kingdom,69
+2011-07-24,85099B,United Kingdom,25
+2011-07-24,85123A,United Kingdom,160
+2011-07-25,21212,Germany,24
+2011-07-25,21212,Spain,24
+2011-07-25,21212,United Kingdom,147
+2011-07-25,21977,United Kingdom,175
+2011-07-25,22197,United Kingdom,31
+2011-07-25,22492,United Kingdom,36
+2011-07-25,22616,United Kingdom,11
+2011-07-25,84077,United Kingdom,290
+2011-07-25,84879,Spain,40
+2011-07-25,84879,United Kingdom,64
+2011-07-25,85099B,United Kingdom,59
+2011-07-25,85123A,Spain,12
+2011-07-25,85123A,United Kingdom,31
+2011-07-26,21212,Switzerland,24
+2011-07-26,21212,United Kingdom,160
+2011-07-26,21977,United Kingdom,78
+2011-07-26,22197,United Kingdom,25
+2011-07-26,22492,United Kingdom,36
+2011-07-26,22616,United Kingdom,1
+2011-07-26,23084,United Kingdom,1
+2011-07-26,23166,United Kingdom,1
+2011-07-26,84077,United Kingdom,100
+2011-07-26,84879,United Kingdom,16
+2011-07-26,85099B,United Kingdom,148
+2011-07-26,85123A,United Kingdom,8
+2011-07-27,21212,EIRE,48
+2011-07-27,21977,United Kingdom,51
+2011-07-27,22197,EIRE,48
+2011-07-27,22197,United Kingdom,24
+2011-07-27,22492,Belgium,36
+2011-07-27,22492,United Kingdom,108
+2011-07-27,22616,Japan,96
+2011-07-27,22616,United Kingdom,3
+2011-07-27,23084,United Kingdom,9
+2011-07-27,23166,United Kingdom,12
+2011-07-27,84077,EIRE,48
+2011-07-27,84077,United Kingdom,1
+2011-07-27,84879,United Kingdom,56
+2011-07-27,85099B,United Kingdom,162
+2011-07-27,85123A,United Kingdom,58
+2011-07-28,21212,United Kingdom,50
+2011-07-28,21977,EIRE,48
+2011-07-28,21977,United Kingdom,52
+2011-07-28,22197,United Kingdom,18
+2011-07-28,22616,United Kingdom,12
+2011-07-28,23084,United Kingdom,2
+2011-07-28,23166,EIRE,60
+2011-07-28,84077,United Kingdom,288
+2011-07-28,84879,EIRE,16
+2011-07-28,84879,United Kingdom,64
+2011-07-28,84879,Unspecified,6
+2011-07-28,85099B,United Kingdom,48
+2011-07-28,85123A,United Kingdom,490
+2011-07-29,21212,EIRE,24
+2011-07-29,21212,France,24
+2011-07-29,21212,United Kingdom,24
+2011-07-29,21977,EIRE,24
+2011-07-29,21977,United Kingdom,48
+2011-07-29,22197,United Kingdom,86
+2011-07-29,22616,United Kingdom,48
+2011-07-29,23084,United Kingdom,1
+2011-07-29,84077,United Kingdom,48
+2011-07-29,84879,United Kingdom,152
+2011-07-29,85099B,United Kingdom,111
+2011-07-29,85123A,EIRE,12
+2011-07-29,85123A,United Kingdom,62
+2011-07-31,21212,EIRE,384
+2011-07-31,21212,United Kingdom,150
+2011-07-31,21977,EIRE,24
+2011-07-31,21977,Sweden,240
+2011-07-31,21977,United Kingdom,2
+2011-07-31,22197,United Kingdom,204
+2011-07-31,22492,Switzerland,36
+2011-07-31,22616,United Kingdom,1
+2011-07-31,23166,EIRE,288
+2011-07-31,23166,United Kingdom,1
+2011-07-31,84077,Switzerland,48
+2011-07-31,84879,EIRE,8
+2011-07-31,84879,Switzerland,8
+2011-07-31,84879,United Kingdom,48
+2011-07-31,85099B,United Kingdom,12
+2011-07-31,85123A,United Kingdom,107
+2011-08-01,21212,United Kingdom,24
+2011-08-01,21977,Germany,24
+2011-08-01,21977,United Kingdom,25
+2011-08-01,22197,United Kingdom,21
+2011-08-01,22492,United Kingdom,36
+2011-08-01,22616,United Kingdom,1
+2011-08-01,23084,United Kingdom,2
+2011-08-01,23166,United Kingdom,27
+2011-08-01,84879,Germany,8
+2011-08-01,84879,United Kingdom,80
+2011-08-01,85099B,United Kingdom,348
+2011-08-01,85123A,Channel Islands,12
+2011-08-01,85123A,United Kingdom,49
+2011-08-02,21212,Switzerland,24
+2011-08-02,21212,United Kingdom,16
+2011-08-02,21977,United Kingdom,24
+2011-08-02,22197,United Kingdom,45
+2011-08-02,23084,United Kingdom,1
+2011-08-02,23166,United Kingdom,41
+2011-08-02,84879,United Kingdom,24
+2011-08-02,85099B,Germany,10
+2011-08-02,85099B,United Kingdom,44
+2011-08-02,85123A,United Kingdom,32
+2011-08-03,21212,France,120
+2011-08-03,21212,United Kingdom,7
+2011-08-03,21977,United Kingdom,78
+2011-08-03,22197,United Kingdom,15
+2011-08-03,22492,United Kingdom,108
+2011-08-03,22616,United Kingdom,648
+2011-08-03,23166,United Kingdom,16
+2011-08-03,84077,United Kingdom,96
+2011-08-03,84879,United Kingdom,82
+2011-08-03,85099B,United Kingdom,38
+2011-08-03,85123A,United Kingdom,91
+2011-08-04,21212,United Kingdom,198
+2011-08-04,21977,EIRE,24
+2011-08-04,21977,United Kingdom,48
+2011-08-04,22197,United Kingdom,2036
+2011-08-04,22492,Germany,36
+2011-08-04,22492,United Kingdom,75
+2011-08-04,22616,United Kingdom,1021
+2011-08-04,23084,United Kingdom,3
+2011-08-04,23166,EIRE,12
+2011-08-04,23166,United Kingdom,32
+2011-08-04,84077,United Kingdom,2
+2011-08-04,84879,United Kingdom,3359
+2011-08-04,85099B,Finland,10
+2011-08-04,85099B,United Kingdom,443
+2011-08-04,85123A,United Kingdom,130
+2011-08-05,21212,United Kingdom,30
+2011-08-05,22197,United Kingdom,61
+2011-08-05,22492,United Kingdom,36
+2011-08-05,22616,United Kingdom,41
+2011-08-05,84879,United Kingdom,86
+2011-08-05,85099B,EIRE,4
+2011-08-05,85099B,United Kingdom,130
+2011-08-05,85123A,Italy,6
+2011-08-05,85123A,United Kingdom,32
+2011-08-07,21212,United Kingdom,26
+2011-08-07,21977,United Kingdom,48
+2011-08-07,22616,United Kingdom,4
+2011-08-07,84879,United Kingdom,161
+2011-08-07,85099B,United Kingdom,23
+2011-08-07,85123A,United Kingdom,89
+2011-08-08,21212,EIRE,24
+2011-08-08,21212,United Kingdom,27
+2011-08-08,21977,United Kingdom,25
+2011-08-08,22197,United Kingdom,257
+2011-08-08,84077,United Kingdom,96
+2011-08-08,84879,United Kingdom,128
+2011-08-08,85099B,Germany,20
+2011-08-08,85099B,United Kingdom,338
+2011-08-08,85123A,United Kingdom,73
+2011-08-09,21212,United Kingdom,144
+2011-08-09,21977,United Kingdom,149
+2011-08-09,22197,United Kingdom,3
+2011-08-09,22616,United Kingdom,12
+2011-08-09,23084,United Kingdom,1
+2011-08-09,23166,United Kingdom,24
+2011-08-09,84879,United Kingdom,48
+2011-08-09,85099B,Netherlands,200
+2011-08-09,85099B,United Kingdom,63
+2011-08-09,85123A,United Kingdom,121
+2011-08-10,21212,United Kingdom,36
+2011-08-10,22197,United Kingdom,600
+2011-08-10,22616,United Kingdom,62
+2011-08-10,23084,United Kingdom,2
+2011-08-10,23166,United Kingdom,14
+2011-08-10,84077,United Kingdom,97
+2011-08-10,84879,Norway,8
+2011-08-10,84879,United Kingdom,88
+2011-08-10,85099B,EIRE,10
+2011-08-10,85099B,United Kingdom,547
+2011-08-10,85123A,EIRE,64
+2011-08-10,85123A,United Kingdom,68
+2011-08-11,21212,United Kingdom,27
+2011-08-11,21977,United Kingdom,26
+2011-08-11,22197,EIRE,24
+2011-08-11,22197,United Kingdom,667
+2011-08-11,22492,EIRE,36
+2011-08-11,22492,United Kingdom,72
+2011-08-11,22616,United Kingdom,37
+2011-08-11,23084,United Kingdom,7
+2011-08-11,23166,United Kingdom,16
+2011-08-11,84077,United Kingdom,336
+2011-08-11,84879,United Kingdom,1008
+2011-08-11,85099B,Finland,20
+2011-08-11,85099B,United Kingdom,127
+2011-08-11,85123A,United Kingdom,60
+2011-08-12,21212,EIRE,48
+2011-08-12,21212,United Kingdom,26
+2011-08-12,21977,EIRE,24
+2011-08-12,21977,United Kingdom,24
+2011-08-12,22197,EIRE,48
+2011-08-12,22197,United Kingdom,112
+2011-08-12,22492,Norway,36
+2011-08-12,22616,United Kingdom,26
+2011-08-12,23166,United Kingdom,5
+2011-08-12,84077,United Kingdom,48
+2011-08-12,84879,United Kingdom,32
+2011-08-12,85099B,United Kingdom,26
+2011-08-12,85123A,EIRE,12
+2011-08-12,85123A,United Kingdom,16
+2011-08-14,21212,United Kingdom,3
+2011-08-14,22197,United Kingdom,24
+2011-08-14,22492,United Kingdom,36
+2011-08-14,22616,United Kingdom,1
+2011-08-14,84879,United Kingdom,11
+2011-08-14,85099B,United Kingdom,22
+2011-08-14,85123A,United Kingdom,52
+2011-08-15,21212,Germany,48
+2011-08-15,21212,United Kingdom,30
+2011-08-15,21977,United Kingdom,4
+2011-08-15,22197,United Kingdom,100
+2011-08-15,22492,France,36
+2011-08-15,22616,United Kingdom,24
+2011-08-15,23084,United Kingdom,20
+2011-08-15,23166,United Kingdom,9
+2011-08-15,84077,United Kingdom,144
+2011-08-15,84879,United Kingdom,64
+2011-08-15,85099B,Portugal,20
+2011-08-15,85099B,United Kingdom,42
+2011-08-15,85123A,United Kingdom,104
+2011-08-16,21212,United Kingdom,51
+2011-08-16,21977,Sweden,24
+2011-08-16,22197,United Kingdom,33
+2011-08-16,22492,United Kingdom,108
+2011-08-16,22616,United Kingdom,48
+2011-08-16,84077,United Kingdom,144
+2011-08-16,84879,United Kingdom,60
+2011-08-16,85099B,United Kingdom,45
+2011-08-16,85123A,United Kingdom,87
+2011-08-17,21212,United Kingdom,72
+2011-08-17,21977,United Kingdom,24
+2011-08-17,22197,United Kingdom,194
+2011-08-17,22616,United Kingdom,64
+2011-08-17,23084,United Kingdom,1
+2011-08-17,84077,United Kingdom,48
+2011-08-17,84879,United Kingdom,32
+2011-08-17,85099B,Germany,10
+2011-08-17,85099B,United Kingdom,271
+2011-08-17,85123A,France,32
+2011-08-17,85123A,United Kingdom,37
+2011-08-18,21212,Israel,24
+2011-08-18,21212,United Kingdom,1345
+2011-08-18,21977,Israel,24
+2011-08-18,21977,United Kingdom,768
+2011-08-18,22197,Israel,24
+2011-08-18,22197,United Kingdom,14
+2011-08-18,22492,Australia,576
+2011-08-18,22492,United Kingdom,36
+2011-08-18,22616,United Kingdom,12
+2011-08-18,23166,Australia,96
+2011-08-18,23166,Israel,12
+2011-08-18,84879,United Kingdom,95
+2011-08-18,85099B,Australia,100
+2011-08-18,85099B,United Kingdom,290
+2011-08-18,85123A,United Kingdom,15
+2011-08-19,21212,Belgium,24
+2011-08-19,21212,United Kingdom,48
+2011-08-19,21977,Belgium,24
+2011-08-19,22197,EIRE,48
+2011-08-19,22197,United Kingdom,50
+2011-08-19,23166,United Kingdom,24
+2011-08-19,84077,Switzerland,48
+2011-08-19,84077,United Kingdom,96
+2011-08-19,84879,United Kingdom,224
+2011-08-19,85099B,Germany,20
+2011-08-19,85099B,United Kingdom,80
+2011-08-19,85123A,United Kingdom,6
+2011-08-21,21212,United Kingdom,8
+2011-08-21,21977,United Kingdom,11
+2011-08-21,22197,United Kingdom,55
+2011-08-21,22492,United Kingdom,36
+2011-08-21,22616,United Kingdom,1
+2011-08-21,84077,France,48
+2011-08-21,84879,United Kingdom,81
+2011-08-21,85099B,Channel Islands,200
+2011-08-21,85099B,EIRE,20
+2011-08-21,85099B,France,10
+2011-08-21,85099B,United Kingdom,248
+2011-08-21,85123A,United Kingdom,15
+2011-08-22,21212,Germany,24
+2011-08-22,21212,United Kingdom,48
+2011-08-22,21977,United Kingdom,24
+2011-08-22,22197,United Kingdom,36
+2011-08-22,22492,Germany,36
+2011-08-22,22616,United Kingdom,51
+2011-08-22,23166,United Kingdom,12
+2011-08-22,84077,United Kingdom,48
+2011-08-22,84879,United Kingdom,206
+2011-08-22,85099B,Germany,10
+2011-08-22,85099B,United Kingdom,120
+2011-08-22,85123A,United Kingdom,420
+2011-08-23,21212,EIRE,48
+2011-08-23,21212,United Kingdom,84
+2011-08-23,21977,EIRE,48
+2011-08-23,21977,United Kingdom,650
+2011-08-23,22197,United Kingdom,49
+2011-08-23,22492,France,36
+2011-08-23,22616,United Kingdom,300
+2011-08-23,23166,United Kingdom,25
+2011-08-23,84077,United Kingdom,240
+2011-08-23,84879,United Kingdom,48
+2011-08-23,85099B,Channel Islands,20
+2011-08-23,85099B,United Kingdom,131
+2011-08-23,85123A,United Kingdom,122
+2011-08-24,21212,United Kingdom,78
+2011-08-24,21977,United Kingdom,150
+2011-08-24,22197,United Kingdom,76
+2011-08-24,22492,United Kingdom,108
+2011-08-24,22616,United Kingdom,26
+2011-08-24,23084,United Kingdom,7
+2011-08-24,23166,United Kingdom,13
+2011-08-24,84077,Spain,48
+2011-08-24,84077,United Kingdom,528
+2011-08-24,84879,Spain,40
+2011-08-24,84879,United Kingdom,56
+2011-08-24,85099B,United Kingdom,1068
+2011-08-24,85123A,United Kingdom,58
+2011-08-25,21212,Italy,24
+2011-08-25,22197,France,12
+2011-08-25,22197,United Kingdom,22
+2011-08-25,22492,Germany,36
+2011-08-25,22616,United Kingdom,24
+2011-08-25,23084,United Kingdom,2
+2011-08-25,23166,United Kingdom,3
+2011-08-25,84879,United Kingdom,400
+2011-08-25,85099B,France,10
+2011-08-25,85099B,Sweden,10
+2011-08-25,85099B,United Kingdom,88
+2011-08-25,85123A,Italy,12
+2011-08-25,85123A,United Kingdom,95
+2011-08-26,21212,EIRE,48
+2011-08-26,21212,Netherlands,120
+2011-08-26,21212,United Kingdom,29
+2011-08-26,22197,EIRE,12
+2011-08-26,22197,United Kingdom,601
+2011-08-26,22492,United Kingdom,36
+2011-08-26,22616,United Kingdom,12
+2011-08-26,23084,Netherlands,480
+2011-08-26,23084,United Kingdom,400
+2011-08-26,23166,United Kingdom,24
+2011-08-26,84077,United Kingdom,96
+2011-08-26,84879,United Kingdom,40
+2011-08-26,85099B,Finland,10
+2011-08-26,85099B,United Kingdom,40
+2011-08-26,85123A,United Kingdom,24
+2011-08-28,21212,United Kingdom,5
+2011-08-28,21977,United Kingdom,4
+2011-08-28,22197,Spain,18
+2011-08-28,22492,United Kingdom,72
+2011-08-28,23084,United Kingdom,279
+2011-08-28,23166,United Kingdom,5
+2011-08-28,84077,Spain,48
+2011-08-28,84077,United Kingdom,48
+2011-08-28,84879,United Kingdom,60
+2011-08-28,85099B,United Kingdom,11
+2011-08-28,85123A,United Kingdom,42
+2011-08-30,21212,United Kingdom,39
+2011-08-30,21977,United Kingdom,4
+2011-08-30,22197,United Kingdom,40
+2011-08-30,22492,United Kingdom,2
+2011-08-30,22616,United Kingdom,16
+2011-08-30,23084,Poland,48
+2011-08-30,23084,United Kingdom,225
+2011-08-30,23166,United Kingdom,17
+2011-08-30,84077,United Kingdom,2
+2011-08-30,84879,United Kingdom,8
+2011-08-30,85099B,United Kingdom,38
+2011-08-30,85123A,United Kingdom,63
+2011-08-31,21212,Germany,24
+2011-08-31,21212,United Kingdom,13
+2011-08-31,21977,United Kingdom,5
+2011-08-31,22197,United Kingdom,124
+2011-08-31,22616,United Kingdom,13
+2011-08-31,23084,Belgium,24
+2011-08-31,23084,France,432
+2011-08-31,23084,Germany,24
+2011-08-31,23084,United Kingdom,309
+2011-08-31,84879,United Kingdom,16
+2011-08-31,85099B,France,20
+2011-08-31,85099B,Germany,20
+2011-08-31,85099B,United Kingdom,127
+2011-08-31,85123A,Spain,2
+2011-08-31,85123A,United Kingdom,35
+2011-09-01,21212,United Kingdom,75
+2011-09-01,21977,United Kingdom,48
+2011-09-01,22197,United Kingdom,101
+2011-09-01,22492,Australia,1152
+2011-09-01,22492,United Arab Emirates,36
+2011-09-01,22492,United Kingdom,36
+2011-09-01,22616,United Kingdom,456
+2011-09-01,23084,United Kingdom,78
+2011-09-01,84077,United Kingdom,144
+2011-09-01,84879,United Kingdom,96
+2011-09-01,85099B,United Kingdom,301
+2011-09-01,85123A,United Kingdom,112
+2011-09-02,21212,United Kingdom,229
+2011-09-02,21977,United Kingdom,145
+2011-09-02,21977,Unspecified,2
+2011-09-02,22197,United Kingdom,667
+2011-09-02,22492,United Kingdom,2
+2011-09-02,23084,France,6
+2011-09-02,23084,United Kingdom,14
+2011-09-02,23084,Unspecified,1
+2011-09-02,23166,United Kingdom,1
+2011-09-02,84077,Unspecified,48
+2011-09-02,84879,United Kingdom,16
+2011-09-02,85099B,United Kingdom,153
+2011-09-02,85123A,United Kingdom,166
+2011-09-04,21212,Germany,24
+2011-09-04,21212,United Kingdom,55
+2011-09-04,21977,United Kingdom,1
+2011-09-04,22197,Germany,12
+2011-09-04,22197,United Kingdom,12
+2011-09-04,22492,France,36
+2011-09-04,22492,United Kingdom,72
+2011-09-04,23166,United Kingdom,6
+2011-09-04,84077,United Kingdom,96
+2011-09-04,84879,France,16
+2011-09-04,84879,United Kingdom,64
+2011-09-04,85099B,United Kingdom,58
+2011-09-04,85123A,United Kingdom,16
+2011-09-05,21212,EIRE,120
+2011-09-05,21212,United Kingdom,36
+2011-09-05,21977,United Kingdom,49
+2011-09-05,22197,United Kingdom,105
+2011-09-05,22492,United Kingdom,36
+2011-09-05,22616,United Kingdom,2
+2011-09-05,23084,United Kingdom,2
+2011-09-05,23166,United Kingdom,21
+2011-09-05,84077,EIRE,48
+2011-09-05,84077,United Kingdom,96
+2011-09-05,84879,United Kingdom,48
+2011-09-05,85099B,Spain,10
+2011-09-05,85099B,United Kingdom,44
+2011-09-05,85123A,United Kingdom,95
+2011-09-06,21212,United Kingdom,37
+2011-09-06,21977,United Kingdom,4
+2011-09-06,22197,United Kingdom,27
+2011-09-06,23166,EIRE,48
+2011-09-06,23166,United Kingdom,48
+2011-09-06,84879,EIRE,48
+2011-09-06,84879,United Kingdom,40
+2011-09-06,85099B,United Kingdom,84
+2011-09-06,85123A,EIRE,24
+2011-09-06,85123A,United Kingdom,160
+2011-09-07,21212,EIRE,24
+2011-09-07,21212,United Kingdom,26
+2011-09-07,21977,United Kingdom,26
+2011-09-07,22197,EIRE,36
+2011-09-07,22197,France,36
+2011-09-07,22197,United Kingdom,7
+2011-09-07,22492,France,36
+2011-09-07,22492,United Kingdom,2
+2011-09-07,22616,United Kingdom,24
+2011-09-07,23084,United Kingdom,6
+2011-09-07,84077,EIRE,48
+2011-09-07,84879,EIRE,48
+2011-09-07,84879,United Kingdom,24
+2011-09-07,85099B,EIRE,10
+2011-09-07,85099B,United Kingdom,255
+2011-09-07,85123A,EIRE,12
+2011-09-07,85123A,United Kingdom,4
+2011-09-08,21212,Germany,48
+2011-09-08,21212,Netherlands,24
+2011-09-08,21212,United Kingdom,50
+2011-09-08,21977,Netherlands,24
+2011-09-08,21977,United Kingdom,55
+2011-09-08,22197,United Kingdom,67
+2011-09-08,22492,EIRE,36
+2011-09-08,22492,United Kingdom,10
+2011-09-08,22616,United Kingdom,24
+2011-09-08,84077,United Kingdom,48
+2011-09-08,84879,EIRE,8
+2011-09-08,84879,United Kingdom,128
+2011-09-08,85099B,United Kingdom,47
+2011-09-08,85123A,EIRE,6
+2011-09-08,85123A,United Kingdom,21
+2011-09-09,21212,Norway,120
+2011-09-09,21212,United Kingdom,59
+2011-09-09,21977,Norway,120
+2011-09-09,21977,United Kingdom,24
+2011-09-09,22197,Norway,100
+2011-09-09,22197,United Kingdom,36
+2011-09-09,22492,France,36
+2011-09-09,22616,United Kingdom,12
+2011-09-09,23084,United Kingdom,2
+2011-09-09,23166,United Kingdom,12
+2011-09-09,84077,United Kingdom,48
+2011-09-09,84879,United Kingdom,40
+2011-09-09,85099B,United Kingdom,53
+2011-09-09,85123A,United Kingdom,29
+2011-09-11,21212,Germany,24
+2011-09-11,21212,United Kingdom,144
+2011-09-11,21977,United Kingdom,362
+2011-09-11,22197,United Kingdom,102
+2011-09-11,22492,United Kingdom,36
+2011-09-11,22616,United Kingdom,14
+2011-09-11,84077,United Kingdom,144
+2011-09-11,84879,United Kingdom,104
+2011-09-11,85099B,United Kingdom,53
+2011-09-11,85123A,United Kingdom,89
+2011-09-12,21977,United Kingdom,48
+2011-09-12,22197,United Kingdom,209
+2011-09-12,22492,United Kingdom,180
+2011-09-12,22616,United Kingdom,84
+2011-09-12,23084,United Kingdom,8
+2011-09-12,23166,United Kingdom,12
+2011-09-12,84077,United Kingdom,48
+2011-09-12,84879,United Kingdom,48
+2011-09-12,85099B,United Kingdom,83
+2011-09-12,85123A,United Kingdom,117
+2011-09-13,21212,United Kingdom,810
+2011-09-13,21977,Germany,72
+2011-09-13,21977,United Kingdom,628
+2011-09-13,22197,United Kingdom,50
+2011-09-13,22492,Sweden,576
+2011-09-13,22492,United Kingdom,73
+2011-09-13,22616,United Kingdom,55
+2011-09-13,23084,United Kingdom,349
+2011-09-13,84077,Sweden,288
+2011-09-13,84077,United Kingdom,96
+2011-09-13,84879,United Kingdom,296
+2011-09-13,85099B,United Kingdom,144
+2011-09-13,85123A,United Kingdom,131
+2011-09-14,21212,United Kingdom,36
+2011-09-14,21977,United Kingdom,28
+2011-09-14,22197,United Kingdom,102
+2011-09-14,22492,United Kingdom,36
+2011-09-14,84879,EIRE,8
+2011-09-14,84879,United Kingdom,40
+2011-09-14,85099B,United Kingdom,3
+2011-09-14,85123A,EIRE,6
+2011-09-14,85123A,United Kingdom,79
+2011-09-15,21212,France,24
+2011-09-15,21212,United Kingdom,41
+2011-09-15,21977,United Kingdom,11
+2011-09-15,22197,EIRE,24
+2011-09-15,22197,United Kingdom,11
+2011-09-15,22492,France,36
+2011-09-15,22616,United Kingdom,12
+2011-09-15,23084,United Kingdom,5
+2011-09-15,23166,United Kingdom,1
+2011-09-15,84077,EIRE,48
+2011-09-15,84077,United Kingdom,576
+2011-09-15,84879,France,160
+2011-09-15,84879,United Kingdom,240
+2011-09-15,85099B,United Kingdom,167
+2011-09-15,85123A,United Kingdom,144
+2011-09-16,21212,United Kingdom,41
+2011-09-16,22197,United Kingdom,134
+2011-09-16,22492,United Kingdom,36
+2011-09-16,22616,United Kingdom,12
+2011-09-16,23084,United Kingdom,3
+2011-09-16,23166,United Kingdom,24
+2011-09-16,84077,United Kingdom,192
+2011-09-16,84879,United Kingdom,68
+2011-09-16,85099B,United Kingdom,119
+2011-09-16,85123A,United Kingdom,100
+2011-09-18,21212,United Kingdom,3
+2011-09-18,21977,United Kingdom,3
+2011-09-18,22197,United Kingdom,40
+2011-09-18,22616,United Kingdom,37
+2011-09-18,23166,United Kingdom,2
+2011-09-18,84077,United Kingdom,48
+2011-09-18,84879,United Kingdom,48
+2011-09-18,85099B,United Kingdom,227
+2011-09-18,85123A,United Kingdom,81
+2011-09-19,21212,Channel Islands,24
+2011-09-19,21212,Netherlands,240
+2011-09-19,21212,Norway,24
+2011-09-19,21212,Spain,24
+2011-09-19,21212,United Kingdom,50
+2011-09-19,21977,Norway,24
+2011-09-19,21977,United Kingdom,24
+2011-09-19,22197,Channel Islands,48
+2011-09-19,22197,United Kingdom,174
+2011-09-19,22492,Channel Islands,36
+2011-09-19,23084,United Kingdom,110
+2011-09-19,23166,United Kingdom,24
+2011-09-19,84077,Spain,48
+2011-09-19,84879,Spain,48
+2011-09-19,84879,United Kingdom,56
+2011-09-19,85099B,Belgium,10
+2011-09-19,85099B,Netherlands,100
+2011-09-19,85099B,Norway,100
+2011-09-19,85099B,United Kingdom,283
+2011-09-19,85123A,United Kingdom,42
+2011-09-20,21212,EIRE,24
+2011-09-20,21212,United Kingdom,70
+2011-09-20,21977,United Kingdom,105
+2011-09-20,22197,United Kingdom,181
+2011-09-20,22492,United Kingdom,36
+2011-09-20,23084,United Kingdom,7
+2011-09-20,23166,United Kingdom,15
+2011-09-20,84077,United Kingdom,96
+2011-09-20,84879,United Kingdom,64
+2011-09-20,85099B,United Kingdom,150
+2011-09-20,85123A,EIRE,6
+2011-09-20,85123A,United Kingdom,392
+2011-09-21,21212,Belgium,24
+2011-09-21,21212,Germany,24
+2011-09-21,21212,United Kingdom,182
+2011-09-21,21977,United Kingdom,124
+2011-09-21,22197,France,24
+2011-09-21,22197,United Kingdom,119
+2011-09-21,22492,Belgium,36
+2011-09-21,22492,France,72
+2011-09-21,22492,United Kingdom,3
+2011-09-21,22616,United Kingdom,17
+2011-09-21,23084,United Kingdom,3
+2011-09-21,84077,United Kingdom,11
+2011-09-21,84879,United Kingdom,56
+2011-09-21,85099B,United Kingdom,419
+2011-09-21,85123A,United Kingdom,11
+2011-09-22,21212,France,72
+2011-09-22,21212,Portugal,24
+2011-09-22,21212,Switzerland,120
+2011-09-22,21212,United Kingdom,32
+2011-09-22,21977,France,48
+2011-09-22,21977,United Kingdom,24
+2011-09-22,22197,United Kingdom,25
+2011-09-22,22492,United Kingdom,113
+2011-09-22,22616,United Kingdom,111
+2011-09-22,23084,United Kingdom,9
+2011-09-22,23166,United Kingdom,52
+2011-09-22,84077,United Kingdom,240
+2011-09-22,84879,EIRE,8
+2011-09-22,84879,United Kingdom,340
+2011-09-22,85099B,Belgium,20
+2011-09-22,85099B,United Kingdom,248
+2011-09-22,85123A,Switzerland,32
+2011-09-22,85123A,United Kingdom,26
+2011-09-23,21212,Germany,24
+2011-09-23,21212,United Kingdom,59
+2011-09-23,21977,United Kingdom,52
+2011-09-23,22197,EIRE,24
+2011-09-23,22197,France,12
+2011-09-23,22197,United Kingdom,63
+2011-09-23,22492,United Kingdom,2
+2011-09-23,22616,France,24
+2011-09-23,22616,United Kingdom,109
+2011-09-23,23084,United Kingdom,16
+2011-09-23,84077,United Kingdom,96
+2011-09-23,84879,United Kingdom,32
+2011-09-23,85099B,Germany,50
+2011-09-23,85099B,United Kingdom,226
+2011-09-23,85123A,Spain,12
+2011-09-23,85123A,United Kingdom,115
+2011-09-25,21212,United Kingdom,11
+2011-09-25,21977,United Kingdom,1
+2011-09-25,22197,Spain,12
+2011-09-25,22492,United Kingdom,36
+2011-09-25,22616,United Kingdom,30
+2011-09-25,23166,United Kingdom,1
+2011-09-25,84077,United Kingdom,96
+2011-09-25,84879,Portugal,8
+2011-09-25,84879,United Kingdom,89
+2011-09-25,85099B,United Kingdom,61
+2011-09-25,85123A,United Kingdom,69
+2011-09-26,21212,United Kingdom,28
+2011-09-26,21977,United Kingdom,29
+2011-09-26,22197,United Kingdom,27
+2011-09-26,22492,United Kingdom,108
+2011-09-26,23084,United Kingdom,18
+2011-09-26,23166,United Kingdom,12
+2011-09-26,84077,Denmark,48
+2011-09-26,84077,United Kingdom,53
+2011-09-26,84879,United Kingdom,245
+2011-09-26,85099B,United Kingdom,220
+2011-09-26,85123A,United Kingdom,48
+2011-09-27,21212,Spain,24
+2011-09-27,21212,United Kingdom,65
+2011-09-27,21977,Spain,24
+2011-09-27,21977,United Kingdom,48
+2011-09-27,22197,United Kingdom,85
+2011-09-27,22492,United Kingdom,72
+2011-09-27,22616,United Kingdom,144
+2011-09-27,23084,United Kingdom,10
+2011-09-27,23166,United Kingdom,12
+2011-09-27,84077,United Kingdom,144
+2011-09-27,84879,United Kingdom,74
+2011-09-27,85099B,Germany,10
+2011-09-27,85099B,United Kingdom,164
+2011-09-27,85123A,United Kingdom,17
+2011-09-28,21212,United Kingdom,34
+2011-09-28,21977,United Kingdom,36
+2011-09-28,22197,United Kingdom,143
+2011-09-28,22492,Belgium,36
+2011-09-28,22616,United Kingdom,1
+2011-09-28,23084,United Kingdom,24
+2011-09-28,23166,United Kingdom,55
+2011-09-28,84077,United Kingdom,184
+2011-09-28,84879,United Kingdom,224
+2011-09-28,85099B,Belgium,10
+2011-09-28,85099B,France,10
+2011-09-28,85099B,United Kingdom,71
+2011-09-28,85123A,United Kingdom,125
+2011-09-29,21212,Germany,24
+2011-09-29,21212,United Kingdom,124
+2011-09-29,21977,United Kingdom,72
+2011-09-29,22197,France,12
+2011-09-29,22197,United Kingdom,284
+2011-09-29,22492,United Kingdom,108
+2011-09-29,22616,United Kingdom,432
+2011-09-29,84077,France,48
+2011-09-29,84077,United Kingdom,96
+2011-09-29,84879,United Kingdom,184
+2011-09-29,85099B,France,10
+2011-09-29,85099B,United Kingdom,362
+2011-09-29,85123A,United Kingdom,80
+2011-09-30,21212,United Kingdom,49
+2011-09-30,22197,United Kingdom,1085
+2011-09-30,22492,EIRE,216
+2011-09-30,22492,France,36
+2011-09-30,23084,United Kingdom,9
+2011-09-30,84077,EIRE,144
+2011-09-30,84077,United Kingdom,195
+2011-09-30,84879,United Kingdom,48
+2011-09-30,85099B,United Kingdom,66
+2011-09-30,85123A,United Kingdom,111
+2011-10-02,21212,United Kingdom,11
+2011-10-02,21977,United Kingdom,4
+2011-10-02,22197,United Kingdom,39
+2011-10-02,84077,United Kingdom,96
+2011-10-02,84879,United Kingdom,24
+2011-10-02,85099B,United Kingdom,6
+2011-10-02,85123A,United Kingdom,21
+2011-10-03,21212,United Kingdom,26
+2011-10-03,21977,United Kingdom,26
+2011-10-03,22197,United Kingdom,76
+2011-10-03,22492,United Kingdom,4
+2011-10-03,22616,United Kingdom,115
+2011-10-03,23084,United Kingdom,365
+2011-10-03,23166,United Kingdom,12
+2011-10-03,84077,United Kingdom,151
+2011-10-03,84879,United Kingdom,72
+2011-10-03,85099B,France,3
+2011-10-03,85099B,United Kingdom,40
+2011-10-03,85123A,United Kingdom,23
+2011-10-04,21212,United Kingdom,83
+2011-10-04,21977,United Kingdom,2
+2011-10-04,22197,United Kingdom,147
+2011-10-04,22492,United Kingdom,576
+2011-10-04,22616,United Kingdom,15
+2011-10-04,23084,United Kingdom,19
+2011-10-04,23166,United Kingdom,1
+2011-10-04,84077,United Kingdom,118
+2011-10-04,84879,United Kingdom,84
+2011-10-04,85099B,France,10
+2011-10-04,85099B,United Kingdom,67
+2011-10-04,85123A,Israel,2
+2011-10-04,85123A,United Kingdom,18
+2011-10-05,21212,United Kingdom,24
+2011-10-05,21977,France,24
+2011-10-05,21977,United Kingdom,650
+2011-10-05,22197,Germany,12
+2011-10-05,22197,United Kingdom,38
+2011-10-05,22616,France,24
+2011-10-05,22616,Germany,24
+2011-10-05,22616,United Kingdom,144
+2011-10-05,23084,United Kingdom,7
+2011-10-05,84077,United Kingdom,384
+2011-10-05,84879,France,8
+2011-10-05,84879,United Kingdom,83
+2011-10-05,85099B,France,10
+2011-10-05,85099B,United Kingdom,351
+2011-10-05,85123A,United Kingdom,49
+2011-10-06,21212,Germany,24
+2011-10-06,21212,United Kingdom,122
+2011-10-06,21977,United Kingdom,74
+2011-10-06,22197,Germany,12
+2011-10-06,22197,United Kingdom,377
+2011-10-06,22492,Germany,36
+2011-10-06,22492,United Kingdom,144
+2011-10-06,22616,Portugal,12
+2011-10-06,22616,United Kingdom,132
+2011-10-06,23084,United Kingdom,1
+2011-10-06,84879,United Kingdom,285
+2011-10-06,85099B,Germany,40
+2011-10-06,85099B,Portugal,10
+2011-10-06,85099B,United Kingdom,1533
+2011-10-06,85123A,United Kingdom,13
+2011-10-07,21212,France,24
+2011-10-07,21212,Germany,24
+2011-10-07,21212,United Kingdom,138
+2011-10-07,21977,France,24
+2011-10-07,21977,United Kingdom,75
+2011-10-07,22197,Cyprus,12
+2011-10-07,22197,United Kingdom,35
+2011-10-07,22616,United Kingdom,59
+2011-10-07,23166,United Kingdom,29
+2011-10-07,84077,United Kingdom,96
+2011-10-07,84879,EIRE,8
+2011-10-07,84879,United Kingdom,40
+2011-10-07,85099B,United Kingdom,623
+2011-10-07,85123A,EIRE,6
+2011-10-07,85123A,United Kingdom,28
+2011-10-09,21212,United Kingdom,12
+2011-10-09,21977,United Kingdom,2
+2011-10-09,22197,United Kingdom,126
+2011-10-09,84077,United Kingdom,240
+2011-10-09,84879,United Kingdom,9
+2011-10-09,85099B,United Kingdom,22
+2011-10-09,85123A,United Kingdom,26
+2011-10-10,21212,EIRE,24
+2011-10-10,21212,France,24
+2011-10-10,21212,USA,24
+2011-10-10,21212,United Kingdom,33
+2011-10-10,21977,EIRE,24
+2011-10-10,21977,United Kingdom,9
+2011-10-10,22197,United Kingdom,159
+2011-10-10,22492,USA,36
+2011-10-10,22492,United Kingdom,72
+2011-10-10,22616,United Kingdom,15
+2011-10-10,23084,United Kingdom,2
+2011-10-10,23166,USA,12
+2011-10-10,23166,United Kingdom,12
+2011-10-10,84077,United Kingdom,196
+2011-10-10,84879,United Kingdom,40
+2011-10-10,85099B,United Kingdom,62
+2011-10-10,85123A,United Kingdom,123
+2011-10-11,21212,France,24
+2011-10-11,21212,Portugal,24
+2011-10-11,21212,United Kingdom,35
+2011-10-11,21977,Portugal,24
+2011-10-11,21977,United Kingdom,3
+2011-10-11,22197,United Kingdom,124
+2011-10-11,22492,United Kingdom,41
+2011-10-11,22616,France,24
+2011-10-11,23084,United Kingdom,1
+2011-10-11,84077,France,48
+2011-10-11,84077,United Kingdom,97
+2011-10-11,84879,France,8
+2011-10-11,84879,United Kingdom,68
+2011-10-11,85099B,France,10
+2011-10-11,85099B,Germany,10
+2011-10-11,85099B,United Kingdom,348
+2011-10-11,85123A,EIRE,6
+2011-10-11,85123A,United Kingdom,40
+2011-10-12,21212,Finland,24
+2011-10-12,21212,Germany,24
+2011-10-12,21212,United Kingdom,25
+2011-10-12,21977,United Kingdom,24
+2011-10-12,22197,EIRE,24
+2011-10-12,22197,France,12
+2011-10-12,22197,United Kingdom,174
+2011-10-12,23166,United Kingdom,52
+2011-10-12,84077,United Kingdom,101
+2011-10-12,84879,United Kingdom,56
+2011-10-12,85099B,EIRE,10
+2011-10-12,85099B,France,20
+2011-10-12,85099B,United Kingdom,48
+2011-10-12,85123A,Finland,6
+2011-10-12,85123A,United Kingdom,19
+2011-10-13,21212,Belgium,72
+2011-10-13,21212,Finland,24
+2011-10-13,21212,Portugal,48
+2011-10-13,21212,United Kingdom,25
+2011-10-13,21977,Belgium,72
+2011-10-13,21977,United Kingdom,61
+2011-10-13,22197,United Kingdom,133
+2011-10-13,22492,Germany,36
+2011-10-13,22616,United Kingdom,2
+2011-10-13,23166,United Kingdom,6
+2011-10-13,84077,United Kingdom,96
+2011-10-13,84879,United Kingdom,116
+2011-10-13,85099B,Belgium,10
+2011-10-13,85099B,Cyprus,10
+2011-10-13,85099B,France,10
+2011-10-13,85099B,RSA,10
+2011-10-13,85099B,United Kingdom,234
+2011-10-13,85123A,United Kingdom,243
+2011-10-14,21212,Belgium,24
+2011-10-14,21212,United Kingdom,21
+2011-10-14,21977,United Kingdom,29
+2011-10-14,22197,Singapore,100
+2011-10-14,22197,United Kingdom,152
+2011-10-14,22492,United Kingdom,72
+2011-10-14,22616,United Kingdom,12
+2011-10-14,23084,United Kingdom,6
+2011-10-14,84077,Portugal,48
+2011-10-14,84879,United Kingdom,72
+2011-10-14,85099B,France,10
+2011-10-14,85099B,United Kingdom,137
+2011-10-14,85123A,Channel Islands,72
+2011-10-14,85123A,United Kingdom,115
+2011-10-16,21212,United Kingdom,24
+2011-10-16,21977,United Kingdom,24
+2011-10-16,22197,United Kingdom,6
+2011-10-16,22616,United Kingdom,12
+2011-10-16,84077,United Kingdom,144
+2011-10-16,84879,United Kingdom,60
+2011-10-16,85099B,United Kingdom,18
+2011-10-16,85123A,United Kingdom,55
+2011-10-17,21212,Sweden,240
+2011-10-17,21212,United Kingdom,38
+2011-10-17,21977,United Kingdom,30
+2011-10-17,22197,EIRE,500
+2011-10-17,22197,United Kingdom,34
+2011-10-17,22492,Sweden,576
+2011-10-17,22492,United Kingdom,2
+2011-10-17,22616,United Kingdom,18
+2011-10-17,23166,United Kingdom,13
+2011-10-17,84077,United Kingdom,63
+2011-10-17,84879,EIRE,16
+2011-10-17,84879,Germany,16
+2011-10-17,84879,United Kingdom,360
+2011-10-17,85099B,United Kingdom,409
+2011-10-17,85123A,EIRE,38
+2011-10-17,85123A,United Kingdom,31
+2011-10-18,21212,EIRE,24
+2011-10-18,21212,Germany,24
+2011-10-18,21212,Italy,24
+2011-10-18,21212,United Kingdom,8
+2011-10-18,21977,United Kingdom,7
+2011-10-18,22197,Italy,12
+2011-10-18,22197,United Kingdom,282
+2011-10-18,22492,United Kingdom,72
+2011-10-18,22616,United Kingdom,24
+2011-10-18,23084,United Kingdom,14
+2011-10-18,23166,United Kingdom,17
+2011-10-18,84077,United Kingdom,48
+2011-10-18,84879,Spain,32
+2011-10-18,84879,United Kingdom,16
+2011-10-18,85099B,Italy,10
+2011-10-18,85099B,United Kingdom,102
+2011-10-18,85123A,Netherlands,6
+2011-10-18,85123A,United Kingdom,15
+2011-10-19,21977,United Kingdom,24
+2011-10-19,22197,United Kingdom,247
+2011-10-19,22492,France,72
+2011-10-19,22616,United Kingdom,12
+2011-10-19,23166,United Kingdom,2
+2011-10-19,84077,United Kingdom,192
+2011-10-19,84879,Cyprus,24
+2011-10-19,84879,United Kingdom,134
+2011-10-19,85099B,United Kingdom,54
+2011-10-19,85123A,Cyprus,30
+2011-10-19,85123A,United Kingdom,9
+2011-10-20,21212,United Kingdom,72
+2011-10-20,21977,Spain,6
+2011-10-20,21977,United Kingdom,50
+2011-10-20,22197,Spain,3
+2011-10-20,22197,United Kingdom,12
+2011-10-20,22492,Germany,36
+2011-10-20,22492,Netherlands,576
+2011-10-20,22616,United Kingdom,12
+2011-10-20,23166,United Kingdom,24
+2011-10-20,84077,United Kingdom,192
+2011-10-20,84879,Spain,1
+2011-10-20,84879,United Kingdom,155
+2011-10-20,85099B,EIRE,10
+2011-10-20,85099B,Netherlands,200
+2011-10-20,85099B,United Kingdom,131
+2011-10-20,85123A,Spain,8
+2011-10-20,85123A,United Kingdom,18
+2011-10-21,21212,EIRE,48
+2011-10-21,21212,United Kingdom,1
+2011-10-21,22197,EIRE,36
+2011-10-21,22197,United Kingdom,26
+2011-10-21,22616,United Kingdom,600
+2011-10-21,84077,United Kingdom,432
+2011-10-21,84879,United Kingdom,16
+2011-10-21,85099B,Netherlands,100
+2011-10-21,85099B,United Kingdom,22
+2011-10-21,85123A,United Kingdom,13
+2011-10-23,21212,United Kingdom,28
+2011-10-23,21977,United Kingdom,1
+2011-10-23,22197,United Kingdom,12
+2011-10-23,23166,United Kingdom,1
+2011-10-23,84077,United Kingdom,48
+2011-10-23,84879,United Kingdom,59
+2011-10-23,85099B,United Kingdom,7
+2011-10-23,85123A,United Kingdom,63
+2011-10-24,21212,United Kingdom,14
+2011-10-24,21977,United Kingdom,5
+2011-10-24,22197,United Kingdom,232
+2011-10-24,22492,United Kingdom,72
+2011-10-24,22616,United Kingdom,37
+2011-10-24,23166,United Kingdom,18
+2011-10-24,84077,United Kingdom,240
+2011-10-24,84879,United Kingdom,128
+2011-10-24,85099B,United Kingdom,287
+2011-10-24,85123A,EIRE,60
+2011-10-24,85123A,United Kingdom,16
+2011-10-25,21212,Switzerland,24
+2011-10-25,21212,United Kingdom,37
+2011-10-25,21977,United Kingdom,28
+2011-10-25,22197,United Kingdom,251
+2011-10-25,22492,Switzerland,36
+2011-10-25,22492,United Kingdom,288
+2011-10-25,22616,United Kingdom,36
+2011-10-25,23166,United Kingdom,6
+2011-10-25,84077,United Kingdom,48
+2011-10-25,84879,United Kingdom,80
+2011-10-25,85099B,United Kingdom,161
+2011-10-25,85123A,United Kingdom,16
+2011-10-26,21212,Spain,24
+2011-10-26,21212,United Kingdom,36
+2011-10-26,22197,United Kingdom,43
+2011-10-26,22616,United Kingdom,1
+2011-10-26,23084,Japan,960
+2011-10-26,23084,United Kingdom,197
+2011-10-26,84077,United Kingdom,144
+2011-10-26,84879,Switzerland,32
+2011-10-26,84879,United Kingdom,185
+2011-10-26,85099B,United Kingdom,48
+2011-10-26,85123A,United Kingdom,17
+2011-10-27,21212,United Kingdom,61
+2011-10-27,21977,United Kingdom,11
+2011-10-27,22197,United Kingdom,47
+2011-10-27,22492,United Kingdom,108
+2011-10-27,22616,United Kingdom,27
+2011-10-27,23084,France,72
+2011-10-27,23084,Netherlands,2400
+2011-10-27,23084,United Kingdom,175
+2011-10-27,23166,Norway,12
+2011-10-27,23166,United Kingdom,5
+2011-10-27,84077,United Kingdom,4848
+2011-10-27,84879,United Kingdom,40
+2011-10-27,85099B,United Kingdom,41
+2011-10-27,85123A,United Kingdom,117
+2011-10-28,21212,United Kingdom,244
+2011-10-28,21977,United Kingdom,50
+2011-10-28,22197,United Kingdom,2065
+2011-10-28,22492,France,108
+2011-10-28,22492,Hong Kong,36
+2011-10-28,22492,United Kingdom,108
+2011-10-28,22616,France,120
+2011-10-28,22616,United Kingdom,72
+2011-10-28,23084,France,912
+2011-10-28,23084,United Kingdom,557
+2011-10-28,84879,Switzerland,1
+2011-10-28,84879,United Kingdom,48
+2011-10-28,85099B,United Kingdom,12
+2011-10-28,85123A,Switzerland,6
+2011-10-28,85123A,United Kingdom,84
+2011-10-30,21212,France,24
+2011-10-30,21212,United Kingdom,57
+2011-10-30,21977,United Kingdom,4
+2011-10-30,22197,United Kingdom,137
+2011-10-30,22492,United Kingdom,36
+2011-10-30,23084,Sweden,24
+2011-10-30,23084,United Kingdom,296
+2011-10-30,23166,United Kingdom,22
+2011-10-30,84077,United Kingdom,48
+2011-10-30,84879,United Kingdom,264
+2011-10-30,85099B,Spain,10
+2011-10-30,85099B,United Kingdom,41
+2011-10-30,85123A,Italy,12
+2011-10-30,85123A,United Kingdom,116
+2011-10-31,21212,France,24
+2011-10-31,21212,United Kingdom,40
+2011-10-31,21977,EIRE,24
+2011-10-31,21977,France,24
+2011-10-31,21977,United Kingdom,3
+2011-10-31,22197,EIRE,12
+2011-10-31,22197,United Kingdom,198
+2011-10-31,22492,France,36
+2011-10-31,22492,Iceland,36
+2011-10-31,22616,United Kingdom,4
+2011-10-31,23084,France,24
+2011-10-31,23084,Iceland,48
+2011-10-31,23084,United Kingdom,268
+2011-10-31,23166,United Kingdom,6
+2011-10-31,84077,United Kingdom,62
+2011-10-31,84879,Italy,8
+2011-10-31,84879,United Kingdom,112
+2011-10-31,85099B,Germany,10
+2011-10-31,85099B,United Kingdom,95
+2011-10-31,85123A,United Kingdom,149
+2011-11-01,21212,United Kingdom,28
+2011-11-01,21977,United Kingdom,27
+2011-11-01,22197,EIRE,48
+2011-11-01,22197,United Kingdom,238
+2011-11-01,22492,France,36
+2011-11-01,22616,United Kingdom,48
+2011-11-01,23084,EIRE,12
+2011-11-01,23084,France,264
+2011-11-01,23084,United Kingdom,70
+2011-11-01,23166,United Kingdom,1
+2011-11-01,84879,EIRE,24
+2011-11-01,84879,United Kingdom,270
+2011-11-01,85099B,United Kingdom,84
+2011-11-01,85123A,United Kingdom,39
+2011-11-02,21212,Netherlands,120
+2011-11-02,21212,United Kingdom,99
+2011-11-02,21977,United Kingdom,3
+2011-11-02,22197,United Kingdom,172
+2011-11-02,22492,United Kingdom,40
+2011-11-02,22616,United Kingdom,37
+2011-11-02,23084,France,96
+2011-11-02,23084,Germany,6
+2011-11-02,23084,Italy,48
+2011-11-02,23084,Netherlands,216
+2011-11-02,23084,United Kingdom,247
+2011-11-02,84077,United Kingdom,288
+2011-11-02,84879,United Kingdom,128
+2011-11-02,85099B,France,20
+2011-11-02,85099B,Netherlands,200
+2011-11-02,85099B,United Kingdom,24
+2011-11-02,85123A,United Kingdom,80
+2011-11-03,21212,France,24
+2011-11-03,21212,United Kingdom,505
+2011-11-03,21977,United Kingdom,27
+2011-11-03,22197,France,12
+2011-11-03,22197,United Kingdom,8
+2011-11-03,22616,United Kingdom,553
+2011-11-03,23084,Australia,96
+2011-11-03,23084,France,102
+2011-11-03,23084,United Kingdom,266
+2011-11-03,84077,United Kingdom,240
+2011-11-03,84879,France,16
+2011-11-03,84879,Spain,8
+2011-11-03,84879,United Kingdom,186
+2011-11-03,85099B,United Kingdom,452
+2011-11-03,85123A,United Kingdom,1265
+2011-11-04,21212,United Kingdom,56
+2011-11-04,21977,United Kingdom,2
+2011-11-04,22197,Belgium,36
+2011-11-04,22197,France,6
+2011-11-04,22197,Spain,12
+2011-11-04,22197,United Kingdom,120
+2011-11-04,22492,United Kingdom,42
+2011-11-04,22616,United Kingdom,48
+2011-11-04,23084,Australia,336
+2011-11-04,23084,Finland,72
+2011-11-04,23084,United Kingdom,150
+2011-11-04,23166,United Kingdom,24
+2011-11-04,84077,United Kingdom,288
+2011-11-04,84879,United Kingdom,80
+2011-11-04,85099B,United Kingdom,58
+2011-11-04,85123A,Spain,4
+2011-11-04,85123A,United Kingdom,81
+2011-11-06,21212,Channel Islands,24
+2011-11-06,21212,Germany,48
+2011-11-06,21212,Sweden,24
+2011-11-06,21212,United Kingdom,50
+2011-11-06,21977,Germany,48
+2011-11-06,22197,United Kingdom,294
+2011-11-06,22492,United Kingdom,36
+2011-11-06,22616,United Kingdom,12
+2011-11-06,23084,Norway,12
+2011-11-06,23084,Sweden,12
+2011-11-06,23084,United Kingdom,327
+2011-11-06,23166,United Kingdom,2
+2011-11-06,84077,United Kingdom,96
+2011-11-06,84879,United Kingdom,136
+2011-11-06,85099B,Channel Islands,10
+2011-11-06,85099B,United Kingdom,110
+2011-11-06,85123A,Channel Islands,12
+2011-11-06,85123A,United Kingdom,74
+2011-11-07,21212,United Kingdom,77
+2011-11-07,21977,United Kingdom,2
+2011-11-07,22197,United Kingdom,2012
+2011-11-07,22492,United Kingdom,207
+2011-11-07,22616,United Kingdom,138
+2011-11-07,23084,Belgium,48
+2011-11-07,23084,Germany,48
+2011-11-07,23084,United Kingdom,839
+2011-11-07,23166,United Kingdom,4
+2011-11-07,84879,United Kingdom,24
+2011-11-07,85099B,United Kingdom,146
+2011-11-07,85123A,EIRE,64
+2011-11-07,85123A,United Kingdom,31
+2011-11-08,21212,United Kingdom,66
+2011-11-08,21977,United Kingdom,28
+2011-11-08,22197,France,24
+2011-11-08,22197,United Kingdom,148
+2011-11-08,22492,France,108
+2011-11-08,22492,United Kingdom,73
+2011-11-08,22616,United Kingdom,3
+2011-11-08,23084,Belgium,6
+2011-11-08,23084,France,18
+2011-11-08,23084,United Kingdom,265
+2011-11-08,23166,United Kingdom,9
+2011-11-08,84077,United Kingdom,384
+2011-11-08,84879,United Kingdom,56
+2011-11-08,85099B,France,10
+2011-11-08,85099B,United Kingdom,149
+2011-11-08,85123A,United Kingdom,97
+2011-11-09,21212,United Kingdom,4
+2011-11-09,21977,United Kingdom,25
+2011-11-09,22197,United Kingdom,1079
+2011-11-09,22492,United Kingdom,74
+2011-11-09,23084,France,24
+2011-11-09,23084,United Kingdom,442
+2011-11-09,23166,United Kingdom,2
+2011-11-09,84077,United Kingdom,144
+2011-11-09,84879,United Kingdom,1312
+2011-11-09,85099B,United Kingdom,725
+2011-11-09,85123A,United Kingdom,113
+2011-11-10,21212,United Kingdom,78
+2011-11-10,21977,Netherlands,120
+2011-11-10,21977,United Kingdom,26
+2011-11-10,22197,Spain,24
+2011-11-10,22197,United Kingdom,315
+2011-11-10,22492,Netherlands,1152
+2011-11-10,22492,United Kingdom,36
+2011-11-10,22616,United Kingdom,64
+2011-11-10,23084,France,96
+2011-11-10,23084,United Kingdom,280
+2011-11-10,84077,United Kingdom,245
+2011-11-10,84879,United Kingdom,200
+2011-11-10,85099B,France,10
+2011-11-10,85099B,United Kingdom,1064
+2011-11-10,85123A,United Kingdom,71
+2011-11-11,21212,Germany,12
+2011-11-11,21212,United Kingdom,38
+2011-11-11,21977,Germany,6
+2011-11-11,21977,United Kingdom,34
+2011-11-11,22197,EIRE,24
+2011-11-11,22197,United Kingdom,160
+2011-11-11,22492,France,72
+2011-11-11,22492,United Kingdom,2
+2011-11-11,22616,United Kingdom,1
+2011-11-11,23084,France,18
+2011-11-11,23084,Germany,16
+2011-11-11,23084,Switzerland,6
+2011-11-11,23084,United Kingdom,454
+2011-11-11,23166,United Kingdom,58
+2011-11-11,84077,EIRE,48
+2011-11-11,84077,United Kingdom,202
+2011-11-11,84879,United Kingdom,100
+2011-11-11,85099B,EIRE,10
+2011-11-11,85099B,Germany,10
+2011-11-11,85099B,United Kingdom,28
+2011-11-11,85123A,EIRE,6
+2011-11-11,85123A,United Kingdom,128
+2011-11-13,21212,EIRE,24
+2011-11-13,21212,United Kingdom,63
+2011-11-13,21977,EIRE,24
+2011-11-13,21977,United Kingdom,38
+2011-11-13,22197,United Kingdom,114
+2011-11-13,22616,United Kingdom,48
+2011-11-13,23084,United Kingdom,86
+2011-11-13,23166,EIRE,12
+2011-11-13,84077,United Kingdom,144
+2011-11-13,84879,EIRE,8
+2011-11-13,84879,United Kingdom,48
+2011-11-13,85099B,United Kingdom,48
+2011-11-13,85123A,United Kingdom,65
+2011-11-14,21212,United Kingdom,164
+2011-11-14,21977,United Kingdom,6
+2011-11-14,22197,United Kingdom,1767
+2011-11-14,22492,France,36
+2011-11-14,22492,United Kingdom,385
+2011-11-14,22616,United Kingdom,214
+2011-11-14,23084,France,66
+2011-11-14,23084,Portugal,12
+2011-11-14,23084,United Kingdom,609
+2011-11-14,23166,United Kingdom,1
+2011-11-14,84077,Sweden,288
+2011-11-14,84077,United Kingdom,52
+2011-11-14,84879,United Kingdom,303
+2011-11-14,85099B,Finland,10
+2011-11-14,85099B,France,10
+2011-11-14,85099B,United Kingdom,640
+2011-11-14,85123A,EIRE,6
+2011-11-14,85123A,United Kingdom,374
+2011-11-15,21212,United Kingdom,62
+2011-11-15,21977,France,24
+2011-11-15,21977,United Kingdom,29
+2011-11-15,22197,United Kingdom,224
+2011-11-15,22492,United Kingdom,2
+2011-11-15,22616,United Kingdom,888
+2011-11-15,23084,Australia,1200
+2011-11-15,23084,Germany,24
+2011-11-15,23084,United Kingdom,473
+2011-11-15,23166,United Kingdom,3
+2011-11-15,84077,United Kingdom,101
+2011-11-15,84879,United Kingdom,107
+2011-11-15,85099B,United Kingdom,380
+2011-11-15,85123A,EIRE,108
+2011-11-15,85123A,United Kingdom,349
+2011-11-16,21212,France,24
+2011-11-16,21212,Germany,48
+2011-11-16,21212,United Kingdom,17
+2011-11-16,21977,EIRE,240
+2011-11-16,21977,United Kingdom,3
+2011-11-16,22197,United Kingdom,352
+2011-11-16,22492,France,36
+2011-11-16,22616,United Kingdom,80
+2011-11-16,23084,EIRE,18
+2011-11-16,23084,France,72
+2011-11-16,23084,Germany,30
+2011-11-16,23084,United Kingdom,376
+2011-11-16,23166,United Kingdom,10
+2011-11-16,84077,United Kingdom,293
+2011-11-16,84879,France,160
+2011-11-16,84879,United Kingdom,137
+2011-11-16,85099B,Germany,20
+2011-11-16,85099B,United Kingdom,296
+2011-11-16,85123A,United Kingdom,157
+2011-11-17,21212,France,24
+2011-11-17,21212,Germany,48
+2011-11-17,21212,United Kingdom,12
+2011-11-17,21977,United Kingdom,6
+2011-11-17,22197,France,12
+2011-11-17,22197,United Kingdom,123
+2011-11-17,22492,Denmark,36
+2011-11-17,22492,United Kingdom,72
+2011-11-17,22616,Japan,144
+2011-11-17,22616,United Kingdom,11
+2011-11-17,23084,Denmark,24
+2011-11-17,23084,EIRE,12
+2011-11-17,23084,Finland,24
+2011-11-17,23084,France,144
+2011-11-17,23084,Germany,6
+2011-11-17,23084,Japan,120
+2011-11-17,23084,United Kingdom,396
+2011-11-17,23166,United Kingdom,6
+2011-11-17,84077,Germany,48
+2011-11-17,84077,United Kingdom,144
+2011-11-17,84879,France,16
+2011-11-17,84879,United Kingdom,78
+2011-11-17,85099B,United Kingdom,97
+2011-11-17,85123A,EIRE,12
+2011-11-17,85123A,United Kingdom,90
+2011-11-18,21212,France,24
+2011-11-18,21212,United Kingdom,85
+2011-11-18,21977,France,24
+2011-11-18,21977,United Kingdom,73
+2011-11-18,22197,United Kingdom,449
+2011-11-18,22492,Italy,36
+2011-11-18,22492,United Kingdom,40
+2011-11-18,22616,United Kingdom,12
+2011-11-18,23084,Belgium,48
+2011-11-18,23084,France,72
+2011-11-18,23084,Germany,24
+2011-11-18,23084,United Kingdom,444
+2011-11-18,23166,United Kingdom,16
+2011-11-18,84077,United Kingdom,148
+2011-11-18,84879,United Kingdom,368
+2011-11-18,85099B,United Kingdom,62
+2011-11-18,85123A,Cyprus,10
+2011-11-18,85123A,EIRE,12
+2011-11-18,85123A,United Kingdom,103
+2011-11-20,21212,Spain,24
+2011-11-20,21212,United Kingdom,58
+2011-11-20,21977,United Kingdom,10
+2011-11-20,22197,EIRE,12
+2011-11-20,22197,United Kingdom,206
+2011-11-20,22492,United Kingdom,36
+2011-11-20,22616,United Kingdom,2
+2011-11-20,23084,Belgium,6
+2011-11-20,23084,France,18
+2011-11-20,23084,Spain,6
+2011-11-20,23084,United Kingdom,55
+2011-11-20,84077,United Kingdom,96
+2011-11-20,84879,Spain,48
+2011-11-20,84879,United Kingdom,109
+2011-11-20,85099B,United Kingdom,87
+2011-11-20,85123A,Spain,6
+2011-11-20,85123A,United Kingdom,95
+2011-11-21,21212,EIRE,24
+2011-11-21,21212,France,24
+2011-11-21,21212,United Kingdom,52
+2011-11-21,21977,EIRE,24
+2011-11-21,21977,United Kingdom,197
+2011-11-21,22197,United Kingdom,349
+2011-11-21,22492,United Kingdom,111
+2011-11-21,22616,United Kingdom,14
+2011-11-21,23084,France,48
+2011-11-21,23084,Portugal,6
+2011-11-21,23084,United Kingdom,95
+2011-11-21,23166,United Kingdom,264
+2011-11-21,84077,United Kingdom,348
+2011-11-21,84879,United Kingdom,190
+2011-11-21,85099B,United Kingdom,147
+2011-11-21,85123A,United Kingdom,36
+2011-11-22,21212,EIRE,24
+2011-11-22,21212,United Kingdom,75
+2011-11-22,21977,United Kingdom,49
+2011-11-22,22197,United Kingdom,1162
+2011-11-22,22492,United Kingdom,38
+2011-11-22,22616,United Kingdom,5
+2011-11-22,23084,EIRE,6
+2011-11-22,23084,France,84
+2011-11-22,23084,Germany,36
+2011-11-22,23084,Sweden,48
+2011-11-22,23084,United Kingdom,493
+2011-11-22,23166,United Kingdom,96
+2011-11-22,84077,United Kingdom,97
+2011-11-22,84879,United Kingdom,132
+2011-11-22,85099B,France,10
+2011-11-22,85099B,United Kingdom,122
+2011-11-22,85123A,EIRE,160
+2011-11-22,85123A,Italy,6
+2011-11-22,85123A,United Kingdom,87
+2011-11-23,21212,United Kingdom,82
+2011-11-23,21977,United Kingdom,77
+2011-11-23,22197,Italy,100
+2011-11-23,22197,United Kingdom,397
+2011-11-23,22492,United Kingdom,144
+2011-11-23,22616,France,36
+2011-11-23,22616,United Kingdom,12
+2011-11-23,23084,France,10
+2011-11-23,23084,Switzerland,6
+2011-11-23,23084,United Kingdom,395
+2011-11-23,84077,United Kingdom,257
+2011-11-23,84879,United Kingdom,80
+2011-11-23,85099B,United Kingdom,146
+2011-11-23,85123A,Netherlands,160
+2011-11-23,85123A,United Kingdom,88
+2011-11-24,21212,United Kingdom,1
+2011-11-24,21977,Portugal,3
+2011-11-24,21977,United Kingdom,26
+2011-11-24,22197,United Kingdom,558
+2011-11-24,22492,Germany,36
+2011-11-24,22492,United Kingdom,36
+2011-11-24,23084,France,12
+2011-11-24,23084,United Kingdom,228
+2011-11-24,23084,Unspecified,12
+2011-11-24,23166,United Kingdom,48
+2011-11-24,84077,United Kingdom,19
+2011-11-24,84879,France,32
+2011-11-24,84879,Germany,40
+2011-11-24,84879,Portugal,8
+2011-11-24,84879,United Kingdom,275
+2011-11-24,85099B,France,6
+2011-11-24,85099B,Germany,10
+2011-11-24,85099B,United Kingdom,229
+2011-11-24,85123A,France,8
+2011-11-24,85123A,Germany,12
+2011-11-24,85123A,United Kingdom,111
+2011-11-25,21212,United Kingdom,45
+2011-11-25,21977,United Kingdom,5
+2011-11-25,22197,United Kingdom,342
+2011-11-25,22492,United Kingdom,37
+2011-11-25,22616,United Kingdom,32
+2011-11-25,23084,France,174
+2011-11-25,23084,Germany,2
+2011-11-25,23084,United Kingdom,371
+2011-11-25,23166,United Kingdom,6
+2011-11-25,84077,France,48
+2011-11-25,84077,United Kingdom,50
+2011-11-25,84879,United Kingdom,272
+2011-11-25,85099B,United Kingdom,55
+2011-11-25,85123A,United Kingdom,222
+2011-11-27,21212,United Kingdom,15
+2011-11-27,21977,United Kingdom,11
+2011-11-27,22197,United Kingdom,47
+2011-11-27,22616,United Kingdom,2
+2011-11-27,23084,United Kingdom,317
+2011-11-27,23166,United Kingdom,8
+2011-11-27,84077,United Kingdom,96
+2011-11-27,84879,United Kingdom,8
+2011-11-27,85099B,United Kingdom,28
+2011-11-27,85123A,United Kingdom,8
+2011-11-28,21212,Germany,24
+2011-11-28,21212,United Kingdom,36
+2011-11-28,21977,United Kingdom,29
+2011-11-28,22197,EIRE,12
+2011-11-28,22197,United Kingdom,236
+2011-11-28,22492,France,36
+2011-11-28,22492,United Kingdom,1
+2011-11-28,22616,United Kingdom,88
+2011-11-28,23084,United Kingdom,381
+2011-11-28,23166,United Kingdom,16
+2011-11-28,84077,United Kingdom,58
+2011-11-28,84879,United Kingdom,56
+2011-11-28,85099B,United Kingdom,42
+2011-11-28,85123A,United Kingdom,133
+2011-11-29,21212,United Kingdom,52
+2011-11-29,21977,United Kingdom,58
+2011-11-29,22197,United Kingdom,796
+2011-11-29,22492,France,36
+2011-11-29,22492,United Kingdom,41
+2011-11-29,22616,United Kingdom,439
+2011-11-29,23084,France,72
+2011-11-29,23084,Germany,72
+2011-11-29,23084,Japan,2040
+2011-11-29,23084,United Kingdom,381
+2011-11-29,23166,United Kingdom,12
+2011-11-29,84077,United Kingdom,96
+2011-11-29,84879,United Kingdom,127
+2011-11-29,85099B,Spain,1
+2011-11-29,85099B,United Kingdom,164
+2011-11-29,85123A,United Kingdom,116
+2011-11-30,21212,France,24
+2011-11-30,21212,United Kingdom,217
+2011-11-30,21977,United Kingdom,124
+2011-11-30,22197,Norway,100
+2011-11-30,22197,United Kingdom,370
+2011-11-30,22492,United Kingdom,115
+2011-11-30,22616,United Kingdom,51
+2011-11-30,23084,Denmark,12
+2011-11-30,23084,France,120
+2011-11-30,23084,United Kingdom,276
+2011-11-30,23166,Norway,48
+2011-11-30,23166,United Kingdom,13
+2011-11-30,84077,United Kingdom,241
+2011-11-30,84879,United Kingdom,112
+2011-11-30,85099B,United Kingdom,189
+2011-11-30,85123A,EIRE,64
+2011-11-30,85123A,Finland,12
+2011-11-30,85123A,United Kingdom,235
+2011-12-01,21212,EIRE,24
+2011-12-01,21212,United Kingdom,5
+2011-12-01,21977,United Kingdom,13
+2011-12-01,22197,United Kingdom,279
+2011-12-01,22492,United Kingdom,36
+2011-12-01,22616,United Kingdom,22
+2011-12-01,23084,France,144
+2011-12-01,23084,United Kingdom,449
+2011-12-01,23166,United Kingdom,25
+2011-12-01,84077,United Kingdom,198
+2011-12-01,84879,United Kingdom,88
+2011-12-01,85099B,France,20
+2011-12-01,85099B,United Kingdom,129
+2011-12-01,85123A,United Kingdom,41
+2011-12-02,21212,Portugal,24
+2011-12-02,21212,United Kingdom,92
+2011-12-02,21977,United Kingdom,6
+2011-12-02,22197,United Kingdom,1369
+2011-12-02,22492,United Kingdom,36
+2011-12-02,22616,United Kingdom,36
+2011-12-02,23084,Finland,48
+2011-12-02,23084,France,48
+2011-12-02,23084,Portugal,48
+2011-12-02,23084,United Kingdom,181
+2011-12-02,23166,United Kingdom,5
+2011-12-02,84077,United Kingdom,96
+2011-12-02,84879,United Kingdom,504
+2011-12-02,85099B,USA,10
+2011-12-02,85099B,United Kingdom,483
+2011-12-02,85123A,United Kingdom,117
+2011-12-04,21212,Germany,24
+2011-12-04,21212,United Kingdom,24
+2011-12-04,21977,United Kingdom,9
+2011-12-04,22197,United Kingdom,113
+2011-12-04,23084,France,18
+2011-12-04,23084,United Kingdom,170
+2011-12-04,84879,United Kingdom,66
+2011-12-04,85099B,Germany,10
+2011-12-04,85099B,United Kingdom,2
+2011-12-04,85123A,United Kingdom,8
+2011-12-05,21212,Norway,24
+2011-12-05,21212,United Kingdom,18
+2011-12-05,21977,United Kingdom,57
+2011-12-05,22197,United Kingdom,410
+2011-12-05,22492,United Kingdom,4
+2011-12-05,22616,United Kingdom,507
+2011-12-05,23084,Norway,12
+2011-12-05,23084,United Kingdom,354
+2011-12-05,23166,United Kingdom,117
+2011-12-05,84077,United Kingdom,205
+2011-12-05,84879,United Kingdom,133
+2011-12-05,85099B,United Kingdom,66
+2011-12-05,85123A,EIRE,64
+2011-12-05,85123A,United Kingdom,234
+2011-12-06,21212,France,24
+2011-12-06,21212,United Kingdom,66
+2011-12-06,21977,France,24
+2011-12-06,21977,United Kingdom,2
+2011-12-06,22197,United Kingdom,337
+2011-12-06,22492,United Kingdom,36
+2011-12-06,22616,United Kingdom,3
+2011-12-06,23084,France,24
+2011-12-06,23084,Greece,6
+2011-12-06,23084,United Kingdom,242
+2011-12-06,23166,United Kingdom,5
+2011-12-06,84077,United Kingdom,243
+2011-12-06,84879,United Kingdom,240
+2011-12-06,85099B,Belgium,10
+2011-12-06,85099B,France,10
+2011-12-06,85099B,Portugal,20
+2011-12-06,85099B,United Kingdom,135
+2011-12-06,85123A,Italy,18
+2011-12-06,85123A,United Kingdom,21
+2011-12-07,21212,EIRE,24
+2011-12-07,21212,United Kingdom,50
+2011-12-07,21977,United Kingdom,55
+2011-12-07,22197,EIRE,96
+2011-12-07,22197,United Kingdom,272
+2011-12-07,22492,United Kingdom,108
+2011-12-07,22616,United Kingdom,51
+2011-12-07,23084,France,48
+2011-12-07,23084,Germany,24
+2011-12-07,23084,Iceland,24
+2011-12-07,23084,Netherlands,1440
+2011-12-07,23084,United Kingdom,283
+2011-12-07,23166,United Kingdom,2
+2011-12-07,84077,France,48
+2011-12-07,84077,United Kingdom,192
+2011-12-07,84879,United Kingdom,256
+2011-12-07,85099B,United Kingdom,89
+2011-12-07,85123A,EIRE,24
+2011-12-07,85123A,Spain,1
+2011-12-07,85123A,United Kingdom,175
+2011-12-08,21212,United Kingdom,51
+2011-12-08,21977,United Kingdom,66
+2011-12-08,22197,United Kingdom,3111
+2011-12-08,22492,United Kingdom,72
+2011-12-08,22616,United Kingdom,3
+2011-12-08,23084,United Kingdom,574
+2011-12-08,23166,United Kingdom,3
+2011-12-08,84077,United Kingdom,336
+2011-12-08,84879,United Kingdom,11
+2011-12-08,85099B,United Kingdom,106
+2011-12-08,85123A,United Kingdom,108
+2011-12-09,21212,United Kingdom,9
+2011-12-09,21977,United Kingdom,3
+2011-12-09,22197,Norway,100
+2011-12-09,22197,United Kingdom,130
+2011-12-09,22616,United Kingdom,1
+2011-12-09,23084,Germany,24
+2011-12-09,23084,United Kingdom,150
+2011-12-09,23166,Norway,48
+2011-12-09,23166,United Kingdom,2
+2011-12-09,23843,United Kingdom,80995
+2011-12-09,84077,United Kingdom,49
+2011-12-09,84879,United Kingdom,32
+2011-12-09,85099B,United Kingdom,15
+2011-12-09,85123A,United Kingdom,4
