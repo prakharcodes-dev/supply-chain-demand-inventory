@@ -1,6 +1,22 @@
 """Lightweight regression models for local daily series."""
 import numpy as np
 
+class ExponentialSmoothing:
+    """Simple exponential smoothing with alpha selected on training errors."""
+    def fit(self, history):
+        values = history.to_numpy(dtype=float)
+        best = float("inf")
+        for alpha in np.linspace(.1,.9,9):
+            level, errors = float(values[0]), []
+            for value in values[1:]:
+                if np.isfinite(value):
+                    errors.append((value-level)**2)
+                    level = alpha*value + (1-alpha)*level
+            loss = float(np.mean(errors)) if errors else float("inf")
+            if loss < best:
+                best, self.alpha, self.level = loss, float(alpha), float(level)
+        return self
+
 class LinearRegression:
     def fit(self, x, y):
         self.coef = np.linalg.lstsq(np.column_stack([np.ones(len(x)), x]), y, rcond=None)[0]
@@ -8,6 +24,40 @@ class LinearRegression:
 
     def predict(self, x):
         return np.column_stack([np.ones(len(x)), x]) @ self.coef
+
+class RidgeRegression:
+    def fit(self, x, y):
+        x = np.asarray(x, dtype=float)
+        self.center = x.mean(axis=0)
+        self.scale = x.std(axis=0)
+        self.scale[self.scale < 1e-10] = 1
+        z = (x - self.center) / self.scale
+        self.intercept = float(np.mean(y))
+        self.coef = np.linalg.solve(z.T @ z + 10 * np.eye(z.shape[1]), z.T @ (y - self.intercept))
+        return self
+
+    def predict(self, x):
+        return self.intercept + ((np.asarray(x) - self.center) / self.scale) @ self.coef
+
+class CrostonSBA:
+    def fit(self, history):
+        size, interval, elapsed, previous = None, None, 0, False
+        alpha = .1
+        for value in history:
+            if not np.isfinite(value):
+                elapsed, previous = 0, False
+                continue
+            if value > 0:
+                if size is None:
+                    size = float(value)
+                elif previous:
+                    size += alpha * (value - size)
+                    interval = float(elapsed + 1) if interval is None else interval + alpha * (elapsed + 1 - interval)
+                elapsed, previous = 0, True
+            elif previous:
+                elapsed += 1
+        self.level = (1 - alpha / 2) * size / interval if interval else 0.
+        return self
 
 class RandomForestRegressor:
     def __init__(self, n_estimators=40, min_samples_leaf=2, random_state=42, n_jobs=1):

@@ -77,6 +77,31 @@ try:
     assert result["recommendations"][0]["stock"] == 4
     assert result["recommendations"][0]["input_sources"]["ordering_cost"].startswith("Dataset")
     print("Synthetic mapping and inventory workflow verified")
+    job = json.loads(request("/api/jobs", {"dataset_id":mapped["id"], "horizon":14}))
+    for _ in range(300):
+        job = json.loads(request("/api/jobs/"+job["id"]))
+        if job["status"] in ("completed","failed"):
+            break
+        time.sleep(.2)
+    assert job["status"] == "completed", job
+    model = job["result"]["products"]["A"]["model_id"]
+    assert len(json.loads(request("/api/models/"+model+"/forecast?horizon=7"))["daily"]) == 7
+    assert b"product_id" in request("/api/datasets/"+mapped["id"]+"/results.csv")
+    processes[0].terminate()
+    processes[0].wait(timeout=15)
+    processes.append(subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.app.main:app",
+        "--host", "127.0.0.1", "--port", str(api_port)], cwd=root,
+        env={**os.environ, "SUPPLY_DB":str(Path(temporary_db.name)/"test.db")}))
+    for _ in range(60):
+        try:
+            restored = json.loads(request("/api/workspace"))
+            break
+        except OSError:
+            time.sleep(1)
+    else:
+        raise RuntimeError("Backend failed to restart")
+    assert restored["run"] == job["result"]
+    print("Background job, model reload, export and backend restart verified")
 finally:
     for process in processes:
         if process.poll() is None:

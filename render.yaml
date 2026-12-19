@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: supply-chain-planning
+    runtime: python
+    plan: free
+    branch: master
+    buildCommand: pip install -r requirements.txt && npm ci --prefix frontend && npm run build --prefix frontend
+    startCommand: uvicorn backend.app.serve:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: DATABASE_URL
+        sync: false

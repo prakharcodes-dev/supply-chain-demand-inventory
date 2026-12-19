@@ -9,10 +9,14 @@ ROLES = {
     "category": {"group": "Descriptive attributes", "required": False, "aliases": ["category"]},
     "supplier_id": {"group": "Descriptive attributes", "required": False, "aliases": ["supplier_id"]},
     "unit_price": {"group": "Potential forecasting features", "required": False, "aliases": ["unit_price"]},
+    **{key: {"group":"Transaction handling","required":False,"aliases":[key]} for key in
+       ["transaction_id","transaction_status","transaction_type"]},
     **{key: {"group": "Inventory inputs", "required": False, "aliases": [key]} for key in
-       ["inventory_on_hand", "lead_time_days", "ordering_cost", "holding_cost_per_unit_year"]}
+       ["inventory_on_hand", "lead_time_days", "ordering_cost", "holding_cost_per_unit_year",
+        "incoming_orders", "backorders", "available_inventory", "unit_cost"]}
 }
-NUMERIC = {"demand", "unit_price", "inventory_on_hand", "lead_time_days", "ordering_cost", "holding_cost_per_unit_year"}
+NUMERIC = {"demand", "unit_price", "inventory_on_hand", "lead_time_days", "ordering_cost",
+           "holding_cost_per_unit_year", "incoming_orders", "backorders", "available_inventory", "unit_cost"}
 
 def normalize(name):
     return re.sub(r"[\s-]+", "_", str(name).strip().lower())
@@ -55,6 +59,6 @@ def apply_mapping(frame, mapping):
             invalid |= values == 0
         if col != "demand":
             if invalid.any():
-                warnings.append(f"{col}: {int(invalid.sum())} missing or invalid values will use assumptions.")
+                warnings.append(f"{col}: {int(invalid.sum())} missing or invalid values are treated as unknown.")
             result[col] = values.mask(invalid)
     return result, warnings
