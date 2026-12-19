@@ -13,3 +13,10 @@ def supervised(series):
         y.append(values[i])
     return np.asarray(x), np.asarray(y)
 
+def seasonal_features(x):
+    x = np.asarray(x, dtype=float)
+    day = 2 * np.pi * x[:, 4] / 7
+    month = 2 * np.pi * (x[:, 5] - 1) / 12
+    return np.column_stack([x[:, :4], x[:, 2] - x[:, 3],
+                            np.sin(day), np.cos(day), np.sin(month), np.cos(month)])
+

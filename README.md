@@ -1,111 +1,151 @@
-# Supply Chain Demand & Inventory Optimization System
+# Supply Chain Demand & Inventory Optimization
 
-A local planning workspace for exploring sales, comparing demand forecasts and calculating inventory recommendations. Upload daily demand data or start with the bundled UCI retail sample.
-
-For upload formatting and the “Missing columns: demand” error, see the [development upload guide](docs/DATA_UPLOAD_GUIDE.md).
-For the application review and mapping decisions, see the [application audit](docs/APPLICATION_AUDIT.md) and [verification results](docs/AUDIT_RESULTS.md).
-
-## Features
-
-- CSV and Excel ingestion, validation reports, processed CSV export and data preview
-- Historical, weekly, monthly, product and category charts
-- Product-level naive, moving average, linear regression and random forest forecasts
-- Chronological validation, MAE, RMSE, MAPE and WAPE comparison
-- Safety stock, reorder point, EOQ, stockout indicators and recommendations
-- Configurable forecast horizon, lead time, service level, costs and stock
-- SQLite persistence and interactive React charts
-
-## Requirements and setup
-
-Install Python 3.12 and Node.js 20 or newer. From the project root in PowerShell:
-
-    python -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    cd frontend
-    npm install
-    cd ..
-
-Start the API in one terminal.
-
-    .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --port 8000
-
-Start the interface in another terminal.
-
-    cd frontend
-    npm run dev
-
-Open http://127.0.0.1:5173. The interactive API reference is at http://127.0.0.1:8000/docs. On macOS or Linux use `.venv/bin/python` in place of the Windows interpreter path.
-
-## Using the workspace
-
-The overview loads the bundled sample on startup. Use Upload dataset to select a CSV or XLSX file, then review the roles in Data configuration and confirm the mapping. The required roles are date, product identifier and demand. The app recognizes both `units_sold` and `demand` as target names. Dates should use ISO format and demand should be nonnegative units. Invalid rows and exact duplicate normalized rows are removed and counted in Data library. Aggregate transaction lines to daily product totals before upload if identical lines represent separate sales.
-
-Open Forecasts, set the assumptions and select Train and forecast. The highest-demand eligible products are evaluated. Choose a product to inspect its forecast, validation metrics and held-out test metrics. Expand Product stock overrides to enter actual stock and run again. Inventory shows quantities, risk indicators, reasons and input sources. Mapped stock, lead time and costs are used when available. Configured defaults are illustrative assumptions.
-
-## Dataset
-
-The sample is derived from Daqing Chen's [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail), DOI [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), distributed under CC BY 4.0. The original workbook has 541,909 transaction lines from December 2010 through December 2011. Its columns are InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID and Country.
-
-The bundled sample aggregates positive, non-cancelled sales by date, stock code and country for the 12 highest-volume stock codes. It contains 3,657 daily-market rows. Quantity is the demand target. Country serves as the sample category. Returns, cancellations and unsold days are excluded from the source aggregation. Forecasting treats absent days as missing observations. The source contains no stock balances, lead times, ordering costs or holding costs. Those are user assumptions.
-
-To rebuild the sample, download the [official archive](https://archive.ics.uci.edu/static/public/352/online+retail.zip), extract it into `data/extracted`, then run `python scripts/build_sample.py` using the project environment. The raw archive is optional and excluded from Git. The processed sample is included for offline use.
+A local-first planning application for forecasting product demand and turning forecasts into transparent inventory decisions. It trains real models, compares them on chronological data and saves reusable model state and results.
 
 ## Architecture
 
-    frontend/src/             React interface and Recharts visualizations
-    backend/app/              FastAPI routes and request validation
-    backend/services/data.py   Ingestion and exploratory summaries
-    backend/services/features.py  Lag and calendar features
-    backend/services/models.py    Linear regression and regression forest
-    backend/services/forecast.py  Training, evaluation and prediction
-    backend/services/inventory.py Inventory calculations
-    backend/database/         SQLite persistence
-    data/sample.csv           Bundled attributed sample
-    tests/                    Automated tests
+```mermaid
+flowchart LR
+  UI[React / Recharts] --> API[FastAPI]
+  API --> Jobs[Single-process job queue]
+  Jobs --> ML[Forecast and backtesting]
+  ML --> Inventory[Inventory rules]
+  API --> DB[(SQLite or PostgreSQL)]
+  Jobs --> DB
+  Inventory --> DB
+```
 
-The interface uses Vite's development proxy for API requests. SQLite creates `data/app.db` on startup. Dataset IDs are returned by the API. The model implementations use NumPy least squares and bootstrapped regression trees with random feature selection, bounded depth and candidate split limits. They run locally without a GPU. The lightweight implementations and standard-library SQLite replace optional native scikit-learn and SQLAlchemy dependencies for compatibility with restricted Windows environments.
+React, Vite and Tailwind provide the interface. FastAPI serves the API. Python, pandas and NumPy implement the data and forecasting pipeline. SQLite is the default store. PostgreSQL is optional.
 
-## Forecasting
+## Local setup
 
-Each product is resampled daily. The first 60% of days train the models, the next 20% select the model and the final 20% test it. Products need at least 28 calendar days and 20 observed days, with observations in each scoring period. Regression features include one-day and seven-day lags, seven-day and fourteen-day rolling means, weekday and month. Missing targets are excluded from fitting and scoring. Past values are carried forward for lag features. The model with lowest validation MAE is refit on the full series. Predictions are clipped at zero. The naive model repeats the last value and moving average recursively uses seven days.
+Install Python 3.12 and Node.js 20 or newer. From the repository root in PowerShell:
 
-MAE is mean absolute error. RMSE penalizes larger errors. MAPE excludes zero actuals and is undefined if all actuals are zero. WAPE divides total absolute error by total absolute demand and is undefined when that denominator is zero. Undefined values appear as a dash.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm ci --prefix frontend
+```
 
-## Inventory formulas
+Start the API in one terminal:
 
-- Forecast daily rate is the mean of the forecast horizon.
-- Average daily demand and demand standard deviation come from the historical daily series.
-- Lead-time demand = forecast daily rate × lead days.
-- Safety stock = normal service-level quantile × historical demand standard deviation × √lead days.
-- Reorder point = lead-time demand + safety stock.
-- EOQ = √(2 × forecast daily rate × 365 × ordering cost / annual holding cost per unit).
-- Reorder now when stock is at or below the reorder point and forecast demand is positive. Recommended quantity is the ceiling of the greater of EOQ and the gap to the reorder point.
-- High risk means stock is below lead-time demand. Elevated risk means stock is at or below the reorder point. Excess is flagged when stock exceeds the reorder point plus EOQ and the horizon forecast.
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --port 8000
+```
 
-The safety calculation assumes independent daily demand and fixed lead time. EOQ assumes stable demand and costs. Risk labels are operational indicators, not calibrated probabilities. Lead-time demand extrapolates the forecast rate when lead time exceeds the forecast horizon. Inventory position should include open orders and backorders in a production system.
+Start the frontend in another:
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Open http://127.0.0.1:5173. API documentation is at http://127.0.0.1:8000/docs. On macOS or Linux use `.venv/bin/python`.
+
+## Using the application
+
+1. Start with the bundled UCI sample or upload a CSV/XLSX file.
+2. Review column roles in Data configuration. Map date, product ID and units sold/demand. Map inventory inputs when available.
+3. Choose whether missing stock remains unknown or uses the configured default. Unknown stock produces an insufficient-information recommendation.
+4. Confirm the mapping and review the overview and validation report.
+5. Open Forecasts, choose a horizon and start a training job. The dashboard displays the saved results when the job completes.
+6. Inspect model comparisons, held-out actuals and predictions, and inventory recommendations. Export processed data or inventory results from the relevant page.
+7. Data library lists saved workspaces and can restore their latest results.
+
+## Data and preparation
+
+The bundled `data/sample.csv` contains 3,657 daily-market rows for 12 stock codes from the [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail), DOI [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), CC BY 4.0. It aggregates positive non-cancelled transactions by date, product and country. Country is used as category. The original workbook has 541,909 rows. The sample contains no inventory, lead times or costs.
+
+Rebuild it by extracting the [official archive](https://archive.ics.uci.edu/static/public/352/online+retail.zip) into `data/extracted` and running `python scripts/build_sample.py` in the project environment.
+
+Required roles are `date`, `product_id` and `demand` (also recognized as `units_sold`). Optional roles include category, supplier, price, inventory, lead time, ordering cost, annual holding cost, incoming orders, backorders, available inventory and unit cost. Transaction ID, status and type can be mapped. Column names are normalized for detection and users confirm the mapping.
+
+Cancelled and returned transactions with recognized mapped statuses/types are excluded. Negative quantities are removed, never converted to positive sales. Invalid dates, missing IDs and invalid demand are removed. Exact duplicate source rows are removed; distinct source rows for a product and date are summed. Map transaction IDs if identical lines represent distinct transactions. Weekly and monthly summaries use calendar periods. The overview flags rows above the 99th percentile without removing them.
+
+Missing days are unknown observations. Past values are carried forward for lag features only. Missing targets are excluded from fitting and scoring. Observed zero demand remains zero. Sales can understate demand during stockouts.
+
+## Forecasting and evaluation
+
+Models include naive, seven-day seasonal naive, seven-day moving average, simple exponential smoothing, linear regression, a 40-tree regression forest and ridge regression. Croston SBA is evaluated when the initial training period has complete observations, recorded zeros and at least two positive values. The forest uses bootstrapping, random feature selection and bounded tree depth. The smoothing parameter is selected on training data.
+
+Regression features include one- and seven-day lags, trailing seven- and fourteen-day averages, weekday and month. Ridge adds cyclic calendar features and training-only scaling. Price, supplier and inventory are not used as forecasting features. Future prices are unknown.
+
+The final 20% of each daily series is held out for testing. Up to three expanding-window origins within the preceding 80% select the model by MAE. Each origin forecasts recursively and uses the same observed dates for every candidate. The selected model is refit on the available full history for future predictions. At least 28 calendar days, 20 observed days and usable scoring windows are required. Sparse products can be skipped with reasons.
+
+MAE and RMSE measure absolute error. WAPE divides absolute error by absolute actual demand. MAPE excludes zero actuals. Undefined percentage metrics are null. Bias is mean predicted minus actual demand. Metrics include observation counts. The dashboard also reports scores for the requested forecast horizon within the holdout and pooled observed product-days. See the [Phase 2 report](docs/PHASE2_REPORT.md) for measured results and [previous evaluation](docs/SAMPLE_EVALUATION.md) for the earlier report.
+
+Models are stored as versioned JSON state in the database with training dates, parameters, metrics and dataset identity. The forecast endpoint loads that state without retraining. A new horizon reuses the saved model for the same dataset and product. No calibrated prediction intervals are provided.
+
+## Inventory and risk
+
+Inventory position = on hand + incoming orders − backorders. If either incoming or backorders is unknown, position stays unknown and the application labels decisions based on on-hand stock as provisional. Incoming orders may arrive too late to prevent a stockout.
+
+Expected lead demand sums the forecast over lead days, extrapolating the mean rate beyond the horizon. Safety stock = service-level normal quantile × √(lead days × demand variance + daily demand rate² × lead-time variance). Safety stock and reorder point are withheld when fewer than 30 observed days or less than 50% calendar coverage are available. Lead-time variance is estimated from at least three distinct dated observations when available, otherwise treated as zero. The formula assumes independent demand and lead time.
+
+ROP = expected lead demand + safety stock. EOQ = √(2 × annual demand × ordering cost / annual holding cost per unit). Annual demand uses the forecast daily rate × 365. Costs and service level must use consistent units. Reorder quantities are rounded up. Default costs and lead time are assumptions when source values are absent.
+
+Risk is rule-based. Critical means planning stock is at or below zero with expected demand, high means below lead demand, medium means at or below ROP, and low means above ROP. Unknown stock yields unknown risk. Exposure is the positive shortfall against lead demand. Coverage uses the forecast daily rate. Inventory value is shown only with a mapped unit cost. These categories are not probabilities.
 
 ## API
 
 | Method | Route | Purpose |
-| --- | --- | --- |
+|---|---|---|
 | GET | /api/health | Service status |
-| POST | /api/sample | Load bundled data |
-| POST | /api/datasets/inspect | Inspect multipart file field `file` |
-| POST | /api/datasets | Confirm multipart `file` and JSON string `mapping` |
-| GET | /api/datasets/{id} | Validation and overview |
+| GET | /api/workspace | Restore active dataset and result |
+| GET | /api/datasets | List saved workspaces |
+| POST | /api/datasets/inspect | Inspect multipart file |
+| POST | /api/datasets | Upload file, JSON mapping and missing_inventory_policy |
+| POST | /api/datasets/{id}/activate | Restore a saved workspace |
+| POST | /api/sample | Load the bundled sample |
 | GET | /api/datasets/{id}/download | Processed CSV |
-| POST | /api/run | Train models and calculate recommendations |
+| GET | /api/datasets/{id}/adjustments.csv | Source adjustment ledger |
+| GET | /api/datasets/{id}/results.csv | Inventory results CSV |
+| GET | /api/datasets/{id}/forecasts.csv | Daily forecasts CSV |
+| POST | /api/jobs | Submit a training job |
+| GET | /api/jobs/{id} | Job status and results |
+| POST | /api/run | Synchronous compatibility endpoint |
+| GET | /api/models/{id} | Model metadata |
+| GET | /api/models/{id}/forecast?horizon=14 | Load model and predict |
 
-For /api/run send JSON with `dataset_id` and optional `horizon`, `product_limit`, `lead_days`, `service`, `ordering_cost`, `holding_cost`, `default_stock` and `stock` (a product ID to stock mapping).
+Jobs use one worker thread and persist status. Identical requests reuse existing jobs. Interrupted jobs are marked failed on restart and can be resubmitted. This is intended for one application instance.
 
-## Tests and build
+## Storage and deployment
 
-    .\.venv\Scripts\python.exe -m pytest -q
-    cd frontend
-    npm run build
+The default SQLite database is `data/app.db`. Set `SUPPLY_DB` to change its path. Set `DATABASE_URL` to a PostgreSQL connection URI to use the optional PostgreSQL adapter. Keep connection credentials in environment variables.
 
-The tests cover cleaning, Excel parsing, features, model fitting, metrics, inventory calculations and API workflow. The frontend build produces static assets in `frontend/dist`.
+For a Render Web Service on branch `master`, use the `render.yaml` blueprint or enter:
 
-## Limitations and future work
+```bash
+pip install -r requirements.txt && npm ci --prefix frontend && npm run build --prefix frontend
+```
 
-The app is designed for local demonstration. Missing sales days are treated as zero, which can misrepresent closures or stockouts. Product launch dates are inferred from first observed sales. Validation uses one holdout period and model selection can overfit it. Forecasts are limited to the selected top products. Exact duplicate removal may discard legitimate identical aggregate rows. Uploads are limited to 20 MB. Future work includes rolling backtests, uncertainty intervals, explicit availability and lead-time history, purchase orders, authentication, deployment infrastructure and production-grade job scheduling.
+Start command:
+
+```bash
+uvicorn backend.app.serve:app --host 0.0.0.0 --port $PORT
+```
+
+Set `PYTHON_VERSION=3.12.11` and health path `/api/health`. The production entry point serves the built frontend and API from the same origin.
+
+[Render Free](https://render.com/docs/free) has an ephemeral filesystem and can spin down. SQLite and jobs are lost on restart or redeploy. For durable zero-cost demonstrations, a [Neon Free PostgreSQL](https://neon.com/docs/introduction/plans) database is an option. Set its connection URI as `DATABASE_URL` and remain within plan limits. The PostgreSQL adapter requires an actual database to verify. Render's free PostgreSQL expires after 30 days. Paid persistent disks are another option, subject to cost. No paid services are provisioned by this project.
+
+## Verification
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+cd frontend
+npm test
+npm run build
+cd ..
+.\.venv\Scripts\python.exe scripts/verify_local.py
+```
+
+The integration script uses temporary databases and local ports. It verifies HTTP integration and forecasting. Tests use isolated SQLite databases.
+
+To verify PostgreSQL, set `TEST_DATABASE_URL` in your local environment to a disposable PostgreSQL database, then run `python scripts/verify_postgres.py`. The script creates test records in that database. Keep the connection URI out of source control and chat. A live PostgreSQL run is still required.
+
+Mapped negative and cancelled or returned rows are retained in the validation report adjustment ledger and excluded from the gross-sales target. Large sales are retained for review. Data quality reports show observed, missing and zero days per product. The source workbook audit can be reproduced with `python scripts/audit_retail.py` when the workbook is available.
+
+## Limitations
+
+The app is a single shared planning workspace per instance. Model quality depends on data availability and the chosen horizon. Product selection currently ranks full historical demand. Rolling windows are limited, and there are no calibrated intervals or measured stockout probabilities. Historical sales may be censored by stockouts. Inventory decisions require reliable stock and cost inputs. Multi-instance workers and production operating procedures remain future work.

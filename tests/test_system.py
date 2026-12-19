@@ -24,7 +24,7 @@ def test_features_forecast_metrics():
     assert x.shape == (66,6)
     result = run_product(frame, 5)
     assert len(result["daily"]) == 5
-    assert set(result["metrics"]) == {"naive","moving_average","linear","random_forest"}
+    assert set(result["metrics"]) == {"naive","seasonal_naive","moving_average","exponential_smoothing","linear","random_forest","ridge"}
     assert metrics([0,0],[1,0])["mape"] is None
     assert metrics([0,0],[1,0])["wape"] is None
 
