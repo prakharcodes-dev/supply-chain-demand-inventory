@@ -40,3 +40,34 @@ test('quality report distinguishes missing and zero days',async()=>{
  assert.match(html,/Recorded zero days are scored as zero/)
  assert.match(html,/Source duplicates: 2/)
 })
+test('planning pages explain missing results without inventing recommendations',async()=>{
+ await component('/src/InventoryTable.jsx')
+ const {Inventory,Forecasts}=await server.ssrLoadModule('/src/PlanningPages.jsx')
+ const inventory=renderToStaticMarkup(React.createElement(Inventory,{run:null,dataset:null,onForecast:()=>{}}))
+ assert.match(inventory,/Inventory plan not available/)
+ assert.match(inventory,/Open forecasts/)
+ const forecasts=renderToStaticMarkup(React.createElement(Forecasts,{
+  dataset:null,run:null,settings:{horizon:14,product_limit:10,lead_days:7,default_stock:100,service:.95,ordering_cost:25,holding_cost:2},
+  setSettings:()=>{},stock:{},setStock:()=>{},setSelected:()=>{},onExecute:()=>{},onLibrary:()=>{}
+ }))
+ assert.match(forecasts,/Forecast results will appear here/)
+ assert.match(forecasts,/Expanding-window backtesting/)
+})
+test('inventory plan renders known zero and unknown inputs separately',async()=>{
+ const Component=await component('/src/InventoryTable.jsx')
+ const html=renderToStaticMarkup(React.createElement(Component,{rows:[
+  {product_id:'A',risk:'Low',stock:0,quantity:0},{product_id:'B',risk:'Unknown',stock:null,quantity:null}
+ ]}))
+ assert.match(html,/Risk severity/)
+ assert.match(html,/Order quantity/)
+ assert.match(html,/>0<\/td>/)
+ assert.match(html,/—/)
+})
+test('upload validation explains unsupported, empty and oversized files',async()=>{
+ const {validateUpload}=await import('../src/upload.js')
+ assert.equal(validateUpload({name:'DATA.XLSX',size:100}),'')
+ assert.equal(validateUpload({name:'data.csv',size:20_000_000}),'')
+ assert.match(validateUpload({name:'report.pdf',size:100}),/unsupported/)
+ assert.match(validateUpload({name:'data.csv',size:0}),/empty/)
+ assert.match(validateUpload({name:'data.csv',size:20_000_001}),/20 MB/)
+})

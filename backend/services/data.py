@@ -1,5 +1,6 @@
 from io import BytesIO
 from pathlib import Path
+import csv
 import pandas as pd
 from backend.services import schema, quality
 
@@ -7,14 +8,43 @@ ROOT = Path(__file__).resolve().parents[2]
 REQUIRED = ["date", "product_id", "demand"]
 
 def read_table(data: bytes, filename: str):
+    source = {"filename": filename}
     if filename.lower().endswith(".csv"):
-        frame = pd.read_csv(BytesIO(data), dtype=str, keep_default_na=True)
+        try:
+            try:
+                delimiter = csv.Sniffer().sniff(data[:8192].decode("utf-8-sig"), delimiters=",;\t|").delimiter
+            except (csv.Error, UnicodeDecodeError):
+                delimiter = ","
+            frame = pd.read_csv(BytesIO(data), sep=delimiter, dtype=str, keep_default_na=True)
+        except pd.errors.EmptyDataError as exc:
+            raise ValueError("The CSV is empty. Include a header row and at least one data row.") from exc
     elif filename.lower().endswith(".xlsx"):
-        frame = pd.read_excel(BytesIO(data), dtype=str)
+        # Workbooks often begin with a cover sheet or a title above the table.
+        with pd.ExcelFile(BytesIO(data)) as workbook:
+            best = None
+            aliases = {alias for spec in schema.ROLES.values() for alias in spec["aliases"]}
+            aliases.update(alias for values in schema.EXTRA_ALIASES.values() for alias in values)
+            for sheet in workbook.sheet_names:
+                preview = pd.read_excel(workbook, sheet_name=sheet, header=None, nrows=20, dtype=str)
+                for index, row in preview.iterrows():
+                    names = [schema.normalize(v) for v in row.dropna()]
+                    matches = len(set(names) & aliases)
+                    if len(names) < 2:
+                        continue
+                    score = (matches, -index)
+                    if best is None or score > best[0]:
+                        best = (score, sheet, index)
+            if best and best[0][0] >= 2:
+                _, sheet, header = best
+            else:
+                sheet, header = workbook.sheet_names[0], 0
+            frame = pd.read_excel(workbook, sheet_name=sheet, header=header, dtype=str)
+            source.update({"sheet": sheet, "header_row": int(header) + 1})
     else:
         raise ValueError("Upload a CSV or XLSX file.")
     if frame.empty:
-        raise ValueError("Dataset has no rows.")
+        raise ValueError("No data rows were found. Include a header row and at least one record. For Excel, check that the data is on a worksheet with headers.")
+    frame.attrs["source"] = source
     return frame
 
 def parse(data: bytes, filename: str, mapping=None):
