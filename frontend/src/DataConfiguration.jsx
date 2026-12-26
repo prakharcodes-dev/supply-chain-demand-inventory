@@ -1,5 +1,6 @@
 import React, {useState} from 'react'
 import QualityReport from './QualityReport'
+import {Panel,Kpis,Badge,DataTable,Empty,Icon,human} from './ui'
 
 const groups = ['Identification','Forecasting target','Potential forecasting features','Inventory inputs','Descriptive attributes','Transaction handling']
 const labels = {demand:'Demand target (units sold)', date:'Date', product_id:'Product ID',
@@ -11,36 +12,62 @@ const labels = {demand:'Demand target (units sold)', date:'Date', product_id:'Pr
 export default function DataConfiguration({inspection, initialMapping, pending, onConfirm, onCancel, busy, overview, validation, datasetId}) {
  const [mapping,setMapping] = useState(initialMapping || inspection?.mapping || {})
  const [policy,setPolicy] = useState('unknown')
- if (!inspection) return <section><h2>Dataset understanding</h2><p>Upload a dataset to inspect its columns.</p></section>
+ if (!inspection) return <Empty title="No dataset to configure" text="Upload a CSV or XLSX file to inspect and map its columns."/>
  const stats = overview?.stats
+ const missing=Object.entries(inspection.roles).filter(([role,s])=>s.required&&!mapping[role])
+ const duplicates=Object.values(mapping).filter(Boolean).filter((v,i,a)=>a.indexOf(v)!==i)
+ const required=Object.entries(inspection.roles).filter(([,s])=>s.required)
+ function useSuggestion(role,column) {
+  if (Object.entries(mapping).some(([key,value])=>key!==role&&value===column)) return
+  setMapping(current=>({...current,[role]:column}))
+ }
  return <>
- <section><h2>Dataset understanding</h2><p>{inspection.name || 'UCI Online Retail sample'}</p>
- <div className="cards">{[['Source rows',inspection.rows],['Source columns',inspection.column_count],
- ['Unique products',stats?.products ?? 'After mapping'],['Duplicate rows',inspection.duplicates]].map(([k,v])=>
- <div className="card" key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
+ {pending&&<Panel title="Review detected fields" subtitle="SupplyIQ compared column names and sample values with the fields needed for forecasting and inventory planning."
+ action={<Badge tone={missing.length?'warning':'good'}>{required.length-missing.length} of {required.length} required mapped</Badge>}>
+ <p>Review the suggestions below. Choose a different column if needed, then confirm to process the dataset. Nothing is imported until you confirm.</p>
+ {inspection.source?.sheet&&<p>Worksheet · {inspection.source.sheet} · Header row {inspection.source.header_row}</p>}
+ <div className="review-fields">{required.map(([role])=>{
+  const suggestion=inspection.suggestions?.[role]?.[0], selected=mapping[role]
+  return <div className="review-field" key={role}><strong>{labels[role]||human(role)}</strong>
+  <Badge tone={selected?'good':'warning'}>{selected?'Mapped':'Needs review'}</Badge>
+  <p>{selected||suggestion?.column||'No match detected'}</p>
+  {!selected&&suggestion&&<button className="text-button" onClick={()=>useSuggestion(role,suggestion.column)}>Use suggestion · {suggestion.reason}</button>}
+  </div>
+ })}</div>
+ </Panel>}
+ <Panel title="Dataset understanding" subtitle={inspection.name || 'UCI Online Retail sample'}>
+ <Kpis items={[[ 'Source rows',inspection.rows,'file'],['Source columns',inspection.column_count,'layers'],
+ ['Unique products',stats?.products ?? 'After mapping','box'],['Duplicate rows',inspection.duplicates,'database']]}/>
  {stats&&<p>Date range · {stats.start} to {stats.end}</p>}
- {inspection.warnings.map(w=><p className="error" key={w}>{w}</p>)}
+ {inspection.warnings.filter(w=>!pending||missing.length>0||w.startsWith('Multiple columns')).map(w=><p className="banner warning" key={w}>{w}</p>)}
  {validation&&<><p>Removed rows · {validation.removed_rows} · Repeated product dates · {validation.repeated_product_dates}</p>
  <p>Missing product days within observed ranges · {validation.missing_product_days}. Missing targets are excluded from scoring. Past values are carried forward for lag features.</p>
  {validation.warnings?.map(w=><p className="error" key={w}>{w}</p>)}</>}
- </section>
+ </Panel>
  {validation&&<QualityReport quality={validation.quality} datasetId={datasetId}/>}
- <section><h2>Column mapping</h2><p>Review each role. Select the matching source column or leave optional roles unused.</p>
- {groups.map(group=><div key={group}><h3 className="mapping-title">{group}</h3><div className="fields">
+ <Panel title="Column mapping" subtitle="Match source columns to planning fields. Required fields are marked explicitly."
+ action={<Badge tone={missing.length||duplicates.length?'warning':'good'}>{missing.length||duplicates.length?'Review mapping':'Required fields mapped'}</Badge>}>
+ {groups.map((group,i)=><details className="mapping-group" key={group} open={i<2}><summary className="mapping-title"><span>{String(i+1).padStart(2,'0')}</span>{group}</summary><div className="fields">
  {Object.entries(inspection.roles).filter(([,s])=>s.group===group).map(([role,s])=><label key={role}>
- {labels[role]||role}{s.required?' *':''}
+ <span>{labels[role]||human(role)} <small>{s.required?'Required':'Optional'}</small></span>
  <select disabled={!pending||busy} value={mapping[role]||''} onChange={e=>setMapping({...mapping,[role]:e.target.value||null})}>
  <option value="">{s.required?'Select column':'Unused'}</option>
  {inspection.columns.map(c=><option key={c} value={c}>{c}</option>)}
- </select></label>)}</div></div>)}
+ </select>
+ {pending&&mapping[role]&&<small className="field-hint">
+ {inspection.suggestions?.[role]?.find(c=>c.column===mapping[role])?.reason||'Manually selected'} ·
+ {' '}{inspection.column_stats.find(c=>c.name===mapping[role])?.examples.join(' · ')||'No sample values'}</small>}
+ {pending&&!mapping[role]&&inspection.suggestions?.[role]?.length>0&&<small className="field-hint">Suggested · {inspection.suggestions[role].map(c=>c.column+' ('+c.reason+')').join(' · ')}</small>}
+ </label>)}</div></details>)}
  <p>Demand is the target. Inventory and cost fields are used for planning. Price is recorded for inspection and excluded from forecasting because future prices are unknown.</p>
- {pending?<><label>Missing inventory
+ {pending?<><label className="policy">Missing inventory
  <select value={policy} onChange={e=>setPolicy(e.target.value)}>
  <option value="unknown">Keep unknown and omit stock decisions</option>
  <option value="assume">Use configured default stock</option></select></label>
- <button className="primary" disabled={busy} onClick={()=>onConfirm(mapping,policy)}>Confirm mapping and validate</button><button onClick={onCancel}>Cancel</button></>:<p>Mapping confirmed. Upload the file again to change it.</p>}
- </section>
- <section><h2>Source column quality</h2><div className="scroll"><table><thead><tr><th>Column</th><th>Missing</th><th>Example values</th></tr></thead>
- <tbody>{inspection.column_stats.map(c=><tr key={c.name}><td>{c.name}</td><td>{c.missing}</td><td>{c.examples.join(' · ')}</td></tr>)}</tbody></table></div></section>
+ {duplicates.length>0&&<p className="error">Each source column can only be assigned once.</p>}
+ <div className="actions"><button className="primary" disabled={busy||!!missing.length||!!duplicates.length} onClick={()=>onConfirm(mapping,policy)}>Confirm mapping and validate</button><button onClick={onCancel}>Cancel</button></div></>:<p>Mapping confirmed. Upload the file again to change it.</p>}
+ </Panel>
+ <Panel title="Source column quality" subtitle="Inspect missing values and examples from the source file.">
+ <DataTable rows={inspection.column_stats.map(c=>({...c,examples:c.examples.join(' · ')}))} columns={[{key:'name',label:'Column'},{key:'missing',label:'Missing'},{key:'examples',label:'Example values'}]}/></Panel>
  </>
 }
