@@ -45,9 +45,9 @@ Open http://127.0.0.1:5173. API documentation is at http://127.0.0.1:8000/docs. 
 ## Using the application
 
 1. Start with the bundled UCI sample or upload a CSV/XLSX file.
-2. Review column roles in Data configuration. Map date, product ID and units sold/demand. Map inventory inputs when available.
-3. Choose whether missing stock remains unknown or uses the configured default. Unknown stock produces an insufficient-information recommendation.
-4. Confirm the mapping and review the overview and validation report.
+2. SupplyIQ identifies date, product, historical demand, location, and inventory columns from common names and values. Review the short interpretation summary; open column matches only when a field needs attention.
+3. Choose how to handle missing stock and confirm. SupplyIQ keeps warehouse/location series separate and combines repeated same-day demand rows safely.
+4. Review the overview and validation report, then train a forecast. Unknown stock produces an insufficient-information recommendation.
 5. Open Forecasts, choose a horizon and start a training job. The dashboard displays the saved results when the job completes.
 6. Inspect model comparisons, held-out actuals and predictions, and inventory recommendations. Export processed data or inventory results from the relevant page.
 7. Data library lists saved workspaces and can restore their latest results.
