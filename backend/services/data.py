@@ -87,17 +87,49 @@ def clean(frame, duplicate_mask=None):
     frame["date"] = frame.date.dt.normalize()
     frame["product_id"] = frame.product_id.astype(str).str.strip()
     frame = frame[frame.product_id != ""]
+    # A warehouse/store is a distinct forecasting series. Keep it in the internal
+    # product key so the forecast and stock recommendation stay location-specific.
+    location_count = 0
+    if "location_id" in frame:
+        frame["location_id"] = frame.location_id.fillna("Unknown location").astype(str).str.strip()
+        frame["location_id"] = frame.location_id.replace("", "Unknown location")
+        location_count = int(frame.location_id.nunique())
+        frame["product_id"] = frame["product_id"] + " / " + frame["location_id"]
     if "category" not in frame:
         frame["category"] = "Uncategorized"
     frame["category"] = frame.category.fillna("Uncategorized").astype(str)
     columns = [c for c in schema.ROLES if c in frame.columns]
     frame = frame[columns]
+    input_mapped_rows = len(frame)
+    # Transaction-level files often contain several rows per product and day.
+    # Sum actual demand; only retain stock snapshots that agree within the day.
+    conflicting_snapshots = {}
+    if frame.duplicated(["date", "product_id"]).any():
+        snapshot_fields = {"inventory_on_hand", "incoming_orders", "backorders", "available_inventory"}
+        for column in snapshot_fields.intersection(frame.columns):
+            counts = frame.groupby(["date", "product_id"])[column].nunique(dropna=True)
+            conflicting_snapshots[column] = int((counts > 1).sum())
+        aggregations = {}
+        for column in frame.columns:
+            if column in {"date", "product_id"}:
+                continue
+            if column == "demand":
+                aggregations[column] = "sum"
+            elif column in snapshot_fields:
+                aggregations[column] = lambda values: values.dropna().iloc[0] if values.nunique(dropna=True) == 1 else None
+            else:
+                aggregations[column] = lambda values: values.dropna().iloc[0] if values.notna().any() else None
+        frame = frame.groupby(["date", "product_id"], as_index=False, sort=False).agg(aggregations)
+    rolled_up_rows = input_mapped_rows - len(frame)
     frame = frame.sort_values(["date", "product_id"])
     if frame.empty:
         raise ValueError("No valid records remain.")
     counts = frame.groupby("product_id").date.agg(["min", "max", "nunique"])
     missing_days = ((counts["max"] - counts["min"]).dt.days + 1 - counts["nunique"]).sum()
-    return frame, {"input_rows": original, "missing_required_cells": nulls,
+    return frame, {"input_rows": original, "mapped_rows": input_mapped_rows,
+                   "rolled_up_rows": rolled_up_rows, "location_count": location_count,
+                   "conflicting_inventory_snapshots": conflicting_snapshots,
+                   "missing_required_cells": nulls,
                    "duplicates_removed": duplicates, "removed_rows": original-len(frame),
                    "negative_quantity_rows": negative, "cancelled_or_return_rows": excluded_count,
                    "missing_product_days": int(missing_days),
