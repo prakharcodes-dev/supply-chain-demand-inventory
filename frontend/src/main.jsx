@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import './style.css'
-import {Icon,Empty} from './ui'
+import {Icon,Empty,Panel,Badge} from './ui'
 import {Overview} from './Charts'
 import DataConfiguration from './DataConfiguration'
 import {Library,Forecasts,Inventory} from './PlanningPages'
@@ -18,7 +18,8 @@ const nav=[['Overview','overview','A clear view of demand and planning performan
  ['Data Library','database','Manage datasets, quality and saved workspaces.'],
  ['Data Configuration','sliders','Review source columns and prepare your planning data.'],
  ['Forecasts','chart','Train demand forecasts and compare model performance.'],
- ['Inventory','box','Review stock coverage, risk and replenishment decisions.']]
+ ['Inventory','box','Review stock coverage, risk and replenishment decisions.'],
+ ['Inventory Planner','activity','Plan what to order, how much, and when.','Available soon']]
 const defaults={horizon:14,product_limit:10,lead_days:7,default_stock:100,service:.95,ordering_cost:25,holding_cost:2}
 function App(){
  const [dataset,setDataset]=useState(null),[run,setRun]=useState(null),[page,setPage]=useState('Overview')
@@ -26,6 +27,8 @@ function App(){
  const [settings,setSettings]=useState(defaults),[selected,setSelected]=useState(''),[stock,setStock]=useState({})
  const [pending,setPending]=useState(null),[inspection,setInspection]=useState(null),[library,setLibrary]=useState([])
  const [menu,setMenu]=useState(false)
+ const [theme,setTheme]=useState(()=>localStorage.getItem('supplyiq-theme')||'light')
+ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('supplyiq-theme',theme)},[theme])
  function navigate(p){setPage(p);setMenu(false);setError('');setNotice('');window.scrollTo(0,0)}
  function restoreData(saved){
   setDataset(saved.dataset);setRun(saved.run);setPending(null);setStock({});setSettings(defaults)
@@ -89,7 +92,10 @@ function App(){
  <div>SupplyIQ<small>Planning workspace</small></div>
  <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Icon name="menu"/></button></div>
  <div className="side-content"><div className="nav-label">WORKSPACE</div>
- <nav aria-label="Main navigation">{nav.map(([p,icon])=><button key={p} className={'nav-item '+(page===p?'active':'')} aria-current={page===p?'page':undefined} onClick={()=>navigate(p)}><Icon name={icon}/>{p}</button>)}</nav>
+ <nav aria-label="Main navigation">{nav.map(([p,icon,,status])=><button key={p} className={'nav-item '+(page===p?'active':'')+(status?' nav-item-soon':'')} aria-current={page===p?'page':undefined} onClick={()=>navigate(p)}><Icon name={icon}/><span className="nav-copy">{p}{status&&<small>({status})</small>}</span></button>)}</nav>
+ <button className="theme-toggle" onClick={()=>setTheme(theme==='light'?'dark':'light')} aria-label={theme==='light'?'Switch to night / dark theme':'Switch to day / light theme'}>
+ <Icon name={theme==='light'?'sun':'moon'} size={18}/><span>{theme==='light'?'Day / light theme':'Night / dark theme'}</span>
+ </button>
  <div className="sidebar-footer"><span className="workspace-icon"><Icon name="layers" size={19}/></span><div><strong>Local workspace</strong><small><i className="dot"/>Planning environment</small></div></div></div>
  </aside>
  <main className="main"><div className="content">
@@ -109,6 +115,9 @@ function App(){
  {page==='Forecasts'&&<Forecasts dataset={dataset} run={run} settings={settings} setSettings={setSettings} stock={stock} setStock={setStock}
  selected={selected} setSelected={setSelected} busy={busy||!!pending} onExecute={execute} onLibrary={()=>navigate('Data Library')}/>}
  {page==='Inventory'&&<Inventory dataset={dataset} run={run} onForecast={()=>navigate('Forecasts')}/>}
+ {page==='Inventory Planner'&&<Panel title="Inventory Planner" subtitle="Turn demand forecasts into clear ordering decisions." action={<Badge>Available soon</Badge>}>
+ <p>This section will help you decide which products to order, how much to buy, and when to place each order.</p>
+ </Panel>}
  </div></main></div>
 }
 createRoot(document.getElementById('root')).render(<App/>)

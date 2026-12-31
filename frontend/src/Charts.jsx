@@ -3,7 +3,7 @@ import {ResponsiveContainer,AreaChart,Area,BarChart,Bar,LineChart,Line,XAxis,YAx
 import {fmt,Panel,Icon,Badge,Kpis,DataTable,LinkButton,human} from './ui'
 
 const colors=['#147e72','#35a697','#69bdb0','#91d0c4','#b8ded7','#487d89','#719aa3','#9db9bf']
-const axis={fontSize:11,fill:'#71828c'}
+const axis={fontSize:11,fill:'var(--chart-axis)'}
 const short=n=>new Intl.NumberFormat(undefined,{notation:'compact',maximumFractionDigits:1}).format(n)
 function Tip({active,payload,label}) {
  if(!active||!payload?.length)return null
@@ -15,10 +15,10 @@ export function Plot({data=[],x='date',kind='area',dataKey='demand',label='Units
  return <div className="plot"><ResponsiveContainer width="100%" height="100%">
  <Chart data={data} margin={{top:12,right:10,left:0,bottom:0}}>
  {kind==='area'&&<defs><linearGradient id={'fill-'+x+dataKey} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#36a594" stopOpacity=".32"/><stop offset="100%" stopColor="#36a594" stopOpacity=".025"/></linearGradient></defs>}
- <CartesianGrid stroke="#e7edef" strokeDasharray="3 4" vertical={false}/>
+ <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 4" vertical={false}/>
  <XAxis dataKey={x} tick={axis} axisLine={false} tickLine={false} minTickGap={28} dy={8}/>
  <YAxis tick={axis} axisLine={false} tickLine={false} tickFormatter={short} width={48}/>
- <Tooltip content={<Tip/>} cursor={{stroke:'#b5d4ce',strokeDasharray:'3 3'}}/>
+ <Tooltip content={<Tip/>} cursor={{stroke:'var(--chart-cursor)',strokeDasharray:'3 3'}}/>
  {kind==='bar'?<Bar dataKey={dataKey} name={label} fill="#258d80" radius={[5,5,0,0]} maxBarSize={34}/>:<Area type="monotone" dataKey={dataKey} name={label} stroke="#168575" strokeWidth={2.5} fill={'url(#fill-'+x+dataKey+')'} dot={false} activeDot={{r:4}}/>}
  </Chart></ResponsiveContainer></div>
 }
@@ -26,7 +26,7 @@ export function Comparison({data=[]}) {
  if(!data.length)return <div className="chart-empty">No held-out observations available.</div>
  return <><div className="legend"><span><i style={{background:'#168575'}}/>Actual</span><span><i style={{background:'#d18a3d'}}/>Predicted</span></div>
  <div className="plot"><ResponsiveContainer width="100%" height="100%"><LineChart data={data} margin={{top:10,right:12,left:0,bottom:0}}>
- <CartesianGrid stroke="#e7edef" strokeDasharray="3 4" vertical={false}/><XAxis dataKey="date" tick={axis} minTickGap={28} axisLine={false} tickLine={false}/>
+ <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 4" vertical={false}/><XAxis dataKey="date" tick={axis} minTickGap={28} axisLine={false} tickLine={false}/>
  <YAxis tick={axis} tickFormatter={short} width={48} axisLine={false} tickLine={false}/><Tooltip content={<Tip/>}/>
  <Line name="Actual" dataKey="actual" stroke="#168575" strokeWidth={2.5} dot={false}/><Line name="Predicted" dataKey="predicted" stroke="#d18a3d" strokeWidth={2.5} dot={false}/>
  </LineChart></ResponsiveContainer></div></>

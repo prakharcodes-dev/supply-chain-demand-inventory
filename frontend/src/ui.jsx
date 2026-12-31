@@ -20,6 +20,8 @@ const paths = {
  arrow: <path d="M4 12h16m-6-6 6 6-6 6"/>,
  menu: <path d="M3 6h18M3 12h18M3 18h18"/>,
  clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></>,
+ sun: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></>,
+ moon: <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/>,
  filter: <><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></>
 }
 export function Icon({name, size=20, className=''}) {
